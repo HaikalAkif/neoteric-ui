@@ -1,6 +1,5 @@
 import '@fontsource-variable/hanken-grotesk'
-import { StrictMode, useCallback, useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { useCallback, useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 
 import { DEFAULT_LOOK, type Appearance, type Look } from '../components/neoteric/engine/look'
 import { GlassCommand, type Command } from '../components/neoteric/glass-command'
@@ -97,7 +96,7 @@ function GlassDisc({ appearance }: { appearance: Appearance }) {
 
 type View = 'light' | 'glass'
 
-function Home() {
+export default function Home() {
   const [hour, setHour] = useState(localHour)
   const [day, setDay] = useState(() => isDay(localHour()))
   const [passing, setPassing] = useState(false)
@@ -157,7 +156,9 @@ function Home() {
       { id: 'glass', label: 'Open Glass', group: 'Window', words: 'frost tint refraction saturation', run: () => show('glass') },
       { id: 'motion', label: playing ? 'Pause the motion' : 'Play the motion', group: 'Room', words: 'animation stop', run: () => setPlaying(!playing) },
       { id: 'sound', label: sound ? 'Turn sound off' : 'Turn sound on', group: 'Room', words: 'audio mute', run: () => setSoundOn(!sound) },
-      { id: 'lab', label: 'Go to the glass lab', group: 'Page', words: 'prototype test wallpaper image', run: () => location.assign('/lab.html') },
+      { id: 'lab', label: 'Go to the glass lab', group: 'Page', words: 'prototype test wallpaper image', run: () => location.assign('/lab') },
+      { id: 'docs', label: 'Read the docs', group: 'Page', words: 'install components help', run: () => location.assign('/docs') },
+      { id: 'code', label: 'See the code on GitHub', group: 'Page', words: 'source repository', run: () => location.assign('https://github.com/HaikalAkif/neoteric-ui') },
     ],
     [goTo, show, playing, sound],
   )
@@ -176,6 +177,7 @@ function Home() {
         <h1>Neoteric</h1>
         <GlassPane {...glass} radius={20} className="about" present={!searching} data-away={searching ? '' : undefined}>
           <strong>Neoteric UI</strong>
+          <a href="/docs">Docs</a>
           <p>Glass components for React, in development. Throw the disc, or touch the silk.</p>
         </GlassPane>
         <GlassDisc appearance={glass.appearance} />
@@ -222,9 +224,3 @@ function Home() {
     </GlassStage>
   )
 }
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Home />
-  </StrictMode>,
-)

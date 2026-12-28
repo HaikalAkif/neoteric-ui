@@ -1,7 +1,18 @@
+import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+import { pages } from './src/docs/content.ts'
+
+const demos = pages.flatMap((page) => (page.demo ? [page.demo] : []))
+
 export default defineConfig({
-  plugins: [react()],
-  build: { rollupOptions: { input: { home: 'index.html', lab: 'lab.html' } } },
+  resolve: { tsconfigPaths: true },
+  plugins: [
+    tanstackStart({
+      prerender: { enabled: true, crawlLinks: true, failOnError: true, filter: ({ path }) => !path.endsWith('.md') },
+      pages: [...pages.map((page) => ({ path: page.path })), ...demos.map((name) => ({ path: `/preview/${name}` }))],
+    }),
+    react(),
+  ],
 })

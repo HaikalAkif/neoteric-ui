@@ -1,0 +1,33 @@
+.preview,
+.preview *,
+.preview *::before,
+.preview *::after {
+  box-sizing: border-box;
+}
+body:has(.preview) {
+  margin: 0;
+  background: #070708;
+  font: 500 15px/1.45 'Hanken Grotesk Variable', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.preview {
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  min-height: 100dvh;
+  padding: 24px;
+}
+.preview p {
+  margin: 0;
+}
+@media (max-width: 480px) {
+  .preview {
+    padding: 12px;
+  }
+  .preview .glass-dock {
+    gap: 0;
+  }
+  .preview .glass-dock button {
+    padding: 0 12px;
+  }
+}

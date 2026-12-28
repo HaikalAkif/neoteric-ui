@@ -1,9 +1,10 @@
-*,
-*::before,
-*::after {
+.home,
+.home *,
+.home *::before,
+.home *::after {
   box-sizing: border-box;
 }
-body {
+body:has(.home, .home-words) {
   margin: 0;
   background: #04070b;
   font: 500 15px/1.45 'Hanken Grotesk Variable', sans-serif;
@@ -38,8 +39,8 @@ body {
   clip-path: inset(50%);
 }
 
-.about,
-.dock,
+.home .about,
+.home .dock,
 .home > main > .glass-window {
   animation: come 0.9s 0.5s backwards;
 }
@@ -48,7 +49,7 @@ body {
     opacity: 0;
   }
 }
-.about {
+.home .about {
   position: absolute;
   top: var(--top);
   left: 50%;
@@ -63,18 +64,29 @@ body {
     color 0.5s,
     opacity 0.2s;
 }
-.about[data-away] {
+.home .about[data-away] {
   opacity: 0;
 }
-.about strong {
+.home .about strong {
   font-size: 17px;
   font-weight: 700;
   white-space: nowrap;
 }
-.about p {
+.home .about p {
   margin: 0;
 }
-.dock {
+.home .about a {
+  order: 1;
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.home .about a:focus-visible {
+  outline: 2px solid;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.home .dock {
   position: absolute;
   bottom: var(--bottom);
   left: 50%;
@@ -95,15 +107,14 @@ body {
   scrollbar-width: none;
   touch-action: pan-y;
 }
-.clock {
+.home .clock {
   display: flex;
   align-items: baseline;
   gap: 8px;
   margin: 0 0 8px;
-  padding: 0 8px;
   font-size: 17px;
 }
-.clock span {
+.home .clock span {
   font-size: 56px;
   font-weight: 650;
   line-height: 1;
@@ -111,11 +122,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.day output {
+.home .day output {
   display: none;
 }
 
-.disc {
+.home .disc {
   position: absolute;
   top: 0;
   left: 0;
@@ -126,15 +137,24 @@ body {
   touch-action: none;
   cursor: grab;
 }
-.disc:active {
+.home .disc:active {
   cursor: grabbing;
 }
-.disc .glass-pane {
+.home .disc .glass-pane {
   height: 100%;
 }
-.disc:focus-visible {
+.home .disc:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 4px;
+}
+
+@media (max-width: 760px), (max-height: 560px) and (min-width: 520px) {
+  .home .about p {
+    flex-basis: 100%;
+  }
+  .home .about a {
+    order: 0;
+  }
 }
 
 /* Phones held upright: everything takes the width, up to a point. */
@@ -145,18 +165,20 @@ body {
     --bar: 68px;
     --head: 88px;
   }
-  .about {
-    display: block;
+  .home .about {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
     width: min(100% - 2 * var(--edge), 480px);
     padding: 12px 16px;
     font-size: 14px;
   }
-  .dock {
+  .home .dock {
     width: min(100% - 2 * var(--edge), 480px);
     gap: 0;
     padding: 6px;
   }
-  .dock button {
+  .home .dock button {
     flex: 1 1 auto;
     flex-direction: column;
     justify-content: center;
@@ -166,7 +188,7 @@ body {
     font-size: 12px;
     line-height: 16px;
   }
-  .dock kbd {
+  .home .dock kbd {
     display: none;
   }
   .home .glass-window {
@@ -195,8 +217,10 @@ body {
     --gap: 12px;
     --side: calc(var(--left) + 84px + var(--gap));
   }
-  .about {
-    display: block;
+  .home .about {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
     left: var(--side);
     width: auto;
     max-width: min(420px, 100% - var(--side) - var(--gap) - 300px - var(--right));
@@ -204,7 +228,7 @@ body {
     font-size: 14px;
     translate: none;
   }
-  .dock {
+  .home .dock {
     top: 50%;
     bottom: auto;
     left: var(--left);
@@ -214,7 +238,7 @@ body {
     padding: 6px;
     translate: 0 -50%;
   }
-  .dock button {
+  .home .dock button {
     flex: none;
     flex-direction: column;
     justify-content: center;
@@ -224,7 +248,7 @@ body {
     font-size: 12px;
     line-height: 16px;
   }
-  .dock kbd {
+  .home .dock kbd {
     display: none;
   }
   .home .glass-window {
@@ -268,4 +292,14 @@ body {
 }
 .home:not([data-live]) .glass-window:not([data-open]) {
   visibility: hidden;
+}
+
+/* Only seen if the scripts do not arrive. */
+.home-words {
+  padding: 24px;
+  color: #e3eeee;
+  animation: come 0.5s 3s backwards;
+}
+.home-words a {
+  color: inherit;
 }

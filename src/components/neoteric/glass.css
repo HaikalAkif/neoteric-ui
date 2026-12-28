@@ -1,3 +1,9 @@
+:where(.glass-pane, .glass-command, .glass-window),
+:where(.glass-pane, .glass-command, .glass-window) *,
+:where(.glass-pane, .glass-command, .glass-window) *::before {
+  box-sizing: border-box;
+}
+
 .glass-scene {
   position: relative;
 }
@@ -120,13 +126,13 @@
   transition-delay: 0s, 0.08s;
 }
 .glass-window-body {
-  padding: 16px;
+  padding: 16px 24px 24px;
 }
 .glass-window header {
   display: flex;
   align-items: center;
   margin-bottom: 8px;
-  padding-left: 8px;
+  margin-right: -8px;
 }
 .glass-window h2 {
   flex: 1;
@@ -230,7 +236,6 @@
 .glass-range {
   display: grid;
   grid-template-columns: 1fr auto;
-  padding: 0 8px;
 }
 .glass-range output {
   font-variant-numeric: tabular-nums;
@@ -267,7 +272,6 @@
   align-items: center;
   justify-content: space-between;
   min-height: 44px;
-  padding: 0 8px;
   cursor: pointer;
 }
 .glass-switch input {
@@ -304,6 +308,13 @@
 }
 .glass-command .glass-pane input {
   outline: 0;
+}
+
+/* A window this narrow keeps its room for what it holds. */
+@media (max-width: 480px) {
+  .glass-window-body {
+    padding: 12px 20px 20px;
+  }
 }
 
 /* Fingers need more room than a pointer. */

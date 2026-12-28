@@ -1,7 +1,7 @@
 # Neoteric UI: research and plan
 
-Status, 28 Dec 2026: step 1 (prove the glass) and a first landing page are built. Run them with `pnpm dev`:
-`/` is the landing page, `/lab.html` the glass lab.
+Status, 28 Dec 2026: the glass, a landing page, four components with docs, and one-command installation are
+built. The site is not hosted yet. Run it with `pnpm dev`: `/`, `/docs` and `/lab`.
 Decided: the brand is Neoteric UI, free and open source, open to contributors.
 
 ## 1. The idea
@@ -83,71 +83,52 @@ team post I could open still calls it an origin trial through Chrome 160.
 | Part | Choice | Why |
 |---|---|---|
 | Framework | React 19, TypeScript | Same audience as the references |
-| Styling | Tailwind CSS v4 and CSS variables | What shadcn users have |
-| Behaviour | Base UI | Stable (1.10) and MIT. UI SDK is still a 0.1 beta |
+| Styling | Plain CSS and CSS variables | Works with or without Tailwind |
+| Behaviour | Native elements so far; Base UI for menus, popovers and selects | Stable (1.10) and MIT. UI SDK is still a 0.1 beta |
 | Glass engine | Our own WebGL2, no dependencies | Porting one shader does not need three.js |
 | Docs site | TanStack Start on Vite, prerendered | Same as Liquid Glass UI, output is static |
-| Distribution | shadcn registry | Users own the code, and no npm name is needed |
+| Distribution | shadcn registry, read straight from GitHub | Users own the code, and it needs no server and no npm name |
 | Hosting | Cloudflare, static | Simple for a prerendered site |
 
 ## 6. Repository structure
 
 ```text
 neoteric-ui/
+├─ registry.json                    # what the shadcn CLI installs
 ├─ src/
 │  ├─ components/neoteric/          # the product: copied into users' projects
-│  │  ├─ engine/
-│  │  │  ├─ renderer.ts             # one shared WebGL2 context, draws only when needed
-│  │  │  ├─ shaders.ts              # HyperGlass optics and frost in GLSL
-│  │  │  ├─ spring.ts               # one spring per edge
-│  │  │  ├─ contrast.ts             # keeps text on a pane readable
-│  │  │  └─ look.ts                 # the four knobs mapped to shader values
+│  │  ├─ engine/                    # shaders, renderer, springs, contrast, and the third-party notices
 │  │  ├─ glass-scene.tsx            # a still backdrop: picture, gradient, canvas
 │  │  ├─ glass-stage.tsx            # a living backdrop, painted by a shader
 │  │  ├─ glass-pane.tsx             # base surface with its gliding lens, used by everything below
-│  │  ├─ glass-window.tsx
-│  │  ├─ glass-dock.tsx
-│  │  ├─ glass-command.tsx
-│  │  ├─ ...
-│  │  └─ index.ts
+│  │  ├─ glass-dock.tsx, glass-command.tsx, glass-window.tsx
+│  │  └─ glass.css
 │  ├─ home/                         # the landing page: silk, disc, light, sound
+│  ├─ lab/                          # the glass lab
 │  ├─ docs/
-│  │  ├─ content/                   # single source of truth, one typed file per page
+│  │  ├─ content.ts                 # single source of truth for the docs
 │  │  └─ demos/                     # live examples; the file is the code shown
-│  ├─ site/                         # header, docs shell, preview frame, tuner
-│  ├─ routes/
-│  │  ├─ index.tsx                  # landing
-│  │  ├─ gallery.tsx                # every component live
-│  │  ├─ tune.tsx                   # four sliders, copy the settings
-│  │  ├─ changelog.tsx
-│  │  └─ docs/$slug.tsx
-│  └─ styles.css
-├─ scripts/
-│  ├─ build-registry.ts             # content -> /r/*.json
-│  └─ build-ai-files.ts             # content -> llms.txt, /docs/*.md, skill reference
-├─ skills/neoteric-ui/SKILL.md      # teaches coding agents to use the kit
-├─ tests/                           # visual, keyboard and performance checks
-├─ registry.json                    # what the shadcn CLI installs
+│  ├─ site/                         # docs page and preview styles
+│  └─ routes/
+├─ scripts/build-ai-files.ts        # content -> llms.txt and /docs/*.md
 └─ LICENSE
 ```
 
-One improvement on Liquid Glass UI: its `button.json` carries the engine files inside it. Ours lists the
-engine once as a `registryDependency`, so component files stay small.
+The engine is installed once, with `glass-pane`. The other items depend on it, so they stay small.
 
 ## 7. Website structure
 
 ```text
 /                  Landing: a room of living silk, one light and a glass disc to throw (built)
-/gallery           All components live, with copy install and copy agent prompt
+/gallery           All components live, with copy install and copy agent prompt (not built)
 /docs              Introduction
 /docs/installation
 /docs/material     The four knobs, dark and light, readable text on glass
 /docs/scenes       Image, video, canvas and gradient backdrops
 /docs/ai           llms.txt and the agent skill
 /docs/<component>
-/lab               Live tuner that exports settings (built, as lab.html)
-/changelog
-/r/<name>.json     Registry
+/lab               Live tuner that exports settings (built)
+/changelog         (not built)
 ```
 
 **Component page, in order:** title and one-line purpose, copy page / Markdown / source, preview and code
@@ -183,6 +164,8 @@ visual identity, not a copy of theirs.
    *Done when* 20 panes run on one page and nothing is drawn while nothing moves.
 3. **0.1 components.** *Done when* each works by keyboard alone, with reduced motion, and without WebGL2.
 4. **Site and registry.** *Done when* a fresh React project can install and run each component with one command.
+   *Result, 28 Dec 2026:* installed with one command into fresh Next.js and Vite projects; both build and draw real glass.
+   Left to do: host the site, a gallery page.
 5. **Launch 0.1,** then continue with 0.2 to 0.4.
 
 ## 10. Risks

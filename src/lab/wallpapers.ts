@@ -44,6 +44,38 @@ export const folds: Paint = (ctx, w, h) => {
   }
 }
 
+/** Folds of silk at dusk, for the previews in the docs. */
+export const dusk: Paint = (ctx, w, h) => {
+  const night = ctx.createLinearGradient(0, 0, w, h)
+  night.addColorStop(0, '#0c3140')
+  night.addColorStop(0.5, '#1d3a47')
+  night.addColorStop(1, '#3a1420')
+  ctx.fillStyle = night
+  ctx.fillRect(0, 0, w, h)
+  const tones = ['#14586a', '#e07a45', '#0f2f3d', '#b5402c', '#f0b98a', '#5a1a26', '#1a6272', '#2b0f1a']
+  tones.forEach((tone, i) => {
+    const y = h * (0.02 + i * 0.145)
+    const edge = () => {
+      ctx.beginPath()
+      ctx.moveTo(-w * 0.05, y + h * 0.3)
+      ctx.bezierCurveTo(w * 0.3, y + h * (0.34 - i * 0.01), w * 0.45, y - h * 0.22, w * 1.05, y - h * (0.16 - i * 0.02))
+    }
+    edge()
+    ctx.lineTo(w * 1.05, h * 1.1)
+    ctx.lineTo(-w * 0.05, h * 1.1)
+    ctx.closePath()
+    const fold = ctx.createLinearGradient(w * 0.5, y - h * 0.08, w * 0.56, y + h * 0.34)
+    fold.addColorStop(0, tone)
+    fold.addColorStop(1, '#0a1820')
+    ctx.fillStyle = fold
+    ctx.fill()
+    edge()
+    ctx.strokeStyle = 'rgb(255 236 214 / 0.55)'
+    ctx.lineWidth = 1.5
+    ctx.stroke()
+  })
+}
+
 /** Bands of colour running across the page. */
 export const ribbons: Paint = (ctx, w, h) => {
   ctx.fillStyle = '#14203f'

@@ -10,20 +10,27 @@ Glass surfaces for React: windows, docks and command palettes that bend what is 
 - **Keyboard and reduced motion** are supported in every component.
 - **No dependencies** beyond React.
 
-## Run it
+## Install
+
+In a project that uses shadcn:
 
 ```sh
-pnpm install
-pnpm dev
+npx shadcn@latest add HaikalAkif/neoteric-ui/glass-dock
 ```
 
-Vite prints the address. `/` is the landing page and `/lab.html` is the glass lab, where you can try your own image.
+The items are `glass-pane`, `glass-dock`, `glass-command` and `glass-window`.
+
+In any other React project, copy all of them. They do not need Tailwind:
+
+```sh
+npx degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric
+```
 
 ## Use it
 
 ```tsx
-import { GlassScene } from './components/neoteric/glass-scene'
-import { GlassPane } from './components/neoteric/glass-pane'
+import { GlassScene } from '@/components/neoteric/glass-scene'
+import { GlassPane } from '@/components/neoteric/glass-pane'
 
 const paint = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
   const sky = ctx.createLinearGradient(0, 0, width, height)
@@ -44,9 +51,20 @@ export function Example() {
 
 A web page cannot read the pixels behind an element, so the glass bends a backdrop that the scene owns, not other page content.
 
+## Run the site
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Vite prints the address. `/` is the landing page, `/docs` the docs, and `/lab` the glass lab, where you can try your own image.
+`pnpm build` writes a static site to `dist/client`.
+
 ## Contributing
 
-Issues and pull requests are welcome. [PLAN.md](PLAN.md) has the roadmap and the reasons behind the main decisions.
+Issues and pull requests are welcome. The docs, their Markdown copies and `llms.txt` all come from
+[src/docs/content.ts](src/docs/content.ts), and each demo in [src/docs/demos](src/docs/demos) is also the code the docs show. [PLAN.md](PLAN.md) has the roadmap and the reasons behind the main decisions.
 Run `pnpm build` before you open a pull request: it checks the types and builds the site.
 
 ## Credits and licence

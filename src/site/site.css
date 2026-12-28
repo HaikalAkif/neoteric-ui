@@ -1,0 +1,411 @@
+/* The docs are plain, so that the only glass on the page is in the previews.
+   Space comes in steps of 4: 4, 8, 12, 16, 24, 32, 48, 64. */
+html:has(.site) {
+  --paper: #f3f6f6;
+  --sheet: #e7edee;
+  --ink: #0c1b22;
+  --soft: #45575e;
+  --line: #ccd7d9;
+  --mark: #9c3218;
+  --page: 16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.site) {
+    --paper: #081015;
+    --sheet: #101c23;
+    --ink: #e6efef;
+    --soft: #a3b4b8;
+    --line: #22333b;
+    --mark: #f2946f;
+    color-scheme: dark;
+  }
+}
+html:has(.site) {
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+}
+body:has(.site) {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 16px/1.6 'Hanken Grotesk Variable', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 600px) {
+  html:has(.site) {
+    --page: 24px;
+  }
+}
+@media (min-width: 960px) {
+  html:has(.site) {
+    --page: 32px;
+  }
+  html:has(.site) {
+    scroll-padding-top: 32px;
+  }
+}
+
+.site {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  & {
+    display: grid;
+    grid-template: 'top' auto 'menu' auto 'main' 1fr / minmax(0, 1fr);
+    padding: 0 max(var(--page), env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(var(--page), env(safe-area-inset-left));
+  }
+  a {
+    color: var(--mark);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  & :focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+  .skip {
+    position: absolute;
+    left: 16px;
+    z-index: 3;
+    padding: 8px 16px;
+    background: var(--paper);
+    translate: 0 -100px;
+  }
+  .skip:focus {
+    translate: 0 8px;
+  }
+  .site-top {
+    grid-area: top;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 64px;
+  }
+  .site-top a {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 8px;
+    color: var(--ink);
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .site-top a:last-child {
+    margin-right: -8px;
+  }
+  .site-top .brand {
+    margin: 0 auto 0 -8px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  nav h2 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  nav li {
+    list-style: none;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--soft);
+    text-decoration: none;
+  }
+  nav a:hover,
+  .site-top a:hover {
+    color: var(--mark);
+  }
+  nav a[aria-current] {
+    color: var(--ink);
+    font-weight: 650;
+  }
+  aside,
+  .on-page {
+    display: none;
+  }
+  .menu {
+    grid-area: menu;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 calc(-1 * var(--page));
+    padding: 0 var(--page);
+    border-block: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu summary::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -2px;
+  }
+  .menu[open] summary::after {
+    rotate: 225deg;
+    translate: 0 2px;
+  }
+  .menu nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 8px 0 16px;
+  }
+  .menu nav a {
+    min-height: 44px;
+  }
+  main {
+    grid-area: main;
+    min-width: 0;
+    max-width: 720px;
+    padding-top: 32px;
+  }
+  main h1 {
+    margin: 0;
+    font-size: clamp(36px, 28px + 2vw, 52px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  main .summary {
+    margin: 12px 0 0;
+    color: var(--soft);
+    font-size: 18px;
+    text-wrap: pretty;
+  }
+  main section:not(.demo) {
+    margin-top: 48px;
+  }
+  main h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  main p,
+  main section ul {
+    margin: 0 0 16px;
+    max-width: 66ch;
+    text-wrap: pretty;
+  }
+  main section ul {
+    padding-left: 20px;
+  }
+  main li + li {
+    margin-top: 4px;
+  }
+  main section > :last-child {
+    margin-bottom: 0;
+  }
+  code,
+  kbd,
+  pre {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 14px;
+  }
+  main p code,
+  main li code,
+  main dd code {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: var(--sheet);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+  .code {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 0 16px;
+    border-radius: 12px;
+    background: var(--sheet);
+  }
+  .code pre {
+    flex: 1;
+    min-width: 0;
+    max-height: 560px;
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    line-height: 1.6;
+    tab-size: 2;
+  }
+  .code button {
+    flex: none;
+    margin: 8px;
+    height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--sheet);
+    color: var(--mark);
+    font: 600 14px 'Hanken Grotesk Variable', sans-serif;
+    cursor: pointer;
+  }
+  [data-token='note'] {
+    color: var(--soft);
+  }
+  [data-token='text'] {
+    color: var(--mark);
+  }
+  [data-token='word'] {
+    font-weight: 700;
+  }
+  .rows {
+    margin: 0 0 24px;
+    border-top: 1px solid var(--line);
+  }
+  .rows > div {
+    display: grid;
+    gap: 4px 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rows dt code {
+    font-weight: 700;
+  }
+  .rows dt span {
+    color: var(--soft);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .rows dd {
+    margin: 0;
+  }
+  .demo {
+    margin-top: 32px;
+  }
+  .demo-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 -8px 4px;
+  }
+  .demo-bar span {
+    flex: 1;
+  }
+  .demo-bar :is(button, a) {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    font: 550 15px 'Hanken Grotesk Variable', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .demo-bar button[aria-pressed='true'] {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .demo iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    margin: 0 auto;
+    border: 0;
+    border-radius: 16px;
+    background: #070708;
+  }
+  .demo iframe[hidden] {
+    display: none;
+  }
+  .demo iframe[data-phone] {
+    width: min(100%, 375px);
+  }
+  main footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 64px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  main footer a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 599px) {
+    .demo-width {
+      display: none !important;
+    }
+  }
+  @media (min-width: 600px) {
+    .rows > div {
+      grid-template-columns: 232px minmax(0, 1fr);
+    }
+    .rows dt span {
+      display: block;
+    }
+  }
+  @media (min-width: 960px) {
+    & {
+      grid-template: 'top top' auto 'side main' 1fr / 200px minmax(0, 1fr);
+      column-gap: 48px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .menu {
+      display: none;
+    }
+    aside,
+    .on-page {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      max-height: 100dvh;
+      padding: 32px 0;
+      overflow-y: auto;
+    }
+    aside {
+      display: block;
+      grid-area: side;
+    }
+    aside nav {
+      display: grid;
+      gap: 24px;
+    }
+  }
+  @media (min-width: 1200px) {
+    & {
+      grid-template: 'top top top' auto 'side main toc' 1fr / 200px minmax(0, 1fr) 168px;
+      column-gap: 64px;
+    }
+    .on-page {
+      display: block;
+      grid-area: toc;
+    }
+  }
+}

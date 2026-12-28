@@ -1,13 +1,12 @@
 import '@fontsource-variable/hanken-grotesk'
-import { StrictMode, useCallback, useRef, useState, type ChangeEvent, type ReactNode, type RefObject } from 'react'
-import { createRoot } from 'react-dom/client'
+import { useCallback, useRef, useState, type ChangeEvent, type ReactNode, type RefObject } from 'react'
 
 import type { Reading } from '../components/neoteric/engine/contrast'
 import { DEFAULT_LOOK, type Appearance, type Look } from '../components/neoteric/engine/look'
 import { schedule, stats, type Paint } from '../components/neoteric/engine/renderer'
 import { GlassPane, type GlassPaneProps } from '../components/neoteric/glass-pane'
 import { GlassScene } from '../components/neoteric/glass-scene'
-import './prototype.css'
+import './lab.css'
 import { useDrag } from '../components/neoteric/use-drag'
 import { folds, photo, ribbons, testCard } from './wallpapers'
 
@@ -51,7 +50,7 @@ function Choice<T extends string>({ label, value, options, onChange }: { label: 
   )
 }
 
-function Prototype() {
+export default function Lab() {
   const [wallpapers, setWallpapers] = useState<{ id: string; name: string; note: string; paint: Paint }[]>([
     { id: 'folds', name: 'Folds', note: 'Dark', paint: folds },
     { id: 'ribbons', name: 'Ribbons', note: 'Colourful', paint: ribbons },
@@ -99,7 +98,7 @@ function Prototype() {
 
   return (
     <GlassScene paint={paint} className="stage">
-      <h1 className="visually-hidden">Neoteric UI glass prototype</h1>
+      <h1 className="visually-hidden">Neoteric UI glass lab</h1>
 
       <MovablePane {...glass} title="Wallpaper" className="wallpaper-pane" radius={22} lensOn={row} lensRadius={12} onReading={showReading}>
         <fieldset className="rows">
@@ -163,9 +162,3 @@ const Action = ({ onClick, children }: { onClick: () => void; children: ReactNod
 )
 
 if (import.meta.env.DEV) Object.assign(window, { glassStats: stats })
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <Prototype />
-  </StrictMode>,
-)

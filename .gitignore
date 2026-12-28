@@ -3,3 +3,7 @@ dist
 .DS_Store
 *.local
 .playwright-mcp
+
+# Made by scripts/build-ai-files.ts
+public/llms.txt
+public/docs
