@@ -1,17 +1,22 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties, type ElementType } from 'react'
 
 import type { Reading } from './engine/contrast'
 import { DEFAULT_LOOK, opticsOf, type Appearance, type Look, type Optics } from './engine/look'
 import type { PaneModel } from './engine/pane'
 import { canDraw, onCanDraw, Pane, schedule } from './engine/renderer'
 import { StagePane } from './engine/stage'
-import { useScene } from './glass-scene'
+import { GlassDefaults, useScene } from './glass-scene'
 import { useStage } from './glass-stage'
 import './glass.css'
 
+/** Whether a component stands inside a pane, on glass that is there already. */
+export const InPane = createContext(false)
+
 export type GlassPaneProps = ComponentProps<'div'> & {
+  /** The element it is: a `div` if left out. */
+  as?: ElementType
   look?: Look
   appearance?: Appearance
   /** Corner radius, CSS px. */
@@ -32,8 +37,9 @@ export type GlassPaneProps = ComponentProps<'div'> & {
 }
 
 export function GlassPane({
-  look = DEFAULT_LOOK,
-  appearance = 'dark',
+  as: Tag = 'div',
+  look: ownLook,
+  appearance: ownAppearance,
   radius = 20,
   lensOn = null,
   lensRadius = 10,
@@ -45,11 +51,23 @@ export function GlassPane({
   className = '',
   style,
   children,
+  ref,
   ...rest
 }: GlassPaneProps) {
+  const defaults = useContext(GlassDefaults)
+  const look = ownLook ?? defaults.look ?? DEFAULT_LOOK
+  const appearance = ownAppearance ?? defaults.appearance ?? 'dark'
   const scene = useScene()
   const stage = useStage()
   const element = useRef<HTMLDivElement>(null)
+  const hold = useCallback(
+    (el: HTMLDivElement | null) => {
+      element.current = el
+      if (typeof ref === 'function') return ref(el)
+      if (ref) ref.current = el
+    },
+    [ref],
+  )
   const canvas = useRef<HTMLCanvasElement>(null)
   const [pane, setPane] = useState<PaneModel | null>(null)
   const drawable = useSyncExternalStore(onCanDraw, canDraw, () => false)
@@ -108,9 +126,9 @@ export function GlassPane({
   } as CSSProperties
 
   return (
-    <div {...rest} ref={element} className={`glass-pane ${className}`} data-glass={appearance} data-plain={drawn || onStage ? undefined : ''} style={css}>
+    <Tag {...rest} ref={hold} className={`glass-pane ${className}`} data-glass={appearance} data-plain={drawn || onStage ? undefined : ''} style={css}>
       {drawn && <canvas ref={canvas} className="glass-pane-canvas" aria-hidden="true" />}
-      {children}
-    </div>
+      <InPane value={true}>{children}</InPane>
+    </Tag>
   )
 }

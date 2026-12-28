@@ -4,8 +4,9 @@ import { lazy, Suspense } from 'react'
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
 import { demos } from '../docs/demos'
-import { dusk } from '../lab/wallpapers'
+import { dawn, dusk } from '../lab/wallpapers'
 import '../site/preview.css'
+import { READ_THEME, useTheme } from '../site/theme'
 
 const parts = Object.fromEntries(Object.entries(demos).map(([name, load]) => [name, lazy(load)]))
 
@@ -14,16 +15,17 @@ export const Route = createFileRoute('/preview/$name')({
   loader: ({ params }) => {
     if (!demos[params.name]) throw notFound()
   },
-  head: ({ params }) => ({ meta: [{ title: `${params.name}: Neoteric UI` }, { name: 'robots', content: 'noindex' }, { name: 'color-scheme', content: 'dark' }] }),
+  head: ({ params }) => ({ meta: [{ title: `${params.name}: Neoteric UI` }, { name: 'robots', content: 'noindex' }, { name: 'color-scheme', content: 'light dark' }], scripts: [{ children: READ_THEME }] }),
   component: Preview,
 })
 
 function Preview() {
   const Demo = parts[Route.useParams().name]
+  const theme = useTheme()
   return (
     <ClientOnly>
       <Suspense>
-        <GlassScene paint={dusk} className="preview">
+        <GlassScene paint={theme === 'dark' ? dusk : dawn} appearance={theme} className="preview">
           <Demo />
         </GlassScene>
       </Suspense>

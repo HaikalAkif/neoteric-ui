@@ -1,11 +1,12 @@
-import '@fontsource-variable/hanken-grotesk'
-import { useCallback, useEffect, useMemo, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 
 import { DEFAULT_LOOK, type Appearance, type Look } from '../components/neoteric/engine/look'
 import { GlassCommand, type Command } from '../components/neoteric/glass-command'
 import { GlassDock } from '../components/neoteric/glass-dock'
 import { GlassPane } from '../components/neoteric/glass-pane'
+import { GlassSlider } from '../components/neoteric/glass-slider'
 import { GlassStage } from '../components/neoteric/glass-stage'
+import { GlassSwitch } from '../components/neoteric/glass-switch'
 import { GlassWindow } from '../components/neoteric/glass-window'
 import { RELEASED, REPO } from '../docs/content'
 import './home.css'
@@ -52,17 +53,6 @@ const ICONS = {
   sound: <Icon><path d="M4 10v4h3l4 4V6l-4 4zM15 9.5a4 4 0 0 1 0 5M17.8 7a8 8 0 0 1 0 10" /></Icon>,
   silent: <Icon><path d="M4 10v4h3l4 4V6l-4 4zM16 10l4 4m0-4-4 4" /></Icon>,
   search: <Icon><circle cx="11" cy="11" r="6" /><path d="m15.5 15.5 4 4" /></Icon>,
-}
-
-function Range({ label, value, shown, onChange, className = '', ...rest }: { label: string; value: number; shown: string; onChange: (value: number) => void; className?: string; max?: number; step?: number }) {
-  const max = rest.max ?? 100
-  return (
-    <label className={`glass-range ${className}`}>
-      <span>{label}</span>
-      <output>{shown}</output>
-      <input type="range" min={0} max={max} step={rest.step ?? 1} value={value} aria-valuetext={shown} style={{ '--at': value / max } as CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
-    </label>
-  )
 }
 
 function GlassDisc({ appearance }: { appearance: Appearance }) {
@@ -180,8 +170,8 @@ export default function Home() {
         </h1>
         <GlassPane {...glass} radius={20} className="about" present={!searching} data-away={searching ? '' : undefined}>
           <strong>Neoteric UI</strong>
-          <a href="/docs">Docs</a>
-          <p>Glass components for React, in development. Throw the disc, or touch the silk.</p>
+          <a href="/docs">Read the docs</a>
+          <p>Glass components for React, free and open source. Throw the disc, or touch the silk.</p>
         </GlassPane>
         <GlassDisc appearance={glass.appearance} />
         <GlassWindow {...glass} title={view === 'light' ? 'Light' : 'Glass'} open={open && !searching} onClose={() => setOpen(false)}>
@@ -190,11 +180,8 @@ export default function Home() {
               <p className="clock">
                 <span>{clock(hour)}</span> {nameOf(hour)}
               </p>
-              <Range label="Time of day" className="day" value={hour} max={23.9} step={0.1} shown={clock(hour)} onChange={(to) => goTo(to)} />
-              <label className="glass-switch">
-                <span>Let the day pass</span>
-                <input type="checkbox" role="switch" checked={passing} onChange={(e) => goTo(room.silk.hour, e.target.checked)} />
-              </label>
+              <GlassSlider label="Time of day" className="day" value={hour} max={23.9} step={0.1} format={clock} onChange={(to) => goTo(to)} />
+              <GlassSwitch label="Let the day pass" checked={passing} onChange={(on) => goTo(room.silk.hour, on)} />
               <button type="button" className="glass-button" onClick={() => goTo(localHour())}>
                 Back to my time
               </button>
@@ -202,7 +189,7 @@ export default function Home() {
           ) : (
             <>
               {KNOBS.map(({ key, label }) => (
-                <Range key={key} label={label} value={look[key]} shown={String(look[key])} onChange={(v) => setLook({ ...look, [key]: v })} />
+                <GlassSlider key={key} label={label} value={look[key]} onChange={(v) => setLook({ ...look, [key]: v })} />
               ))}
               <button type="button" className="glass-button" onClick={() => setLook(DEFAULT_LOOK)}>
                 Reset the glass

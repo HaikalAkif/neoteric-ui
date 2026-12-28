@@ -1,7 +1,7 @@
 {
   "name": "neoteric-ui",
   "description": "Glass surfaces for React that bend what is behind them",
-  "version": "0.0.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -13,9 +13,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/geologica": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@tanstack/react-router": "^1.172.1",
     "@tanstack/react-start": "^1.170.3",
+    "lenis": "^1.3.32",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

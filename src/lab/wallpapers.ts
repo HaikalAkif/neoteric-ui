@@ -44,15 +44,12 @@ export const folds: Paint = (ctx, w, h) => {
   }
 }
 
-/** Folds of silk at dusk, for the previews in the docs. */
-export const dusk: Paint = (ctx, w, h) => {
+type Silk = { back: string[]; tones: string[]; shade: string; edge: string }
+const silk = ({ back, tones, shade, edge: shine }: Silk): Paint => (ctx, w, h) => {
   const night = ctx.createLinearGradient(0, 0, w, h)
-  night.addColorStop(0, '#0c3140')
-  night.addColorStop(0.5, '#1d3a47')
-  night.addColorStop(1, '#3a1420')
+  back.forEach((tone, i) => night.addColorStop(i / (back.length - 1), tone))
   ctx.fillStyle = night
   ctx.fillRect(0, 0, w, h)
-  const tones = ['#14586a', '#e07a45', '#0f2f3d', '#b5402c', '#f0b98a', '#5a1a26', '#1a6272', '#2b0f1a']
   tones.forEach((tone, i) => {
     const y = h * (0.02 + i * 0.145)
     const edge = () => {
@@ -66,15 +63,29 @@ export const dusk: Paint = (ctx, w, h) => {
     ctx.closePath()
     const fold = ctx.createLinearGradient(w * 0.5, y - h * 0.08, w * 0.56, y + h * 0.34)
     fold.addColorStop(0, tone)
-    fold.addColorStop(1, '#0a1820')
+    fold.addColorStop(1, shade)
     ctx.fillStyle = fold
     ctx.fill()
     edge()
-    ctx.strokeStyle = 'rgb(255 236 214 / 0.55)'
+    ctx.strokeStyle = shine
     ctx.lineWidth = 1.5
     ctx.stroke()
   })
 }
+
+/** Folds of silk at dusk and at dawn, for the previews in the docs. */
+export const dusk = silk({
+  back: ['#0c3140', '#1d3a47', '#3a1420'],
+  tones: ['#14586a', '#e07a45', '#0f2f3d', '#b5402c', '#f0b98a', '#5a1a26', '#1a6272', '#2b0f1a'],
+  shade: '#0a1820',
+  edge: 'rgb(255 236 214 / 0.55)',
+})
+export const dawn = silk({
+  back: ['#cfe6e8', '#e9eff0', '#f6d9cc'],
+  tones: ['#8fc6cf', '#f4a882', '#dcebed', '#e98a72', '#fbe0c6', '#f0b7a8', '#7fbcc8', '#f7e6dc'],
+  shade: '#eef3f3',
+  edge: 'rgb(255 255 255 / 0.9)',
+})
 
 /** Bands of colour running across the page. */
 export const ribbons: Paint = (ctx, w, h) => {
@@ -115,10 +126,10 @@ export const testCard: Paint = (ctx, w, h) => {
     ctx.fillRect(cell * 4 * i, cell * 10, cell * 4, cell * 2)
   })
   ctx.fillStyle = '#111318'
-  ctx.font = `650 ${Math.max(56, w * 0.1)}px "Hanken Grotesk Variable", sans-serif`
+  ctx.font = `650 ${Math.max(56, w * 0.1)}px "Geologica Variable", sans-serif`
   ctx.textBaseline = 'middle'
   ctx.fillText('Straight lines', cell, cell * 7)
-  ctx.font = '500 17px "Hanken Grotesk Variable", sans-serif'
+  ctx.font = '500 17px "Geologica Variable", sans-serif'
   for (let y = cell * 13; y < h; y += cell) ctx.fillText('The rim should bend these words, and the middle should blur them. '.repeat(6), cell, y)
 }
 

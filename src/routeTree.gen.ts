@@ -10,20 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DocsRouteRouteImport } from './routes/docs/route'
+import { Route as SiteRouteRouteImport } from './routes/_site/route'
 import { Route as LabRouteImport } from './routes/lab'
-import { Route as DocsIndexRouteImport } from './routes/docs/index'
-import { Route as DocsSlugRouteImport } from './routes/docs/$slug'
+import { Route as SiteChangelogRouteImport } from './routes/_site/changelog'
 import { Route as PreviewNameRouteImport } from './routes/preview.$name'
+import { Route as SiteDocsIndexRouteImport } from './routes/_site/docs/index'
+import { Route as SiteDocsSlugRouteImport } from './routes/_site/docs/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsRouteRoute = DocsRouteRouteImport.update({
-  id: '/docs',
-  path: '/docs',
+const SiteRouteRoute = SiteRouteRouteImport.update({
+  id: '/_site',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabRoute = LabRouteImport.update({
@@ -31,65 +31,73 @@ const LabRoute = LabRouteImport.update({
   path: '/lab',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsIndexRoute = DocsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DocsRouteRoute,
-} as any)
-const DocsSlugRoute = DocsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => DocsRouteRoute,
+const SiteChangelogRoute = SiteChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
+  getParentRoute: () => SiteRouteRoute,
 } as any)
 const PreviewNameRoute = PreviewNameRouteImport.update({
   id: '/preview/$name',
   path: '/preview/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiteDocsIndexRoute = SiteDocsIndexRouteImport.update({
+  id: '/docs/',
+  path: '/docs/',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteDocsSlugRoute = SiteDocsSlugRouteImport.update({
+  id: '/docs/$slug',
+  path: '/docs/$slug',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/docs': typeof DocsRouteRouteWithChildren
   '/lab': typeof LabRoute
-  '/docs/$slug': typeof DocsSlugRoute
+  '/changelog': typeof SiteChangelogRoute
   '/preview/$name': typeof PreviewNameRoute
-  '/docs/': typeof DocsIndexRoute
+  '/docs/$slug': typeof SiteDocsSlugRoute
+  '/docs/': typeof SiteDocsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/lab': typeof LabRoute
-  '/docs/$slug': typeof DocsSlugRoute
+  '/changelog': typeof SiteChangelogRoute
   '/preview/$name': typeof PreviewNameRoute
-  '/docs': typeof DocsIndexRoute
+  '/docs/$slug': typeof SiteDocsSlugRoute
+  '/docs': typeof SiteDocsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/docs': typeof DocsRouteRouteWithChildren
+  '/_site': typeof SiteRouteRouteWithChildren
   '/lab': typeof LabRoute
-  '/docs/$slug': typeof DocsSlugRoute
+  '/_site/changelog': typeof SiteChangelogRoute
   '/preview/$name': typeof PreviewNameRoute
-  '/docs/': typeof DocsIndexRoute
+  '/_site/docs/$slug': typeof SiteDocsSlugRoute
+  '/_site/docs/': typeof SiteDocsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/docs' | '/lab' | '/docs/$slug' | '/preview/$name' | '/docs/'
+    '/' | '/lab' | '/changelog' | '/preview/$name' | '/docs/$slug' | '/docs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/lab' | '/docs/$slug' | '/preview/$name' | '/docs'
+  to: '/' | '/lab' | '/changelog' | '/preview/$name' | '/docs/$slug' | '/docs'
   id:
     | '__root__'
     | '/'
-    | '/docs'
+    | '/_site'
     | '/lab'
-    | '/docs/$slug'
+    | '/_site/changelog'
     | '/preview/$name'
-    | '/docs/'
+    | '/_site/docs/$slug'
+    | '/_site/docs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DocsRouteRoute: typeof DocsRouteRouteWithChildren
+  SiteRouteRoute: typeof SiteRouteRouteWithChildren
   LabRoute: typeof LabRoute
   PreviewNameRoute: typeof PreviewNameRoute
 }
@@ -103,11 +111,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs': {
-      id: '/docs'
-      path: '/docs'
-      fullPath: '/docs'
-      preLoaderRoute: typeof DocsRouteRouteImport
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab': {
@@ -117,19 +125,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LabRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs/': {
-      id: '/docs/'
-      path: '/'
-      fullPath: '/docs/'
-      preLoaderRoute: typeof DocsIndexRouteImport
-      parentRoute: typeof DocsRouteRoute
-    }
-    '/docs/$slug': {
-      id: '/docs/$slug'
-      path: '/$slug'
-      fullPath: '/docs/$slug'
-      preLoaderRoute: typeof DocsSlugRouteImport
-      parentRoute: typeof DocsRouteRoute
+    '/_site/changelog': {
+      id: '/_site/changelog'
+      path: '/changelog'
+      fullPath: '/changelog'
+      preLoaderRoute: typeof SiteChangelogRouteImport
+      parentRoute: typeof SiteRouteRoute
     }
     '/preview/$name': {
       id: '/preview/$name'
@@ -138,26 +139,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreviewNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site/docs/': {
+      id: '/_site/docs/'
+      path: '/docs'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof SiteDocsIndexRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/docs/$slug': {
+      id: '/_site/docs/$slug'
+      path: '/docs/$slug'
+      fullPath: '/docs/$slug'
+      preLoaderRoute: typeof SiteDocsSlugRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
   }
 }
 
-interface DocsRouteRouteChildren {
-  DocsSlugRoute: typeof DocsSlugRoute
-  DocsIndexRoute: typeof DocsIndexRoute
+interface SiteRouteRouteChildren {
+  SiteChangelogRoute: typeof SiteChangelogRoute
+  SiteDocsSlugRoute: typeof SiteDocsSlugRoute
+  SiteDocsIndexRoute: typeof SiteDocsIndexRoute
 }
 
-const DocsRouteRouteChildren: DocsRouteRouteChildren = {
-  DocsSlugRoute: DocsSlugRoute,
-  DocsIndexRoute: DocsIndexRoute,
+const SiteRouteRouteChildren: SiteRouteRouteChildren = {
+  SiteChangelogRoute: SiteChangelogRoute,
+  SiteDocsSlugRoute: SiteDocsSlugRoute,
+  SiteDocsIndexRoute: SiteDocsIndexRoute,
 }
 
-const DocsRouteRouteWithChildren = DocsRouteRoute._addFileChildren(
-  DocsRouteRouteChildren,
+const SiteRouteRouteWithChildren = SiteRouteRoute._addFileChildren(
+  SiteRouteRouteChildren,
 )
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DocsRouteRoute: DocsRouteRouteWithChildren,
+  SiteRouteRoute: SiteRouteRouteWithChildren,
   LabRoute: LabRoute,
   PreviewNameRoute: PreviewNameRoute,
 }

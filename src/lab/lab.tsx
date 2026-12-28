@@ -1,4 +1,3 @@
-import '@fontsource-variable/hanken-grotesk'
 import { useCallback, useRef, useState, type ChangeEvent, type ReactNode, type RefObject } from 'react'
 
 import type { Reading } from '../components/neoteric/engine/contrast'

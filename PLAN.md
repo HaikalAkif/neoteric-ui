@@ -84,11 +84,13 @@ team post I could open still calls it an origin trial through Chrome 160.
 |---|---|---|
 | Framework | React 19, TypeScript | Same audience as the references |
 | Styling | Plain CSS and CSS variables | Works with or without Tailwind |
-| Behaviour | Native elements so far; Base UI for menus, popovers and selects | Stable (1.10) and MIT. UI SDK is still a 0.1 beta |
+| Behaviour | Native elements so far, menus and dialogs included; Base UI if selects and popovers need it | Stable (1.10) and MIT. UI SDK is still a 0.1 beta |
 | Glass engine | Our own WebGL2, no dependencies | Porting one shader does not need three.js |
 | Docs site | TanStack Start on Vite, prerendered | Same as Liquid Glass UI, output is static |
 | Distribution | shadcn registry, read straight from GitHub | Users own the code, and it needs no server and no npm name |
-| Hosting | Cloudflare, static | Simple for a prerendered site |
+| Hosting | A Cloudflare Worker that serves static files, at neoteric-ui.haikalakif.com | Simple for a prerendered site. `pnpm run deploy` builds and publishes it |
+| Type | Geologica, and JetBrains Mono for code | One family for the site and the word on the silk |
+| Scrolling | Lenis, in the docs only | Off with reduced motion |
 
 ## 6. Repository structure
 
@@ -101,16 +103,18 @@ neoteric-ui/
 │  │  ├─ glass-scene.tsx            # a still backdrop: picture, gradient, canvas
 │  │  ├─ glass-stage.tsx            # a living backdrop, painted by a shader
 │  │  ├─ glass-pane.tsx             # base surface with its gliding lens, used by everything below
-│  │  ├─ glass-dock.tsx, glass-command.tsx, glass-window.tsx
+│  │  ├─ glass-dock.tsx, glass-command.tsx, glass-window.tsx, glass-dialog.tsx, glass-menu.tsx, glass-tabs.tsx,
+│  │  │  glass-toast.tsx, glass-button.tsx, glass-slider.tsx, glass-switch.tsx
 │  │  └─ glass.css
 │  ├─ home/                         # the landing page: silk, disc, light, sound
 │  ├─ lab/                          # the glass lab
 │  ├─ docs/
 │  │  ├─ content.ts                 # single source of truth for the docs
 │  │  └─ demos/                     # live examples; the file is the code shown
-│  ├─ site/                         # docs page and preview styles
+│  ├─ site/                         # docs page, theme switch and preview styles
 │  └─ routes/
-├─ scripts/build-ai-files.ts        # content -> llms.txt and /docs/*.md
+├─ scripts/build-ai-files.ts        # content -> llms.txt, sitemap and Markdown copies
+├─ skills/neoteric-ui/              # the skill for coding agents
 └─ LICENSE
 ```
 
@@ -128,7 +132,7 @@ The engine is installed once, with `glass-pane`. The other items depend on it, s
 /docs/ai           llms.txt and the agent skill
 /docs/<component>
 /lab               Live tuner that exports settings (built)
-/changelog         (not built)
+/changelog
 ```
 
 **Component page, in order:** title and one-line purpose, copy page / Markdown / source, preview and code
@@ -141,9 +145,9 @@ visual identity, not a copy of theirs.
 
 | Release | Components |
 |---|---|
-| **0.1 Foundation** | Scene, Stage, Pane, Lens, Dock, Command palette, Window (first versions built); Button |
-| **0.2 Desktop** | Sidebar, Menu, Popover, Tabs, Dialog |
-| **0.3 Controls** | Switch, Slider, Select, Input, Toast, Tooltip |
+| **0.1 Foundation** (built) | Scene, Stage, Pane, Lens, Dock, Command palette, Window |
+| **0.2 Controls** (built) | Button, Tabs, Menu, Dialog, Toast, Slider, Switch |
+| **0.3 Forms and desktop** | Input, Select, Popover, Tooltip, Sidebar |
 | **0.4 Showpieces** | Control centre, Media player, Notification stack, App switcher |
 
 ## 9. Build order
@@ -165,8 +169,8 @@ visual identity, not a copy of theirs.
 3. **0.1 components.** *Done when* each works by keyboard alone, with reduced motion, and without WebGL2.
 4. **Site and registry.** *Done when* a fresh React project can install and run each component with one command.
    *Result, 28 Dec 2026:* installed with one command into fresh Next.js and Vite projects; both build and draw real glass.
-   Left to do: host the site, a gallery page.
-5. **Launch 0.1,** then continue with 0.2 to 0.4.
+   The site is hosted. Left to do: a gallery page.
+5. **Continue with 0.3 and 0.4.**
 
 ## 10. Risks
 

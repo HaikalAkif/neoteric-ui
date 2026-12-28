@@ -42,7 +42,7 @@ export class PaneModel {
   private lensKey = ''
   private lensOpacity = 0
   /** 0 on dark glass, 1 on light. */
-  private day: number
+  protected day: number
 
   constructor(element: HTMLElement, options: PaneOptions, wake: () => void) {
     this.element = element

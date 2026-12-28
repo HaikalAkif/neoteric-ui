@@ -10,5 +10,8 @@
 /preview/*
   X-Robots-Tag: noindex
 
+/changelog.md
+  X-Robots-Tag: noindex
+
 /docs/*.md
   X-Robots-Tag: noindex

@@ -1,0 +1,16 @@
+'use client'
+
+import type { CSSProperties } from 'react'
+
+export type GlassSliderProps = { label: string; value: number; onChange: (value: number) => void; min?: number; max?: number; step?: number; /** The value as it is shown and read aloud. */ format?: (value: number) => string; className?: string; disabled?: boolean }
+
+/** A value on a line, for use inside a pane. */
+export function GlassSlider({ label, value, onChange, min = 0, max = 100, step = 1, format = String, className = '', disabled }: GlassSliderProps) {
+  return (
+    <label className={`glass-range ${className}`}>
+      <span>{label}</span>
+      <output>{format(value)}</output>
+      <input type="range" {...{ min, max, step, value, disabled }} aria-valuetext={format(value)} style={{ '--at': (value - min) / (max - min || 1) } as CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
+    </label>
+  )
+}

@@ -32,6 +32,11 @@
           "target": "@components/neoteric/glass.css"
         },
         {
+          "path": "src/components/neoteric/engine/follow.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/follow.ts"
+        },
+        {
           "path": "src/components/neoteric/engine/contrast.ts",
           "type": "registry:component",
           "target": "@components/neoteric/engine/contrast.ts"
@@ -131,6 +136,125 @@
           "path": "src/components/neoteric/use-drag.ts",
           "type": "registry:component",
           "target": "@components/neoteric/use-drag.ts"
+        }
+      ]
+    },
+    {
+      "name": "glass-button",
+      "type": "registry:component",
+      "title": "Glass Button",
+      "description": "A button of glass that lights up under the pointer.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-button.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-tabs",
+      "type": "registry:component",
+      "title": "Glass Tabs",
+      "description": "Views of one thing in a single pane, with a lens that glides to the open one.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-menu",
+      "type": "registry:component",
+      "title": "Glass Menu",
+      "description": "A button that opens a short list of actions.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-button"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-dialog",
+      "type": "registry:component",
+      "title": "Glass Dialog",
+      "description": "Asks one thing over the whole page, which dims and waits.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-button"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-toast",
+      "type": "registry:component",
+      "title": "Glass Toast",
+      "description": "Short messages from anywhere in the app.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-toast.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-slider",
+      "type": "registry:component",
+      "title": "Glass Slider",
+      "description": "A value on a line, for use inside a pane.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-switch",
+      "type": "registry:component",
+      "title": "Glass Switch",
+      "description": "Turns one thing on or off, for use inside a pane.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-switch.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-switch.tsx"
         }
       ]
     }

@@ -5,6 +5,9 @@ export type Block =
   | string
   | { list: string[] }
   | { code: string; file?: string }
+  /** A command that downloads a tool and runs it, shown for each package manager. */
+  | { run: string }
+  | { changes: [kind: 'New' | 'Improved' | 'Fixed', text: string][] }
   | { props: [name: string, type: string, what: string][] }
   | { keys: [keys: string, does: string][] }
 
@@ -14,7 +17,8 @@ export type Page = {
   summary: string
   /** The description in search results: up to about 155 characters. */
   about: string
-  group: 'Start' | 'Components'
+  group: 'Start' | 'Components' | 'More'
+  badge?: 'New' | 'Updated'
   /** A file in demos/ to show at the top. */
   demo?: string
   /** What the shadcn CLI installs. */
@@ -23,11 +27,12 @@ export type Page = {
 }
 
 export const SITE = 'https://neoteric-ui.haikalakif.com'
-/** Turn on when the repository is public: until then its links and the install commands work for nobody. */
-export const RELEASED: boolean = false
+/** Off hides the install commands and the links to the repository, for when it is private. */
+export const RELEASED: boolean = true
 export const REPO = 'https://github.com/HaikalAkif/neoteric-ui'
 export const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-export const addCommand = (item: string) => `npx shadcn@latest add HaikalAkif/neoteric-ui/${item}`
+export const addCommand = (item: string) => `shadcn@latest add HaikalAkif/neoteric-ui/${item}`
+export const RUNNERS = { npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bunx --bun' }
 
 const SCENE = `'use client'
 
@@ -58,7 +63,7 @@ const INSTALL: Page['sections'] = [
     title: 'With shadcn',
     body: [
       'In a project that already uses shadcn:',
-      { code: addCommand('glass-dock') },
+      { run: addCommand('glass-dock') },
       'The files go to `components/neoteric`. The glass engine comes along the first time.',
     ],
   },
@@ -66,7 +71,7 @@ const INSTALL: Page['sections'] = [
     title: 'Without shadcn',
     body: [
       'The components do not need Tailwind or a `components.json`. This copies all of them into any React project:',
-      { code: 'npx degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric' },
+      { run: 'degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric' },
       'The examples import from `@/`. If your project has no such alias, use a relative path instead.',
     ],
   },
@@ -90,7 +95,7 @@ export const pages: Page[] = [
       {
         title: 'What it is',
         body: [
-          'Neoteric UI is a small set of large surfaces: a pane, a dock, a command palette and a window. They are clear in the middle and bend the backdrop at the rim, and a lens inside them glides to what is selected.',
+          'Neoteric UI is a set of glass surfaces: panes, docks, windows, dialogs and the controls that go on them. They are clear in the middle and bend the backdrop at the rim, and a lens inside them glides to what is selected.',
           RELEASED ? 'You copy the source into your project and own it. The components need React 19 and nothing else.' : 'You will copy the source into your project and own it. The components need React 19 and nothing else.',
           RELEASED ? 'It is in development. Names and props can still change.' : 'It is in development and not released yet. The previews in these docs are live, and names and props can still change.',
         ],
@@ -128,7 +133,7 @@ export const pages: Page[] = [
       ...(RELEASED ? INSTALL : [{ title: 'Not released yet', body: ['The source is private while the first set of components is being made. When it opens, one shadcn command will add a component to your project, and one copy command will do the same for projects without shadcn. The components do not need Tailwind.'] }]),
       {
         title: 'First pane',
-        body: ['Glass needs a scene around it. The scene paints the backdrop, and every pane inside bends it.', { code: SCENE }],
+        body: ['Glass needs a scene around it. The scene paints the backdrop, and every pane inside bends it.', { code: SCENE, file: 'page.tsx' }],
       },
       ...(RELEASED ? [LICENCE] : []),
     ],
@@ -143,7 +148,7 @@ export const pages: Page[] = [
       {
         title: 'The four knobs',
         body: [
-          'Every component takes a `look`. Each value runs from 0 to 100. Try them in the [glass lab](/lab), which can copy the settings for you.',
+          'Every component takes a `look`, and a `GlassScene` can give one to all of them. Each value runs from 0 to 100. Try them in the [glass lab](/lab), which can copy the settings for you.',
           {
             props: [
               ['frost', '52', 'Blur of the backdrop. 0 is clear.'],
@@ -157,7 +162,7 @@ export const pages: Page[] = [
       },
       {
         title: 'Dark and light',
-        body: ['Set `appearance` to `dark` or `light`. Dark glass has white text and light glass has black text.', 'Inside a pane, use `var(--glass-ink)` for text, `var(--glass-ink-soft)` for quieter text and `var(--glass-line)` for lines, so they follow the appearance.'],
+        body: ['Set `appearance` to `dark` or `light`, on one component or on the whole `GlassScene`. Dark glass has white text and light glass has black text.', 'Inside a pane, use `var(--glass-ink)` for text, `var(--glass-ink-soft)` for quieter text and `var(--glass-line)` for lines, so they follow the appearance.'],
       },
       {
         title: 'Readable text',
@@ -186,7 +191,7 @@ export const pages: Page[] = [
           },
         ],
       },
-      { title: 'Scene', body: ['`paint` draws the backdrop. It gets a 2D context and the size in CSS pixels, and runs again when the size changes or when you pass a new function. Keep the function outside the component, or in `useCallback`.', { code: SCENE }] },
+      { title: 'Scene', body: ['`paint` draws the backdrop. It gets a 2D context and the size in CSS pixels, and runs again when the size changes or when you pass a new function. Keep the function outside the component, or in `useCallback`.', { code: SCENE, file: 'page.tsx' }] },
       {
         title: 'A picture',
         body: [
@@ -216,8 +221,54 @@ export const pages: Page[] = [
     ],
   },
   {
+    path: '/docs/ai',
+    title: 'For AI agents',
+    badge: 'New',
+    summary: 'Plain text docs, a skill and a prompt, so that an assistant uses the real components.',
+    about: 'Give a coding agent the Neoteric UI docs as plain text: llms.txt, a Markdown copy of every page, an installable skill and a ready prompt.',
+    group: 'Start',
+    sections: [
+      {
+        title: 'Plain text docs',
+        body: [
+          { list: ['[llms.txt](/llms.txt) lists every page with one line about it.', '[llms-full.txt](/llms-full.txt) holds all the docs in one file.', 'Every docs page has a Markdown copy: add `.md` to its address, as in [/docs/glass-dock.md](/docs/glass-dock.md).'] },
+        ],
+      },
+      { title: 'Skill', body: ['The skill tells an agent which component fits, how to install it, and the rules below. This adds it to the agents you use:', { run: 'skills add HaikalAkif/neoteric-ui' }] },
+      {
+        title: 'Prompt',
+        body: [
+          'Or paste this into any assistant:',
+          {
+            file: 'prompt.txt',
+            code: `Use Neoteric UI for the glass in this React app.
+Read ${SITE}/llms-full.txt first.
+Install each component with the shadcn command on its page.
+Do not write your own glass shader, and do not edit the files in components/neoteric/engine.`,
+          },
+        ],
+      },
+      {
+        title: 'Rules for agents',
+        body: [
+          {
+            list: [
+              'Install the files. Never write them again from memory: the look depends on exact numbers in the engine.',
+              'Put every pane inside one `GlassScene`. Without a scene it falls back to CSS glass.',
+              'Glass bends only the scene’s backdrop. Do not place it over scrolling page text.',
+              'Keep `paint` outside the component or in `useCallback`, so the backdrop is not painted again on every render.',
+              'Style through props, `className` and `style`. Take text colours from `var(--glass-ink)` and `var(--glass-ink-soft)`.',
+              'The text and data in the examples are samples. Write the user’s own.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     path: '/docs/glass-pane',
     title: 'Glass Pane',
+    badge: 'Updated',
     summary: 'The base surface. Everything else is built on it.',
     about: 'A React glass pane that bends its backdrop at the rim, frosts it in the middle, and adds just enough shade to keep text readable. Live preview and props.',
     group: 'Components',
@@ -233,8 +284,9 @@ export const pages: Page[] = [
         body: [
           {
             props: [
-              ['look', 'Look', 'The [four knobs](/docs/material).'],
-              ['appearance', `'dark' | 'light'`, 'Dark by default.'],
+              ['as', 'ElementType', 'The element it is. A `div` by default.'],
+              ['look', 'Look', 'The [four knobs](/docs/material). Taken from the scene if left out.'],
+              ['appearance', `'dark' | 'light'`, 'Taken from the scene if left out, and dark if that has none.'],
               ['radius', 'number', 'Corner radius in pixels. 20 by default.'],
               ['lensOn', 'HTMLElement | null', 'The element inside the pane that the lens sits on. It glides when this changes.'],
               ['lensRadius', 'number', 'Corner radius of the lens. 10 by default.'],
@@ -245,7 +297,7 @@ export const pages: Page[] = [
               ['onReading', '(reading: Reading) => void', 'Told when the contrast of the text changes.'],
             ],
           },
-          'All other props go to the `div`.',
+          'All other props go to the element.',
         ],
       },
       { title: 'Fallback', body: [FALLBACK] },
@@ -331,6 +383,7 @@ export const pages: Page[] = [
   {
     path: '/docs/glass-window',
     title: 'Glass Window',
+    badge: 'Updated',
     summary: 'A pane with a title that can be moved, and that fits what it holds.',
     about: 'A movable glass window for React that fits what it holds. Drag it, or move it with the arrow keys. Live preview, code and props.',
     group: 'Components',
@@ -355,6 +408,244 @@ export const pages: Page[] = [
       { title: 'Place it', body: ['`className` goes to the outer element, which is the one that moves. Use it to set where the window starts, for example with `position: absolute`. `style` goes to the pane.'] },
       { title: 'Keyboard', body: ['On the move button:', { keys: [['Arrow keys', 'Move the window by 12 pixels.'], ['Shift + arrow keys', 'Move it by 48 pixels.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-button',
+    title: 'Glass Button',
+    badge: 'New',
+    summary: 'A button that lights up under the pointer.',
+    about: 'A glass button for React that refracts its backdrop and lights up under the pointer. Turns into a plain outline inside a pane. Live preview, code and props.',
+    group: 'Components',
+    demo: 'glass-button',
+    item: 'glass-button',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A main action on top of a picture.', 'Actions inside a pane or a dialog, where it becomes an outline.'] }, 'Not for a row of places in an app. Use a [dock](/docs/glass-dock).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['look', 'Look', 'The [four knobs](/docs/material).'],
+              ['appearance', "'dark' | 'light'", 'Taken from the scene if left out.'],
+              ['radius', 'number', 'Corner radius in pixels. 24 by default.'],
+            ],
+          },
+          'All other props go to the `button`, such as `onClick` and `disabled`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Presses it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-tabs',
+    title: 'Glass Tabs',
+    badge: 'New',
+    summary: 'Views of one thing in a single pane. The lens glides to the open one.',
+    about: 'Glass tabs for React: one pane, a lens that glides to the open tab, arrow key support and ARIA roles. Live preview, code and props.',
+    group: 'Components',
+    demo: 'glass-tabs',
+    item: 'glass-tabs',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Two to five views of the same thing.', 'Settings in groups.'] }, 'Not for moving between pages. Use a [dock](/docs/glass-dock).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['tabs', 'GlassTab[]', 'Each has an `id`, a `label` and a `panel`. Required.'],
+              ['label', 'string', 'Names the tabs for screen readers. Required.'],
+              ['value', 'string', 'The open tab. Leave it out and the tabs keep their own state.'],
+              ['onChange', '(id: string) => void', 'Runs when another tab opens.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['← →', 'Open the tab before or after.'], ['Home, End', 'Open the first or last.'], ['Tab', 'Moves on into the page.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-menu',
+    title: 'Glass Menu',
+    badge: 'New',
+    summary: 'A button that opens a short list of actions.',
+    about: 'A glass dropdown menu for React with a lens on the active row, arrow keys, disabled items and shortcuts. Live preview, code and props.',
+    group: 'Components',
+    demo: 'glass-menu',
+    item: 'glass-menu',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Three to eight actions on one thing.', 'Actions that are used too rarely for a button.'] }, 'Not for every action in an app. Use a [command palette](/docs/glass-command).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'ReactNode', 'What the button says. Required.'],
+              ['items', 'GlassMenuItem[]', 'Each has an `id`, a `label` and `onSelect`, and may have a `hint` and `disabled`. Required.'],
+              ['align', "'start' | 'end'", 'The side of the button that the list lines up with. `start` by default.'],
+            ],
+          },
+          'It also takes the props of [Glass Button](/docs/glass-button).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter, Space or ↓', 'Opens the menu from its button.'], ['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Runs the action.'], ['Escape', 'Closes the menu.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-dialog',
+    title: 'Glass Dialog',
+    badge: 'New',
+    summary: 'Asks one thing over the whole page, which dims and waits.',
+    about: 'A modal glass dialog for React on the native dialog element: focus stays inside, Escape closes it, and the page dims. Live preview, code and props.',
+    group: 'Components',
+    demo: 'glass-dialog',
+    item: 'glass-dialog',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A question that must be answered first.', 'A short form.'] }, 'Not for news that needs no answer. Use a [toast](/docs/glass-toast).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['open', 'boolean', 'Shows the dialog. Required.'],
+              ['onClose', '() => void', 'Runs on Escape and on a press outside. Required.'],
+              ['title', 'string', 'The question. Required.'],
+              ['description', 'ReactNode', 'A line that explains it.'],
+              ['children', 'ReactNode', 'The answers, in a row.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves between the answers.'], ['Escape', 'Closes the dialog.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-toast',
+    title: 'Glass Toast',
+    badge: 'New',
+    summary: 'Short messages from anywhere in the app.',
+    about: 'Glass toast messages for React: call toast() from anywhere, with an action, a second line and a pause while you read. Live preview, code and props.',
+    group: 'Components',
+    demo: 'glass-toast',
+    item: 'glass-toast',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Saying that something worked.', 'Offering to undo it.'] }, 'Not for errors that must be fixed. Say those next to the field.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['text', 'string', 'What happened.'],
+              ['detail', 'string', 'A second line.'],
+              ['action', '{ label, onPress }', 'One thing to do about it, such as Undo.'],
+              ['stay', 'number', 'How long it stays, in ms. 5000 by default, and 0 keeps it.'],
+            ],
+          },
+          'Those are for `toast(text, options)`. Put one `GlassToaster` inside the scene. It takes `look` and `appearance`.',
+        ],
+      },
+      { title: 'Accessibility', body: ['Toasts are read aloud without moving the focus. The clock stops while the pointer or the focus is on one.'] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-slider',
+    title: 'Glass Slider',
+    badge: 'New',
+    summary: 'A value on a line, for use inside a pane.',
+    about: 'A slider for glass panes in React, built on the native range input, with a shown value and your own format. Live preview, code and props.',
+    group: 'Components',
+    demo: 'glass-slider',
+    item: 'glass-slider',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Values where the feel matters more than the number, such as volume.'] }, 'Not for exact numbers. Use a number field.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names the value. Required.'],
+              ['value', 'number', 'Required.'],
+              ['onChange', '(value: number) => void', 'Required.'],
+              ['min, max, step', 'number', '0, 100 and 1 by default.'],
+              ['format', '(value: number) => string', 'How the value is shown and read aloud.'],
+            ],
+          },
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['← →', 'Change the value by one step.'], ['Home, End', 'Go to the lowest or highest.']] }] },
+    ],
+  },
+  {
+    path: '/docs/glass-switch',
+    title: 'Glass Switch',
+    badge: 'New',
+    summary: 'Turns one thing on or off at once, for use inside a pane.',
+    about: 'An on/off switch for glass panes in React, built on a native checkbox with the switch role. Live preview, code and props.',
+    group: 'Components',
+    demo: 'glass-switch',
+    item: 'glass-switch',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Settings that work the moment they change.'] }, 'Not for choices that wait for a Save button. Use a checkbox.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'ReactNode', 'What it turns on. Required.'],
+              ['checked', 'boolean', 'Required.'],
+              ['onChange', '(checked: boolean) => void', 'Required.'],
+              ['disabled', 'boolean', 'Off by default.'],
+            ],
+          },
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Space', 'Turns it on or off.']] }] },
+    ],
+  },
+  {
+    path: '/changelog',
+    title: 'Changelog',
+    summary: 'What is new, what got better and what was fixed.',
+    about: 'Every version of Neoteric UI: new glass components for React, improvements and fixes, with dates.',
+    group: 'More',
+    sections: [
+      {
+        title: 'Version 0.2.0',
+        body: [
+          '28 December 2026. Controls to go on the glass, and docs that change with the light.',
+          {
+            changes: [
+              ['New', '[Glass Button](/docs/glass-button), [Glass Tabs](/docs/glass-tabs), [Glass Menu](/docs/glass-menu), [Glass Dialog](/docs/glass-dialog), [Glass Toast](/docs/glass-toast), [Glass Slider](/docs/glass-slider) and [Glass Switch](/docs/glass-switch).'],
+              ['New', 'A scene can give one `look` and `appearance` to every pane inside it.'],
+              ['New', 'Docs [for AI agents](/docs/ai), with a skill and a prompt.'],
+              ['Improved', '[Glass Pane](/docs/glass-pane) can be any element, with `as`.'],
+              ['Improved', 'What a [Glass Window](/docs/glass-window) holds now lines up with its title.'],
+              ['Fixed', 'A pane that changes between dark and light now changes all the way.'],
+              ['Fixed', 'Text protection no longer falls behind the light on slow devices.'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Version 0.1.0',
+        body: [
+          '28 December 2026. The first glass.',
+          {
+            changes: [
+              ['New', 'The engine: refraction at the rim, frost, a gliding lens, and text that stays readable.'],
+              ['New', '[Glass Pane](/docs/glass-pane), [Glass Dock](/docs/glass-dock), [Glass Command](/docs/glass-command) and [Glass Window](/docs/glass-window).'],
+              ['New', 'The [glass lab](/lab), where you can try your own picture.'],
+            ],
+          },
+        ],
+      },
     ],
   },
 ]

@@ -1,0 +1,87 @@
+'use client'
+
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+
+import { follow } from './engine/follow'
+import { GlassButton, type GlassButtonProps } from './glass-button'
+import { GlassPane } from './glass-pane'
+
+export type GlassMenuItem = { id: string; label: string; hint?: string; disabled?: boolean; onSelect: () => void }
+
+/** A button that opens a short list of actions. The lens marks the one that will run. */
+export function GlassMenu({ label, items, align = 'start', ...button }: Omit<GlassButtonProps, 'children'> & { label: ReactNode; items: GlassMenuItem[]; align?: 'start' | 'end' }) {
+  const id = useId()
+  const root = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+  const [open, setOpen] = useState(false)
+  const [at, setAt] = useState<HTMLElement | null>(null)
+
+  const rows = () => [...list.current!.querySelectorAll<HTMLElement>('[role=menuitem]:not([aria-disabled])')]
+  const close = (refocus = true) => {
+    setOpen(false)
+    setAt(null)
+    if (refocus) root.current!.querySelector('button')!.focus()
+  }
+  useLayoutEffect(() => {
+    if (!open) return
+    rows()[0]?.focus()
+    follow(300)
+  }, [open])
+  useEffect(() => {
+    if (!open) return
+    const away = (e: globalThis.PointerEvent) => !root.current!.contains(e.target as Node) && close(false)
+    addEventListener('pointerdown', away)
+    return () => removeEventListener('pointerdown', away)
+  }, [open])
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (!open) {
+      if (e.key !== 'ArrowDown') return
+      e.preventDefault()
+      return setOpen(true)
+    }
+    if (e.key === 'Escape') {
+      e.stopPropagation()
+      return close()
+    }
+    if (e.key === 'Tab') return close(false)
+    const all = rows()
+    const now = all.indexOf(document.activeElement as HTMLElement)
+    const to = { ArrowDown: now + 1, ArrowUp: now - 1, Home: 0, End: all.length - 1 }[e.key]
+    if (to === undefined || !all.length) return
+    e.preventDefault()
+    all[(to + all.length) % all.length].focus()
+  }
+  return (
+    <div ref={root} className="glass-menu" onKeyDown={onKeyDown}>
+      <GlassButton {...button} aria-haspopup="menu" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => (open ? close() : setOpen(true))}>
+        {label}
+      </GlassButton>
+      {open && (
+        <GlassPane ref={list} id={id} role="menu" radius={20} lensRadius={12} look={button.look} appearance={button.appearance} plain={button.plain} className="glass-menu-list" data-align={align} lensOn={at}>
+          {items.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="menuitem"
+              tabIndex={-1}
+              aria-disabled={item.disabled || undefined}
+              data-lens-on={at?.dataset.id === item.id ? '' : undefined}
+              data-id={item.id}
+              onFocus={(e) => setAt(e.currentTarget)}
+              onPointerMove={(e) => !item.disabled && e.currentTarget !== document.activeElement && e.currentTarget.focus()}
+              onClick={() => {
+                if (item.disabled) return
+                close()
+                item.onSelect()
+              }}
+            >
+              <span>{item.label}</span>
+              {item.hint && <small>{item.hint}</small>}
+            </button>
+          ))}
+        </GlassPane>
+      )}
+    </div>
+  )
+}

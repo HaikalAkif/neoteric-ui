@@ -31,7 +31,7 @@ export class Room {
     stage.playing = !stage.reduced
     stage.onFrame.add(this.step)
     // The word is drawn with the page's own font, so that has to be here first.
-    void document.fonts.load('700 100px "Hanken Grotesk Variable"', 'Neoteric').then(() => {
+    void document.fonts.load('700 100px "Geologica Variable"', 'Neoteric').then(() => {
       this.begun = true
       stage.resize()
     })

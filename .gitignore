@@ -6,6 +6,8 @@ dist
 
 # Made by scripts/build-ai-files.ts
 public/llms.txt
+public/llms-full.txt
+public/changelog.md
 public/sitemap.xml
 public/robots.txt
 public/docs

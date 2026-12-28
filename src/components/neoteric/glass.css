@@ -310,6 +310,219 @@
   outline: 0;
 }
 
+/* A glass button by itself. */
+.glass-press {
+  display: inline-block;
+  height: 48px;
+  padding: 0 24px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.glass-press-face {
+  position: absolute;
+  inset: 4px;
+}
+.glass-press-text {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: translate 0.15s;
+}
+.glass-press:active .glass-press-text {
+  translate: 0 1px;
+}
+.glass-press:disabled {
+  cursor: default;
+}
+.glass-press:disabled .glass-press-text,
+.glass-button:disabled {
+  opacity: 0.55;
+}
+.glass-press:focus-visible {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
+}
+
+.glass-tabs {
+  padding: 8px;
+}
+.glass-tabs-list {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.glass-tabs-list button {
+  flex: 1 0 auto;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.glass-tabs-list button:focus-visible {
+  outline-offset: -2px;
+}
+.glass-tabs-panel {
+  padding: 16px;
+}
+
+.glass-menu {
+  position: relative;
+  display: inline-block;
+}
+.glass-menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  min-width: 208px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  animation: glass-rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glass-menu-list[data-align='end'] {
+  right: 0;
+  left: auto;
+}
+.glass-menu-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.glass-menu-list button:focus {
+  outline: 0;
+}
+.glass-menu-list button:focus-visible {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: -2px;
+}
+.glass-menu-list button[aria-disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.glass-menu-list small {
+  color: var(--glass-ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+@keyframes glass-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.glass-dialog {
+  width: min(400px, 100vw - 24px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.glass-dialog[open] {
+  animation: glass-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glass-dialog::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+.glass-dialog-pane {
+  padding: 24px;
+}
+.glass-dialog h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.glass-dialog p {
+  margin: 8px 0 0;
+}
+.glass-dialog-body {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+.glass-dialog-body .glass-button {
+  margin-top: 0;
+}
+
+.glass-toaster {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  gap: 8px;
+  width: min(360px, 100vw - 24px);
+  pointer-events: none;
+}
+.glass-toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 12px 8px 20px;
+  pointer-events: auto;
+  animation: glass-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glass-toast p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.glass-toast strong,
+.glass-toast p span {
+  display: block;
+}
+.glass-toast p span {
+  color: var(--glass-ink-soft);
+  font-size: 14px;
+}
+.glass-toast-action {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 480px) {
+  .glass-toaster {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
 /* A window this narrow keeps its room for what it holds. */
 @media (max-width: 480px) {
   .glass-window-body {
@@ -319,6 +532,9 @@
 
 /* Fingers need more room than a pointer. */
 @media (pointer: coarse) {
+  .glass-toast-action {
+    height: 44px;
+  }
   .glass-icon-button {
     width: 44px;
     height: 44px;
@@ -327,6 +543,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .glass-menu-list,
+  .glass-dialog[open],
+  .glass-toast {
+    animation: none;
+  }
   .glass-pane *,
   .glass-pane {
     transition: none !important;

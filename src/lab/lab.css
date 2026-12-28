@@ -1,7 +1,7 @@
 body:has(.stage) {
   margin: 0;
   background: #070708;
-  font: 500 15px/1.4 'Hanken Grotesk Variable', sans-serif;
+  font: 500 15px/1.4 'Geologica Variable', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

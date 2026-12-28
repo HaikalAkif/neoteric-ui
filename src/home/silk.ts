@@ -187,7 +187,7 @@ export class Silk implements LiveBackdrop {
   resize(gl: WebGL2RenderingContext, width: number, height: number, scale: number) {
     const canvas = document.createElement('canvas')
     const ctx = canvas.getContext('2d')!
-    const font = (size: number) => `700 ${size}px "Hanken Grotesk Variable", sans-serif`
+    const font = (size: number) => `700 ${size}px "Geologica Variable", sans-serif`
     ctx.font = font(100)
     ctx.letterSpacing = '-4px'
     const size = Math.min((width * (width < 700 ? 0.9 : 0.8) * 100) / ctx.measureText(WORD).width, height * 0.5)

@@ -284,7 +284,7 @@ export class Pane extends PaneModel {
     const w = Math.round(box.width * ratio)
     const h = Math.round(box.height * ratio)
     const { lens } = this
-    const key = JSON.stringify([scene.version, x, y, w, h, this.options, lens])
+    const key = JSON.stringify([scene.version, x, y, w, h, this.options, lens, this.day])
     if (key === this.drawn) return
     this.drawn = key
     stats.draws++

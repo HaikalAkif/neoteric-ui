@@ -4,10 +4,19 @@
 .preview *::after {
   box-sizing: border-box;
 }
+html:has(.preview) {
+  color-scheme: light dark;
+}
+html[data-theme='light']:has(.preview) {
+  color-scheme: light;
+}
+html[data-theme='dark']:has(.preview) {
+  color-scheme: dark;
+}
 body:has(.preview) {
   margin: 0;
-  background: #070708;
-  font: 500 15px/1.45 'Hanken Grotesk Variable', sans-serif;
+  background: light-dark(#e9eff0, #0a1820);
+  font: 500 15px/1.45 'Geologica Variable', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .preview {
@@ -16,6 +25,11 @@ body:has(.preview) {
   gap: 16px;
   min-height: 100dvh;
   padding: 24px;
+}
+/* Room for the open list. */
+.preview:has(.glass-menu) {
+  align-items: start;
+  padding-top: 112px;
 }
 .preview p {
   margin: 0;

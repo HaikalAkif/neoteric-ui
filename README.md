@@ -1,36 +1,38 @@
 # Neoteric UI
 
-Glass surfaces for React: windows, docks and command palettes that bend what is behind them.
+Glass components for React that bend what is behind them. Real refraction in WebGL2, text that stays readable, and no dependencies beyond React.
 
-> In development. The first components work, but names and props can still change.
+**[Website](https://neoteric-ui.haikalakif.com)** · **[Docs](https://neoteric-ui.haikalakif.com/docs)** · **[For AI agents](https://neoteric-ui.haikalakif.com/docs/ai)** · **[Changelog](https://neoteric-ui.haikalakif.com/changelog)**
 
-- **Real refraction.** WebGL2 bends the backdrop at the rim and frosts it in the middle. Without WebGL2 you get plain CSS glass.
-- **Readable text.** Each pane measures the colours behind it and adds just enough dark or light, aiming above 4.5:1.
-- **Quiet at rest.** Nothing is drawn while nothing moves.
-- **Keyboard and reduced motion** are supported in every component.
-- **No dependencies** beyond React.
+[![A glass disc bending folds of silk behind the word Neoteric](public/og.jpg)](https://neoteric-ui.haikalakif.com)
+
+> Version 0.2. The components work, but names and props can still change.
 
 ## Install
 
-In a project that uses shadcn:
+In a project that uses shadcn, add a component by name. The files land in your project and are yours to change:
 
 ```sh
 npx shadcn@latest add HaikalAkif/neoteric-ui/glass-dock
 ```
 
-The items are `glass-pane`, `glass-dock`, `glass-command` and `glass-window`.
+`pnpm dlx`, `yarn dlx` and `bunx --bun` work in place of `npx`.
 
-In any other React project, copy all of them. They do not need Tailwind:
+In any other React project, copy the whole set. It does not need Tailwind:
 
 ```sh
 npx degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric
 ```
 
-## Use it
+## Use
+
+A scene paints the backdrop, and every pane inside bends it:
 
 ```tsx
-import { GlassScene } from '@/components/neoteric/glass-scene'
+'use client'
+
 import { GlassPane } from '@/components/neoteric/glass-pane'
+import { GlassScene } from '@/components/neoteric/glass-scene'
 
 const paint = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
   const sky = ctx.createLinearGradient(0, 0, width, height)
@@ -40,36 +42,63 @@ const paint = (ctx: CanvasRenderingContext2D, width: number, height: number) => 
   ctx.fillRect(0, 0, width, height)
 }
 
-export function Example() {
+export default function Page() {
   return (
-    <GlassScene paint={paint} style={{ padding: 48 }}>
+    <GlassScene paint={paint} style={{ minHeight: '100vh', padding: 48 }}>
       <GlassPane style={{ padding: 24 }}>Hello from behind the glass</GlassPane>
     </GlassScene>
   )
 }
 ```
 
-A web page cannot read the pixels behind an element, so the glass bends a backdrop that the scene owns, not other page content.
+A web page cannot read the pixels behind an element, so the glass bends the backdrop that its scene owns, not other page content.
 
-## Run the site
+## The set
+
+| Component | What it is for |
+|---|---|
+| [Glass Pane](https://neoteric-ui.haikalakif.com/docs/glass-pane) | The surface that the others are made of |
+| [Glass Dock](https://neoteric-ui.haikalakif.com/docs/glass-dock) | Moving between the places in an app |
+| [Glass Command](https://neoteric-ui.haikalakif.com/docs/glass-command) | Finding and running any action from the keyboard |
+| [Glass Window](https://neoteric-ui.haikalakif.com/docs/glass-window) | A window to drag around |
+| [Glass Button](https://neoteric-ui.haikalakif.com/docs/glass-button) | A main action on top of a picture |
+| [Glass Tabs](https://neoteric-ui.haikalakif.com/docs/glass-tabs) | A few views of the same thing |
+| [Glass Menu](https://neoteric-ui.haikalakif.com/docs/glass-menu) | A short list of actions behind a button |
+| [Glass Dialog](https://neoteric-ui.haikalakif.com/docs/glass-dialog) | A question that must be answered first |
+| [Glass Toast](https://neoteric-ui.haikalakif.com/docs/glass-toast) | Saying that something worked, with an undo |
+| [Glass Slider](https://neoteric-ui.haikalakif.com/docs/glass-slider) | A value set by feel |
+| [Glass Switch](https://neoteric-ui.haikalakif.com/docs/glass-switch) | A setting that is on or off |
+
+They all share one [material](https://neoteric-ui.haikalakif.com/docs/material) with four knobs, support the keyboard and reduced motion, and fall back to CSS glass without WebGL2.
+
+## AI assistants
+
+Add the skill to the coding agents you use:
+
+```sh
+npx skills add HaikalAkif/neoteric-ui
+```
+
+Or point an assistant at [llms.txt](https://neoteric-ui.haikalakif.com/llms.txt), or at [llms-full.txt](https://neoteric-ui.haikalakif.com/llms-full.txt) for all the docs in one file. Every docs page also has a Markdown copy at its own address plus `.md`.
+
+## Develop
 
 ```sh
 pnpm install
-pnpm dev
+pnpm dev      # the site, with /lab for trying your own picture
+pnpm build    # checks the types and writes the site to dist/client
 ```
 
-Vite prints the address. `/` is the landing page, `/docs` the docs, and `/lab` the glass lab, where you can try your own image.
-`pnpm build` writes a static site to `dist/client`.
+| Folder | Holds |
+|---|---|
+| [src/components/neoteric](src/components/neoteric) | The components, and the engine that draws the glass |
+| [src/docs](src/docs) | Everything the docs say, and the demos they show |
+| [skills](skills) | The skill for coding agents |
 
-## Contributing
+Issues and pull requests are welcome. Run `pnpm build` before you open one. [PLAN.md](PLAN.md) has the roadmap and the reasons behind the main decisions.
 
-Issues and pull requests are welcome. The docs, their Markdown copies and `llms.txt` all come from
-[src/docs/content.ts](src/docs/content.ts), and each demo in [src/docs/demos](src/docs/demos) is also the code the docs show. [PLAN.md](PLAN.md) has the roadmap and the reasons behind the main decisions.
-Run `pnpm build` before you open a pull request: it checks the types and builds the site.
-
-## Credits and licence
-
-The material is ported from HyperGlass in [rustyfiles](https://github.com/gelenmedya/rustyfiles), which builds on
-[amazing-glass](https://github.com/tomacco/amazing-glass). Their notices are in [THIRD-PARTY-NOTICES.md](src/components/neoteric/engine/THIRD-PARTY-NOTICES.md).
+## Licence and credits
 
 [MIT](LICENSE) © HaikalAkif
+
+The material is ported from HyperGlass in [rustyfiles](https://github.com/gelenmedya/rustyfiles), which builds on [amazing-glass](https://github.com/tomacco/amazing-glass). Their notices are in [THIRD-PARTY-NOTICES.md](src/components/neoteric/engine/THIRD-PARTY-NOTICES.md).

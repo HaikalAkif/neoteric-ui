@@ -1,24 +1,61 @@
 /* The docs are plain, so that the only glass on the page is in the previews.
    Space comes in steps of 4: 4, 8, 12, 16, 24, 32, 48, 64. */
 html:has(.site) {
-  --paper: #f3f6f6;
-  --sheet: #e7edee;
-  --ink: #0c1b22;
-  --soft: #45575e;
-  --line: #ccd7d9;
-  --mark: #9c3218;
+  color-scheme: light dark;
+  --paper: light-dark(#f3f6f6, #081015);
+  --sheet: light-dark(#e7edee, #101c23);
+  --ink: light-dark(#0c1b22, #e6efef);
+  --soft: light-dark(#45575e, #a3b4b8);
+  --line: light-dark(#ccd7d9, #22333b);
+  --mark: light-dark(#9c3218, #f2946f);
+  --cool: light-dark(#12586a, #8fd0dc);
+  --code: light-dark(#fbfcfc, #0c161c);
+  --word: light-dark(#a3246f, #f0a0cf);
+  --text: light-dark(#1c6b3a, #8fd6a4);
+  --tag: light-dark(#1f52b5, #8fb8ff);
+  --attribute: light-dark(#7d5200, #f0c27a);
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --page: 16px;
+}
+/* Without a choice the system decides. */
+html[data-theme='light']:has(.site) {
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  html:has(.site) {
-    --paper: #081015;
-    --sheet: #101c23;
-    --ink: #e6efef;
-    --soft: #a3b4b8;
-    --line: #22333b;
-    --mark: #f2946f;
-    color-scheme: dark;
+html[data-theme='dark']:has(.site) {
+  color-scheme: dark;
+}
+
+/* The theme switch. Both pages are cut on a slant, and the silk behind them shows through the gap as it crosses. */
+html[data-sweep]::view-transition {
+  background: linear-gradient(115deg, #0c3140, #14586a 18%, #e07a45 34%, #f0b98a 44%, #b5402c 56%, #1a6272 72%, #2b0f1a);
+}
+html[data-sweep='light']::view-transition {
+  background: linear-gradient(115deg, #8fc6cf, #dcebed 18%, #f4a882 34%, #fbe0c6 44%, #e98a72 56%, #7fbcc8 72%, #f7e6dc);
+}
+html[data-sweep]::view-transition-old(root),
+html[data-sweep]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+html[data-sweep]::view-transition-old(root) {
+  animation: sweep-out 0.95s cubic-bezier(0.6, 0, 0.25, 1) both;
+}
+html[data-sweep]::view-transition-new(root) {
+  animation: sweep-in 0.95s cubic-bezier(0.6, 0, 0.25, 1) both;
+}
+@keyframes sweep-out {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, -30% 100%);
+  }
+  to {
+    clip-path: polygon(130% 0, 130% 0, 130% 100%, 100% 100%);
+  }
+}
+@keyframes sweep-in {
+  from {
+    clip-path: polygon(-60% 0, -30% 0, -60% 100%, -90% 100%);
+  }
+  to {
+    clip-path: polygon(-60% 0, 130% 0, 100% 100%, -90% 100%);
   }
 }
 html:has(.site) {
@@ -29,7 +66,7 @@ body:has(.site) {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 450 16px/1.6 'Hanken Grotesk Variable', sans-serif;
+  font: 450 16px/1.6 'Geologica Variable', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 @media (min-width: 600px) {
@@ -52,9 +89,20 @@ body:has(.site) {
   *::after {
     box-sizing: border-box;
   }
+  /* Silk, seen as lines and barely. */
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(115deg, var(--cool), var(--mark) 55%, var(--cool));
+    mask: url('/lines.svg') center / cover no-repeat;
+    opacity: 0.1;
+    pointer-events: none;
+  }
   & {
     display: grid;
-    grid-template: 'top' auto 'menu' auto 'main' 1fr / minmax(0, 1fr);
+    grid-template: 'top' auto 'menu' auto 'main' 1fr 'foot' auto / minmax(0, 1fr);
     padding: 0 max(var(--page), env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(var(--page), env(safe-area-inset-left));
   }
   a {
@@ -89,7 +137,8 @@ body:has(.site) {
     gap: 8px;
     height: 64px;
   }
-  .site-top a {
+  .site-top a,
+  .theme {
     display: flex;
     align-items: center;
     height: 44px;
@@ -98,8 +147,54 @@ body:has(.site) {
     font-weight: 550;
     text-decoration: none;
   }
-  .site-top a:last-child {
-    margin-right: -8px;
+  .site-top a[data-status='active'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .theme {
+    justify-content: center;
+    width: 44px;
+    margin-right: -12px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .theme:hover {
+    color: var(--mark);
+  }
+  .bite,
+  .rays {
+    transition: 0.4s;
+    transform-origin: center;
+  }
+  .rays {
+    rotate: -45deg;
+    opacity: 0;
+  }
+  @media (max-width: 599px) {
+    .wide {
+      display: none !important;
+    }
+  }
+  .pill {
+    flex: none;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: color-mix(in oklab, var(--mark) 14%, transparent);
+    color: var(--mark);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0;
+  }
+  .pill:is([data-kind='Updated'], [data-kind='Improved']) {
+    background: color-mix(in oklab, var(--cool) 14%, transparent);
+    color: var(--cool);
+  }
+  .pill[data-kind='Fixed'] {
+    background: color-mix(in oklab, var(--text) 14%, transparent);
+    color: var(--text);
   }
   .site-top .brand {
     margin: 0 auto 0 -8px;
@@ -117,6 +212,7 @@ body:has(.site) {
   nav a {
     display: flex;
     align-items: center;
+    gap: 8px;
     min-height: 36px;
     color: var(--soft);
     text-decoration: none;
@@ -171,9 +267,15 @@ body:has(.site) {
   }
   .menu nav {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    grid-template: auto 1fr / 4fr 5fr;
+    gap: 16px 12px;
+    max-height: calc(100dvh - 64px);
     padding: 8px 0 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menu nav > :nth-child(2) {
+    grid-area: 1 / 2 / 3 / 3;
   }
   .menu nav a {
     min-height: 44px;
@@ -188,6 +290,10 @@ body:has(.site) {
     margin: 0;
     font-size: clamp(36px, 28px + 2vw, 52px);
     font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
     line-height: 1.08;
     letter-spacing: -0.03em;
     text-wrap: balance;
@@ -226,7 +332,8 @@ body:has(.site) {
   code,
   kbd,
   pre {
-    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-family: var(--mono);
+    font-variant-ligatures: none;
     font-size: 14px;
   }
   main p code,
@@ -239,42 +346,102 @@ body:has(.site) {
     overflow-wrap: anywhere;
   }
   .code {
-    display: flex;
-    align-items: flex-start;
     margin: 0 0 16px;
+    border: 1px solid var(--line);
     border-radius: 12px;
+    background: var(--code);
+    overflow: hidden;
+  }
+  .code-top {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 4px 0 16px;
+    border-bottom: 1px solid var(--line);
     background: var(--sheet);
+    font-size: 14px;
+  }
+  .code-file {
+    color: var(--soft);
+    font-family: var(--mono);
+  }
+  .code-top button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    font: 500 14px 'Geologica Variable', sans-serif;
+    cursor: pointer;
+  }
+  .code-top button:hover {
+    color: var(--ink);
+  }
+  .code-top button:focus-visible {
+    outline-offset: -4px;
+  }
+  .runner {
+    padding: 0 12px;
+  }
+  .runner:first-child {
+    margin-left: -12px;
+  }
+  .runner[aria-pressed='true'] {
+    box-shadow: inset 0 -2px var(--mark);
+    color: var(--ink) !important;
+  }
+  .said {
+    margin-left: auto;
+    color: var(--soft);
+  }
+  .copy {
+    width: 44px;
   }
   .code pre {
-    flex: 1;
-    min-width: 0;
     max-height: 560px;
     margin: 0;
     padding: 16px;
     overflow: auto;
-    line-height: 1.6;
+    line-height: 1.7;
     tab-size: 2;
   }
-  .code button {
-    flex: none;
-    margin: 8px;
-    height: 40px;
-    padding: 0 12px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--sheet);
-    color: var(--mark);
-    font: 600 14px 'Hanken Grotesk Variable', sans-serif;
-    cursor: pointer;
+  .code pre:focus-visible {
+    outline-offset: -2px;
   }
   [data-token='note'] {
     color: var(--soft);
   }
   [data-token='text'] {
-    color: var(--mark);
+    color: var(--text);
   }
   [data-token='word'] {
-    font-weight: 700;
+    color: var(--word);
+  }
+  [data-token='tag'] {
+    color: var(--tag);
+  }
+  [data-token='attribute'] {
+    color: var(--attribute);
+  }
+  [data-token='number'] {
+    color: var(--mark);
+  }
+  .changes {
+    display: grid;
+    gap: 12px;
+    padding: 0 !important;
+  }
+  .changes li {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    align-items: baseline;
+    margin: 0;
+    list-style: none;
+  }
+  .changes .pill {
+    justify-self: start;
   }
   .rows {
     margin: 0 0 24px;
@@ -317,7 +484,7 @@ body:has(.site) {
     border: 0;
     background: none;
     color: var(--soft);
-    font: 550 15px 'Hanken Grotesk Variable', sans-serif;
+    font: 550 15px 'Geologica Variable', sans-serif;
     text-decoration: none;
     cursor: pointer;
   }
@@ -335,7 +502,7 @@ body:has(.site) {
     margin: 0 auto;
     border: 0;
     border-radius: 16px;
-    background: #070708;
+    background: light-dark(#e9eff0, #0a1820);
   }
   .demo iframe[hidden] {
     display: none;
@@ -343,19 +510,78 @@ body:has(.site) {
   .demo iframe[data-phone] {
     width: min(100%, 375px);
   }
-  main footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 24px;
+  .as-text {
+    margin: 48px 0 0;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .steps a {
+    display: grid;
+    align-content: center;
+    gap: 0;
+    min-height: 76px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--code);
+    color: var(--ink);
+    font-weight: 600;
+    transition: border-color 0.2s;
+  }
+  .steps a:hover {
+    border-color: var(--mark);
+  }
+  .steps small {
+    color: var(--soft);
+    font-size: 14px;
+    font-weight: 450;
+  }
+  .steps [data-way='on'] {
+    grid-column: 2;
+    text-align: right;
+  }
+  .site-foot {
+    grid-area: foot;
+    display: grid;
+    gap: 32px;
     margin-top: 64px;
-    padding-top: 16px;
+    padding-top: 32px;
     border-top: 1px solid var(--line);
   }
-  main footer a {
-    display: flex;
+  .site-foot p {
+    margin: 0;
+    color: var(--soft);
+  }
+  .site-foot .brand {
+    display: inline-flex;
     align-items: center;
     min-height: 44px;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .site-foot nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 24px 16px;
+  }
+  .site-foot nav a[aria-current] {
+    color: var(--soft);
+    font-weight: inherit;
+  }
+  @media (max-width: 959px) {
+    .site-foot nav a {
+      min-height: 44px;
+    }
+  }
+  .site-foot .small {
+    margin: 0;
+    font-size: 14px;
   }
   @media (max-width: 599px) {
     .demo-width {
@@ -372,13 +598,20 @@ body:has(.site) {
   }
   @media (min-width: 960px) {
     & {
-      grid-template: 'top top' auto 'side main' 1fr / 200px minmax(0, 1fr);
+      grid-template: 'top top' auto 'side main' 1fr 'foot foot' auto / 216px minmax(0, 1fr);
       column-gap: 48px;
       max-width: 1280px;
       margin: 0 auto;
     }
     .menu {
       display: none;
+    }
+    .site-foot {
+      grid-template-columns: 1fr 2fr;
+      gap: 32px 64px;
+    }
+    .site-foot .small {
+      grid-column: 1 / -1;
     }
     aside,
     .on-page {
@@ -400,12 +633,68 @@ body:has(.site) {
   }
   @media (min-width: 1200px) {
     & {
-      grid-template: 'top top top' auto 'side main toc' 1fr / 200px minmax(0, 1fr) 168px;
+      grid-template: 'top top top' auto 'side main toc' 1fr 'foot foot foot' auto / 216px minmax(0, 1fr) 184px;
       column-gap: 64px;
     }
     .on-page {
       display: block;
       grid-area: toc;
     }
+  }
+  /* The rail: a line beside the sections, with a marker on the one being read. */
+  .on-page ul {
+    position: relative;
+    box-shadow: inset 1px 0 var(--line);
+  }
+  .on-page ul::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: var(--mark-height);
+    border-radius: 2px;
+    background: var(--mark);
+    translate: 0 var(--mark-top);
+    transition: 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  .on-page li a {
+    padding: 4px 0 4px 16px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .on-page .to-top {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before {
+      transition: none !important;
+    }
+  }
+}
+
+/* The button shows where it leads: a sun in the dark, a moon in the light. */
+html[data-theme='dark'] .site .rays {
+  rotate: 0deg;
+  opacity: 1;
+}
+html[data-theme='dark'] .site .bite {
+  translate: 12px -12px;
+}
+html[data-theme='dark'] .site .disc {
+  r: 5px;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .site .rays {
+    rotate: 0deg;
+    opacity: 1;
+  }
+  html:not([data-theme]) .site .bite {
+    translate: 12px -12px;
+  }
+  html:not([data-theme]) .site .disc {
+    r: 5px;
   }
 }
