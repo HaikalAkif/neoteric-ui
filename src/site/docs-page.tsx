@@ -1,5 +1,5 @@
 import { ClientOnly, Link } from '@tanstack/react-router'
-import { Fragment, lazy, Suspense, useMemo, useRef, useState } from 'react'
+import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 
 import { addCommand, pages, RELEASED, slug, type Block } from '../docs/content'
 import { sources } from '../docs/demos'
@@ -71,6 +71,28 @@ function Demo({ name, title }: { name: string; title: string }) {
   const [size, setSize] = useState<Size>('desktop')
   const [backdrop, setBackdrop] = useState<Backdrop>(() => backdropOf(name))
   const frame = useRef<HTMLIFrameElement>(null)
+  // From page to page the frame stays, and only the component in it changes: a new frame would load a whole page each time.
+  const [first] = useState(name)
+  const [shown, setShown] = useState(name)
+  if (shown !== name) {
+    setShown(name)
+    setView('preview')
+    setSize('desktop')
+    setBackdrop(backdropOf(name))
+  }
+  const inFrame = useRef(name)
+  useEffect(() => {
+    const page = frame.current?.contentWindow
+    if (inFrame.current === name || !page) return
+    inFrame.current = name
+    if (page.showPreview) page.showPreview(name)
+    else page.location.replace(`/preview/${name}`)
+  }, [name])
+  /** A frame that was still on its way when the page changed comes with the component of before. */
+  const onLoad = () => {
+    const page = frame.current?.contentWindow
+    if (page && page.location.pathname.split('/')[2] !== name) page.location.replace(`/preview/${name}`)
+  }
   const place = (next: Backdrop) => {
     setBackdrop(next)
     // Only what follows the `#` changes, so the component keeps its state.
@@ -92,7 +114,7 @@ function Demo({ name, title }: { name: string; title: string }) {
         </a>
       </div>
       <div className="demo-stage" hidden={view === 'code'}>
-        <iframe ref={frame} src={`/preview/${name}`} title={`${title}, live`} loading="lazy" data-size={size} />
+        <iframe ref={frame} src={`/preview/${first}`} onLoad={onLoad} title={`${title}, live`} loading="lazy" data-size={size} />
       </div>
       {view === 'code' && <Code file="app.tsx">{sources[name]}</Code>}
       {view === 'preview' && (
@@ -118,47 +140,51 @@ export function DocsPage({ path }: { path: string }) {
   const next = at < 0 ? undefined : order[at + 1]
   return (
     <>
-      <main id="content" key={path}>
-        <h1>
-          {page.title}
-          {page.badge && <small className="pill" data-kind={page.badge}>{page.badge}</small>}
-        </h1>
-        <p className="summary">{page.summary}</p>
-        {page.demo && <Demo name={page.demo} title={page.title} />}
-        {page.item && RELEASED && (
-          <section>
-            <h2 id="install">Install</h2>
-            <Run>{addCommand(page.item)}</Run>
-            <p>
-              <Text>{'Place it inside a [scene](/docs/scenes). Not using shadcn? See [Installation](/docs/installation).'}</Text>
-            </p>
-          </section>
-        )}
-        {page.sections.map(({ title, body }) => (
-          <section key={title}>
-            <h2 id={slug(title)}>{title}</h2>
-            {body.map((block, i) => <Part key={i} block={block} />)}
-          </section>
-        ))}
-        <p className="as-text">
-          <a href={`${path === '/docs' ? '/docs/introduction' : path}.md`}>This page as Markdown</a>
-        </p>
-        {(before || next) && (
-          <nav className="steps" aria-label="Previous and next page">
-            {before && (
-              <Link to={before.path} data-way="back">
-                <small>Previous</small>
-                {before.title}
-              </Link>
-            )}
-            {next && (
-              <Link to={next.path} data-way="on">
-                <small>Next</small>
-                {next.title}
-              </Link>
-            )}
-          </nav>
-        )}
+      <main id="content">
+        <Fragment key={`top ${path}`}>
+          <h1>
+            {page.title}
+            {page.badge && <small className="pill" data-kind={page.badge}>{page.badge}</small>}
+          </h1>
+          <p className="summary">{page.summary}</p>
+        </Fragment>
+        {page.demo && <Demo key="demo" name={page.demo} title={page.title} />}
+        <Fragment key={`rest ${path}`}>
+          {page.item && RELEASED && (
+            <section>
+              <h2 id="install">Install</h2>
+              <Run>{addCommand(page.item)}</Run>
+              <p>
+                <Text>{'Place it inside a [scene](/docs/scenes). Not using shadcn? See [Installation](/docs/installation).'}</Text>
+              </p>
+            </section>
+          )}
+          {page.sections.map(({ title, body }) => (
+            <section key={title}>
+              <h2 id={slug(title)}>{title}</h2>
+              {body.map((block, i) => <Part key={i} block={block} />)}
+            </section>
+          ))}
+          <p className="as-text">
+            <a href={`${path === '/docs' ? '/docs/introduction' : path}.md`}>This page as Markdown</a>
+          </p>
+          {(before || next) && (
+            <nav className="steps" aria-label="Previous and next page">
+              {before && (
+                <Link to={before.path} data-way="back">
+                  <small>Previous</small>
+                  {before.title}
+                </Link>
+              )}
+              {next && (
+                <Link to={next.path} data-way="on">
+                  <small>Next</small>
+                  {next.title}
+                </Link>
+              )}
+            </nav>
+          )}
+        </Fragment>
       </main>
       <Rail key={`rail ${path}`} titles={titles} />
     </>

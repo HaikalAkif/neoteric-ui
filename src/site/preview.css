@@ -26,6 +26,9 @@ body:has(.preview) {
   min-height: 100dvh;
   padding: 24px;
 }
+html[data-waiting] .preview > :not(.glass-scene-canvas) {
+  opacity: 0;
+}
 /* Room for the open list. */
 .preview:has(.glass-menu, .glass-select, .glass-popover) {
   align-items: start;

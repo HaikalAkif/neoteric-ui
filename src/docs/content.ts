@@ -2511,6 +2511,18 @@ return (
     group: 'More',
     sections: [
       {
+        title: 'Version 0.7.2',
+        body: [
+          '29 December 2026. Previews that are there when you are.',
+          {
+            changes: [
+              ['Improved', 'Choosing a component changes the preview almost at once. The frame stays, and only the component in it changes.'],
+              ['Fixed', 'A preview no longer waits a third of a second after everything has loaded.'],
+            ],
+          },
+        ],
+      },
+      {
         title: 'Version 0.7.1',
         body: [
           '28 December 2026. A pile that opens, seven backdrops, and a site made with its own parts.',
