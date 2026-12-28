@@ -84,6 +84,7 @@ const Foot = () => (
       <div>
         <h2>Project</h2>
         <ul>
+          <li><a href="/gallery">Gallery</a></li>
           <li><Link to="/changelog">Changelog</Link></li>
           <li><a href="/lab">Glass lab</a></li>
           {RELEASED && <li><a href={REPO}>GitHub</a></li>}
@@ -128,6 +129,7 @@ function Shell() {
             Neoteric UI
           </a>
           <Link className="wide" to="/docs">Docs</Link>
+          <a className="wide" href="/gallery">Gallery</a>
           <Link className="wide" to="/changelog">Changelog</Link>
           <a className="wide" href="/lab">Lab</a>
           {RELEASED && <a href={REPO}>GitHub</a>}

@@ -11,7 +11,7 @@ export default defineConfig({
   plugins: [
     tanstackStart({
       prerender: { enabled: true, crawlLinks: true, failOnError: true, filter: ({ path }) => !/\.(md|txt)$/.test(path) },
-      pages: [...pages.map((page) => ({ path: page.path })), ...demos.map((name) => ({ path: `/preview/${name}` }))],
+      pages: [{ path: '/gallery' }, ...pages.map((page) => ({ path: page.path })), ...demos.map((name) => ({ path: `/preview/${name}` }))],
     }),
     react(),
   ],

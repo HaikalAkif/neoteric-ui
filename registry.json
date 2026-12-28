@@ -37,6 +37,11 @@
           "target": "@components/neoteric/engine/follow.ts"
         },
         {
+          "path": "src/components/neoteric/engine/place.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/place.ts"
+        },
+        {
           "path": "src/components/neoteric/engine/contrast.ts",
           "type": "registry:component",
           "target": "@components/neoteric/engine/contrast.ts"
@@ -255,6 +260,91 @@
           "path": "src/components/neoteric/glass-switch.tsx",
           "type": "registry:component",
           "target": "@components/neoteric/glass-switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-input",
+      "type": "registry:component",
+      "title": "Glass Input",
+      "description": "A line of text to fill in, with a hint and an error.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-input.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-select",
+      "type": "registry:component",
+      "title": "Glass Select",
+      "description": "One choice from a list.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-select.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-popover",
+      "type": "registry:component",
+      "title": "Glass Popover",
+      "description": "A small pane beside its button that holds anything.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-button"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-popover.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-tooltip",
+      "type": "registry:component",
+      "title": "Glass Tooltip",
+      "description": "A few words about a control.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-sidebar",
+      "type": "registry:component",
+      "title": "Glass Sidebar",
+      "description": "The places of an app in a column that folds to icons.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-sidebar.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-sidebar.tsx"
         }
       ]
     }

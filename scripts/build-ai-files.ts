@@ -37,6 +37,6 @@ const group = (name: Page['group']) => [`## ${name}`, pages.filter((p) => p.grou
 writeFileSync('public/llms.txt', ['# Neoteric UI', `> Glass surfaces for React that bend a backdrop they are given. ${RELEASED ? `Source: ${REPO}` : 'In development, not released yet.'}`, ...group('Start'), ...group('Components'), ...group('More')].join('\n\n') + '\n')
 writeFileSync('public/llms-full.txt', pages.map(markdown).join('\n---\n\n'))
 
-const urls = ['/', ...pages.map((p) => p.path), '/lab'].map((path) => `  <url><loc>${SITE}${path}</loc></url>`)
+const urls = ['/', ...pages.map((p) => p.path), '/gallery', '/lab'].map((path) => `  <url><loc>${SITE}${path}</loc></url>`)
 writeFileSync('public/sitemap.xml', ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>'].join('\n') + '\n')
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)

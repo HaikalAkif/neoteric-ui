@@ -1,0 +1,158 @@
+html:has(.gallery) {
+  color-scheme: light dark;
+}
+html[data-theme='light']:has(.gallery) {
+  color-scheme: light;
+}
+html[data-theme='dark']:has(.gallery) {
+  color-scheme: dark;
+}
+body:has(.gallery) {
+  margin: 0;
+  background: light-dark(#e9eff0, #0a1820);
+  font: 500 15px/1.45 'Geologica Variable', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.gallery {
+  *,
+  *::before {
+    box-sizing: border-box;
+  }
+  & {
+    --edge: 12px;
+    padding: max(var(--edge), env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+  }
+  /* The backdrop stays while the page moves over it. */
+  > .glass-scene-canvas {
+    position: fixed;
+    height: 100lvh;
+  }
+  /* Firefox copies the glass too slowly to redraw this much of it on every frame, so there the backdrop moves along. */
+  @supports (-moz-appearance: none) {
+    > .glass-scene-canvas {
+      position: absolute;
+      height: 100%;
+    }
+  }
+  .gallery-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 20px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .gallery-top p {
+    flex: 1 1 260px;
+    margin: 0;
+  }
+  nav {
+    display: flex;
+    gap: 16px;
+  }
+  .gallery-top nav a,
+  .gallery-name :is(a, button) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .gallery-top nav a:hover,
+  .gallery-name :is(a, button):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .gallery-top nav a:focus-visible,
+  .gallery-name a:focus-visible {
+    outline: 2px solid var(--glass-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 24px;
+    max-width: 1280px;
+    margin: 32px auto 0;
+  }
+  section {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 16px;
+    min-width: 0;
+    /* What opens in one place lies over the next. */
+    position: relative;
+  }
+  section:focus-within {
+    z-index: 2;
+  }
+  .gallery-demo {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 16px;
+    min-height: 280px;
+    min-width: 0;
+  }
+  .gallery-demo p {
+    margin: 0;
+  }
+  .gallery-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .gallery-name h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+  .gallery-name button {
+    font-size: 14px;
+  }
+  @media (min-width: 720px) {
+    & {
+      --edge: 24px;
+    }
+    main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 24px;
+    }
+  }
+  @media (min-width: 1120px) {
+    main {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 480px) {
+    .glass-dock {
+      gap: 0;
+    }
+    .glass-dock button {
+      padding: 0 12px;
+    }
+  }
+  @media (max-width: 340px) {
+    .glass-dock button {
+      padding: 0 8px;
+    }
+  }
+}

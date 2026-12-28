@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SiteRouteRouteImport } from './routes/_site/route'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as SiteChangelogRouteImport } from './routes/_site/changelog'
 import { Route as PreviewNameRouteImport } from './routes/preview.$name'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const SiteRouteRoute = SiteRouteRouteImport.update({
   id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabRoute = LabRouteImport.update({
@@ -54,6 +60,7 @@ const SiteDocsSlugRoute = SiteDocsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
   '/changelog': typeof SiteChangelogRoute
   '/preview/$name': typeof PreviewNameRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
   '/changelog': typeof SiteChangelogRoute
   '/preview/$name': typeof PreviewNameRoute
@@ -72,6 +80,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_site': typeof SiteRouteRouteWithChildren
+  '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
   '/_site/changelog': typeof SiteChangelogRoute
   '/preview/$name': typeof PreviewNameRoute
@@ -81,13 +90,27 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/lab' | '/changelog' | '/preview/$name' | '/docs/$slug' | '/docs/'
+    | '/'
+    | '/gallery'
+    | '/lab'
+    | '/changelog'
+    | '/preview/$name'
+    | '/docs/$slug'
+    | '/docs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/lab' | '/changelog' | '/preview/$name' | '/docs/$slug' | '/docs'
+  to:
+    | '/'
+    | '/gallery'
+    | '/lab'
+    | '/changelog'
+    | '/preview/$name'
+    | '/docs/$slug'
+    | '/docs'
   id:
     | '__root__'
     | '/'
     | '/_site'
+    | '/gallery'
     | '/lab'
     | '/_site/changelog'
     | '/preview/$name'
@@ -98,6 +121,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SiteRouteRoute: typeof SiteRouteRouteWithChildren
+  GalleryRoute: typeof GalleryRoute
   LabRoute: typeof LabRoute
   PreviewNameRoute: typeof PreviewNameRoute
 }
@@ -116,6 +140,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof SiteRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab': {
@@ -175,6 +206,7 @@ const SiteRouteRouteWithChildren = SiteRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SiteRouteRoute: SiteRouteRouteWithChildren,
+  GalleryRoute: GalleryRoute,
   LabRoute: LabRoute,
   PreviewNameRoute: PreviewNameRoute,
 }

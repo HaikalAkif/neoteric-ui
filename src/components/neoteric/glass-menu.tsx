@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { follow } from './engine/follow'
+import { keepOnScreen } from './engine/place'
 import { GlassButton, type GlassButtonProps } from './glass-button'
 import { GlassPane } from './glass-pane'
 
@@ -24,6 +25,7 @@ export function GlassMenu({ label, items, align = 'start', ...button }: Omit<Gla
   }
   useLayoutEffect(() => {
     if (!open) return
+    keepOnScreen(list.current!)
     rows()[0]?.focus()
     follow(300)
   }, [open])
@@ -58,7 +60,7 @@ export function GlassMenu({ label, items, align = 'start', ...button }: Omit<Gla
         {label}
       </GlassButton>
       {open && (
-        <GlassPane ref={list} id={id} role="menu" radius={20} lensRadius={12} look={button.look} appearance={button.appearance} plain={button.plain} className="glass-menu-list" data-align={align} lensOn={at}>
+        <GlassPane ref={list} id={id} role="menu" radius={20} lensRadius={12} look={button.look} appearance={button.appearance} plain={button.plain} className="glass-pop glass-menu-list" data-align={align} lensOn={at}>
           {items.map((item) => (
             <button
               key={item.id}

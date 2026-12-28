@@ -27,7 +27,7 @@ body:has(.preview) {
   padding: 24px;
 }
 /* Room for the open list. */
-.preview:has(.glass-menu) {
+.preview:has(.glass-menu, .glass-select, .glass-popover) {
   align-items: start;
   padding-top: 112px;
 }

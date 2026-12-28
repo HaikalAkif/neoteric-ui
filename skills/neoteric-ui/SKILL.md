@@ -1,6 +1,6 @@
 ---
 name: neoteric-ui
-description: Add glass panes, docks, command palettes, windows, dialogs, menus, tabs, toasts, buttons, sliders and switches to a React app with Neoteric UI. Use when someone asks for glass, frosted or "liquid glass" components in React, or when a project already has components/neoteric.
+description: Add glass panes, docks, command palettes, windows, dialogs, menus, tabs, toasts, buttons, inputs, selects, popovers, tooltips, sidebars, sliders and switches to a React app with Neoteric UI. Use when someone asks for glass, frosted or "liquid glass" components in React, or when a project already has components/neoteric.
 ---
 
 # Neoteric UI
@@ -30,6 +30,11 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | Say that something worked | `glass-toast` |
 | A value by feel | `glass-slider` |
 | A setting, on or off | `glass-switch` |
+| Short text | `glass-input` |
+| One choice from a longer list | `glass-select` |
+| A few settings beside a button | `glass-popover` |
+| A few words about a control | `glass-tooltip` |
+| The places of a larger app | `glass-sidebar` |
 
 ## Rules
 
