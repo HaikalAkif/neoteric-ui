@@ -1,6 +1,6 @@
 ---
 name: neoteric-ui
-description: Add glass panes, docks, command palettes, windows, dialogs, menus, tabs, toasts, buttons, inputs, selects, popovers, tooltips, sidebars, sliders and switches to a React app with Neoteric UI. Use when someone asks for glass, frosted or "liquid glass" components in React, or when a project already has components/neoteric.
+description: Add glass surfaces (panes, windows, dialogs, drawers), navigation (docks, sidebars, tabs, menus, command palettes), form controls, toasts, alerts and progress to a React app with Neoteric UI. Use when someone asks for glass, frosted or "liquid glass" components in React, or when a project already has components/neoteric.
 ---
 
 # Neoteric UI
@@ -17,24 +17,64 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 
 ## Which one
 
-| Need | Item |
+**Surfaces**
+
+| Item | What it is |
 |---|---|
-| Any surface | `glass-pane` |
-| Move between places in an app | `glass-dock` |
-| Search every action | `glass-command` |
-| A window to drag around | `glass-window` |
-| A main action | `glass-button` |
-| Views of one thing | `glass-tabs` |
-| A few actions on one thing | `glass-menu` |
-| A question that must be answered | `glass-dialog` |
-| Say that something worked | `glass-toast` |
-| A value by feel | `glass-slider` |
-| A setting, on or off | `glass-switch` |
-| Short text | `glass-input` |
-| One choice from a longer list | `glass-select` |
-| A few settings beside a button | `glass-popover` |
-| A few words about a control | `glass-tooltip` |
-| The places of a larger app | `glass-sidebar` |
+| `glass-pane` | The base surface. Everything else is built on it. |
+| `glass-window` | A pane with a title that can be moved, and that fits what it holds. |
+| `glass-dialog` | Asks one thing over the whole page, which dims and waits. |
+| `glass-drawer` | A tall pane that comes in from a side of the page, which dims and waits. |
+| `glass-popover` | A button that opens a small pane beside it. The page stays usable. |
+| `glass-tooltip` | A few words about a control, for the pointer and for the keyboard. |
+| `glass-accordion` | Questions and their answers. One is open at a time. |
+
+**Navigation**
+
+| Item | What it is |
+|---|---|
+| `glass-dock` | A row of an app’s main places. A lens rests on the open one. |
+| `glass-sidebar` | The places of an app in a column that folds to icons. |
+| `glass-tabs` | Views of one thing in a single pane. The lens glides to the open one. |
+| `glass-menu` | A button that opens a short list of actions. |
+| `glass-command` | A command palette. Type to find an action, Enter to run it. |
+| `glass-breadcrumbs` | The way back up from a page. |
+| `glass-pagination` | Pages of a long list. The lens glides to the open one. |
+
+**Forms**
+
+| Item | What it is |
+|---|---|
+| `glass-button` | A button that lights up under the pointer. |
+| `glass-input` | A line of text to fill in, with room for help and for what is wrong. |
+| `glass-textarea` | Several lines of text. It grows with what is written. |
+| `glass-select` | One choice from a list. The lens marks the option that Enter would take. |
+| `glass-combobox` | One choice from a long list, found by typing part of it. |
+| `glass-checkbox` | One thing to agree to or to pick, for use inside a pane. |
+| `glass-radio` | One choice out of a few, all of them in sight. For use inside a pane. |
+| `glass-segmented` | Two to five short choices side by side. The lens glides to the chosen one. |
+| `glass-switch` | Turns one thing on or off at once, for use inside a pane. |
+| `glass-slider` | A value on a line, for use inside a pane. |
+| `glass-stepper` | A small number with less and more, for use inside a pane. |
+| `glass-calendar` | One day from a month. The lens rests on the chosen day. |
+
+**Feedback**
+
+| Item | What it is |
+|---|---|
+| `glass-toast` | Short messages from anywhere in the app. |
+| `glass-alert` | Something to know about this page, which stays until it is dealt with. |
+| `glass-progress` | How far something has come, for use inside a pane. |
+| `glass-badge` | A word or a number about the thing beside it. |
+
+**Showpieces**
+
+| Item | What it is |
+|---|---|
+| `glass-player` | What is playing, with its line and its buttons. |
+| `glass-controls` | A control centre: switches with icons, and levels under them. |
+| `glass-notifications` | A pile that opens into a list. Drag one aside to dismiss it. |
+| `glass-switcher` | The open apps in a row over the page. The lens moves along until one is taken. |
 
 ## Rules
 

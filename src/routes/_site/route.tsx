@@ -5,6 +5,7 @@ import Lenis from 'lenis'
 import { useEffect, useRef } from 'react'
 
 import { pages, RELEASED, REPO } from '../../docs/content'
+import { Nav } from '../../site/nav'
 import '../../site/site.css'
 import { READ_THEME, switchTheme } from '../../site/theme'
 
@@ -16,32 +17,6 @@ export const Route = createFileRoute('/_site')({
   }),
   component: Shell,
 })
-
-const Nav = () => (
-  <nav aria-label="Docs">
-    {(['Start', 'Components', 'More'] as const).map((group) => (
-      <div key={group}>
-        <h2>{group}</h2>
-        <ul>
-          {pages
-            .filter((page) => page.group === group)
-            .map((page) => (
-              <li key={page.path}>
-                <Link to={page.path} activeOptions={{ exact: true }}>
-                  {page.title}
-                  {page.badge && (
-                    <small className="pill" data-kind={page.badge}>
-                      {page.badge}
-                    </small>
-                  )}
-                </Link>
-              </li>
-            ))}
-        </ul>
-      </div>
-    ))}
-  </nav>
-)
 
 const ThemeButton = () => (
   <button type="button" className="theme" aria-label="Switch between light and dark" onClick={switchTheme}>

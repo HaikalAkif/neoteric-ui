@@ -1,17 +1,21 @@
 import { ClientOnly, createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense, useState } from 'react'
 
+import { GlassBadge } from '@/components/neoteric/glass-badge'
+import { GlassInput } from '@/components/neoteric/glass-input'
 import { GlassPane } from '@/components/neoteric/glass-pane'
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
-import { addCommand, pages, RELEASED } from '../docs/content'
+import { addCommand, KINDS, pages, RELEASED, type Kind } from '../docs/content'
 import { demos } from '../docs/demos'
 import { dawn, dusk } from '../lab/wallpapers'
+import { find } from '../site/find'
 import '../site/gallery.css'
 import { crumbs, seo } from '../site/seo'
 import { READ_THEME, useTheme } from '../site/theme'
 
-const shown = pages.flatMap((page) => (page.demo ? [{ ...page, Demo: lazy(demos[page.demo]) }] : []))
+const shown = pages.filter((page) => page.demo)
+const parts = Object.fromEntries(shown.map((page) => [page.demo, lazy(demos[page.demo!])]))
 
 /** Every component on one backdrop that stands still, so the glass bends it as the page scrolls. */
 export const Route = createFileRoute('/gallery')({
@@ -42,6 +46,9 @@ function CopyInstall({ item }: { item: string }) {
 
 function Gallery() {
   const theme = useTheme()
+  const [query, setQuery] = useState('')
+  const kinds = find(query, shown)
+  const all = find('', shown)
   return (
     <GlassScene paint={theme === 'dark' ? dusk : dawn} appearance={theme} className="gallery">
       <GlassPane as="header" radius={24} className="gallery-top">
@@ -51,25 +58,54 @@ function Gallery() {
           <a href="/">Neoteric UI</a>
           <a href="/docs">Read the docs</a>
         </nav>
+        <div className="gallery-find">
+          <GlassInput label="Find a component" type="search" placeholder="Such as “menu” or “forms”" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <nav aria-label="Kinds" className="gallery-kinds">
+            {all.map(([kind, list]) => (
+              <a key={kind} href={`#${kind.toLowerCase()}`} onClick={() => setQuery('')}>
+                {kind} <GlassBadge>{list.length}</GlassBadge>
+              </a>
+            ))}
+          </nav>
+        </div>
       </GlassPane>
       <main>
-        {shown.map(({ path, title, item, demo, Demo }) => (
-          <section key={path} aria-label={title} data-demo={demo}>
-            <div className="gallery-demo">
-              <ClientOnly>
-                <Suspense>
-                  <Demo />
-                </Suspense>
-              </ClientOnly>
-            </div>
-            <GlassPane radius={16} className="gallery-name">
-              <h2>
-                <a href={path}>{title}</a>
-              </h2>
-              {item && RELEASED && <CopyInstall item={item} />}
+        {kinds.map(([kind, list]) => (
+          <section key={kind} id={kind.toLowerCase()} aria-labelledby={`${kind}-title`}>
+            <GlassPane radius={20} className="gallery-kind">
+              <h2 id={`${kind}-title`}>{kind}</h2>
+              <p>{KINDS[kind as Kind]}</p>
             </GlassPane>
+            <div className="gallery-grid">
+              {list.map(({ path, title, item, demo }) => {
+                const Demo = parts[demo!]
+                return (
+                  <article key={path} aria-label={title} data-demo={demo}>
+                    <div className="gallery-demo">
+                      <ClientOnly>
+                        <Suspense>
+                          <Demo />
+                        </Suspense>
+                      </ClientOnly>
+                    </div>
+                    <GlassPane radius={16} className="gallery-name">
+                      <h3>
+                        <a href={path}>{title}</a>
+                      </h3>
+                      {item && RELEASED && <CopyInstall item={item} />}
+                    </GlassPane>
+                  </article>
+                )
+              })}
+            </div>
           </section>
         ))}
+        {!kinds.length && (
+          <GlassPane radius={20} className="gallery-kind" role="status">
+            <h2>No component has that in it</h2>
+            <p>Try one word, such as “date” or “list”.</p>
+          </GlassPane>
+        )}
       </main>
     </GlassScene>
   )

@@ -105,7 +105,7 @@ neoteric-ui/
 │  │  ├─ glass-pane.tsx             # base surface with its gliding lens, used by everything below
 │  │  ├─ glass-dock.tsx, glass-command.tsx, glass-window.tsx, glass-dialog.tsx, glass-menu.tsx, glass-tabs.tsx,
 │  │  │  glass-toast.tsx, glass-button.tsx, glass-slider.tsx, glass-switch.tsx, glass-input.tsx,
-│  │  │  glass-select.tsx, glass-popover.tsx, glass-tooltip.tsx, glass-sidebar.tsx
+│  │  │  and one file for each other component
 │  │  └─ glass.css
 │  ├─ home/                         # the landing page: silk, disc, light, sound
 │  ├─ lab/                          # the glass lab
@@ -125,7 +125,7 @@ The engine is installed once, with `glass-pane`. The other items depend on it, s
 
 ```text
 /                  Landing: a room of living silk, one light and a glass disc to throw (built)
-/gallery           All components live on one fixed backdrop, with copy install (built)
+/gallery           All components live on one fixed backdrop, by kind, with a box to find one and copy install (built)
 /docs              Introduction
 /docs/installation
 /docs/material     The four knobs, dark and light, readable text on glass
@@ -149,7 +149,10 @@ visual identity, not a copy of theirs.
 | **0.1 Foundation** (built) | Scene, Stage, Pane, Lens, Dock, Command palette, Window |
 | **0.2 Controls** (built) | Button, Tabs, Menu, Dialog, Toast, Slider, Switch |
 | **0.3 Forms and desktop** (built) | Input, Select, Popover, Tooltip, Sidebar |
-| **0.4 Showpieces** | Control centre, Media player, Notification stack, App switcher |
+| **0.4 Showpieces and the rest of the forms** (built) | Player, Controls, Notifications, Switcher; Drawer, Accordion, Breadcrumbs, Pagination, Textarea, Combobox, Checkbox, Radio, Segmented, Stepper, Calendar, Alert, Progress, Badge |
+
+The components come in five kinds: Surfaces, Navigation, Forms, Feedback and Showpieces. `KINDS` in
+`src/docs/content.ts` names them, and the sidebar, the gallery, llms.txt and the registry follow it.
 
 ## 9. Build order
 
@@ -171,7 +174,7 @@ visual identity, not a copy of theirs.
 4. **Site and registry.** *Done when* a fresh React project can install and run each component with one command.
    *Result, 28 Dec 2026:* installed with one command into fresh Next.js and Vite projects; both build and draw real glass.
    The site is hosted, with a gallery page.
-5. **Continue with 0.4.**
+5. **Next:** try it on real phones, and collect what people ask for.
 
 ## 10. Risks
 

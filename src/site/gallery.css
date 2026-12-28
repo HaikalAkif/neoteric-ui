@@ -1,4 +1,5 @@
 html:has(.gallery) {
+  scroll-padding-top: 24px;
   color-scheme: light dark;
 }
 html[data-theme='light']:has(.gallery) {
@@ -38,7 +39,7 @@ body:has(.gallery) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 16px;
+    gap: 8px 24px;
     max-width: 1280px;
     margin: 0 auto;
     padding: 12px 20px;
@@ -53,9 +54,47 @@ body:has(.gallery) {
     flex: 1 1 260px;
     margin: 0;
   }
-  nav {
+  .gallery-top nav {
     display: flex;
     gap: 16px;
+  }
+  .gallery-find {
+    flex: 1 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    padding-bottom: 8px;
+  }
+  .gallery-top .glass-field {
+    flex: 1 1 260px;
+    max-width: 380px;
+  }
+  .gallery-top .gallery-kinds {
+    flex: 1 1 320px;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .gallery-kinds a {
+    gap: 8px;
+  }
+  .gallery-kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 16px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 12px 20px;
+  }
+  .gallery-kind h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .gallery-kind p {
+    margin: 0;
   }
   .gallery-top nav a,
   .gallery-name :is(a, button) {
@@ -77,19 +116,25 @@ body:has(.gallery) {
     text-underline-offset: 4px;
   }
   .gallery-top nav a:focus-visible,
-  .gallery-name a:focus-visible {
+  .gallery-name a:focus-visible,
+  .gallery-kinds a:focus-visible {
     outline: 2px solid var(--glass-ink);
     outline-offset: 2px;
     border-radius: 4px;
   }
   main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px 24px;
+    gap: 64px;
     max-width: 1280px;
     margin: 32px auto 0;
   }
-  section {
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 24px;
+    margin-top: 24px;
+  }
+  article {
     display: grid;
     grid-template-rows: 1fr auto;
     gap: 16px;
@@ -97,7 +142,7 @@ body:has(.gallery) {
     /* What opens in one place lies over the next. */
     position: relative;
   }
-  section:focus-within {
+  article:focus-within {
     z-index: 2;
   }
   .gallery-demo {
@@ -121,7 +166,7 @@ body:has(.gallery) {
     margin: 0 auto;
     padding: 0 16px;
   }
-  .gallery-name h2 {
+  .gallery-name h3 {
     margin: 0;
     font-size: 16px;
   }
@@ -132,13 +177,13 @@ body:has(.gallery) {
     & {
       --edge: 24px;
     }
-    main {
+    .gallery-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 48px 24px;
     }
   }
   @media (min-width: 1120px) {
-    main {
+    .gallery-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

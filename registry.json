@@ -86,6 +86,9 @@
           "type": "registry:file",
           "target": "@components/neoteric/engine/THIRD-PARTY-NOTICES.md"
         }
+      ],
+      "categories": [
+        "surfaces"
       ]
     },
     {
@@ -103,6 +106,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-dock.tsx"
         }
+      ],
+      "categories": [
+        "navigation"
       ]
     },
     {
@@ -120,6 +126,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-command.tsx"
         }
+      ],
+      "categories": [
+        "navigation"
       ]
     },
     {
@@ -142,6 +151,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/use-drag.ts"
         }
+      ],
+      "categories": [
+        "surfaces"
       ]
     },
     {
@@ -159,6 +171,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-button.tsx"
         }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -176,6 +191,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-tabs.tsx"
         }
+      ],
+      "categories": [
+        "navigation"
       ]
     },
     {
@@ -193,6 +211,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-menu.tsx"
         }
+      ],
+      "categories": [
+        "navigation"
       ]
     },
     {
@@ -210,6 +231,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-dialog.tsx"
         }
+      ],
+      "categories": [
+        "surfaces"
       ]
     },
     {
@@ -227,6 +251,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-toast.tsx"
         }
+      ],
+      "categories": [
+        "feedback"
       ]
     },
     {
@@ -244,6 +271,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-slider.tsx"
         }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -261,6 +291,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-switch.tsx"
         }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -278,6 +311,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-input.tsx"
         }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -295,6 +331,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-select.tsx"
         }
+      ],
+      "categories": [
+        "forms"
       ]
     },
     {
@@ -312,6 +351,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-popover.tsx"
         }
+      ],
+      "categories": [
+        "surfaces"
       ]
     },
     {
@@ -329,6 +371,9 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-tooltip.tsx"
         }
+      ],
+      "categories": [
+        "surfaces"
       ]
     },
     {
@@ -346,6 +391,369 @@
           "type": "registry:component",
           "target": "@components/neoteric/glass-sidebar.tsx"
         }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "glass-drawer",
+      "type": "registry:component",
+      "title": "Glass Drawer",
+      "description": "A tall pane that comes in from a side of the page, which dims and waits.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-drawer.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-drawer.tsx"
+        }
+      ],
+      "categories": [
+        "surfaces"
+      ]
+    },
+    {
+      "name": "glass-accordion",
+      "type": "registry:component",
+      "title": "Glass Accordion",
+      "description": "Questions and their answers. One is open at a time.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-accordion.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-accordion.tsx"
+        }
+      ],
+      "categories": [
+        "surfaces"
+      ]
+    },
+    {
+      "name": "glass-breadcrumbs",
+      "type": "registry:component",
+      "title": "Glass Breadcrumbs",
+      "description": "The way back up from a page.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-breadcrumbs.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-breadcrumbs.tsx"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "glass-pagination",
+      "type": "registry:component",
+      "title": "Glass Pagination",
+      "description": "Pages of a long list. The lens glides to the open one.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-pagination.tsx"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "glass-textarea",
+      "type": "registry:component",
+      "title": "Glass Textarea",
+      "description": "Several lines of text. It grows with what is written.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-textarea.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-textarea.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-combobox",
+      "type": "registry:component",
+      "title": "Glass Combobox",
+      "description": "One choice from a long list, found by typing part of it.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-input"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-combobox.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-combobox.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-checkbox",
+      "type": "registry:component",
+      "title": "Glass Checkbox",
+      "description": "One thing to agree to or to pick, for use inside a pane.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-checkbox.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-radio",
+      "type": "registry:component",
+      "title": "Glass Radio",
+      "description": "One choice out of a few, all of them in sight. For use inside a pane.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-radio.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-radio.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-segmented",
+      "type": "registry:component",
+      "title": "Glass Segmented",
+      "description": "Two to five short choices side by side. The lens glides to the chosen one.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-segmented.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-segmented.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-stepper",
+      "type": "registry:component",
+      "title": "Glass Stepper",
+      "description": "A small number with less and more, for use inside a pane.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-stepper.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-stepper.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-calendar",
+      "type": "registry:component",
+      "title": "Glass Calendar",
+      "description": "One day from a month. The lens rests on the chosen day.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-calendar.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-calendar.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-alert",
+      "type": "registry:component",
+      "title": "Glass Alert",
+      "description": "Something to know about this page, which stays until it is dealt with.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-alert.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-alert.tsx"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
+      "name": "glass-progress",
+      "type": "registry:component",
+      "title": "Glass Progress",
+      "description": "How far something has come, for use inside a pane.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-progress.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-progress.tsx"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
+      "name": "glass-badge",
+      "type": "registry:component",
+      "title": "Glass Badge",
+      "description": "A word or a number about the thing beside it.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-badge.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-badge.tsx"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
+      "name": "glass-player",
+      "type": "registry:component",
+      "title": "Glass Player",
+      "description": "What is playing, with its line and its buttons.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-player.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-player.tsx"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
+    },
+    {
+      "name": "glass-controls",
+      "type": "registry:component",
+      "title": "Glass Controls",
+      "description": "A control centre: switches with icons, and levels under them.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-controls.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-controls.tsx"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
+    },
+    {
+      "name": "glass-notifications",
+      "type": "registry:component",
+      "title": "Glass Notifications",
+      "description": "A pile that opens into a list. Drag one aside to dismiss it.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-notifications.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-notifications.tsx"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
+    },
+    {
+      "name": "glass-switcher",
+      "type": "registry:component",
+      "title": "Glass Switcher",
+      "description": "The open apps in a row over the page. The lens moves along until one is taken.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-switcher.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-switcher.tsx"
+        }
+      ],
+      "categories": [
+        "showpieces"
       ]
     }
   ]

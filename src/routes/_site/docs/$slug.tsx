@@ -13,7 +13,7 @@ export const Route = createFileRoute('/_site/docs/$slug')({
   head: ({ params }) => {
     const page = find(params.slug)
     if (!page) return {}
-    const title = page.group === 'Components' ? `${page.title} component for React: Neoteric UI` : `${page.title}: Neoteric UI`
+    const title = page.item ? `${page.title} component for React: Neoteric UI` : `${page.title}: Neoteric UI`
     return seo({ path: page.path, title, description: page.about, data: [crumbs(['Neoteric UI', '/'], ['Docs', '/docs'], [page.title, page.path])] })
   },
   component: () => <DocsPage path={`/docs/${Route.useParams().slug}`} />,

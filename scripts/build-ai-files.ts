@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
-import { addCommand, pages, RELEASED, REPO, SITE, type Block, type Page } from '../src/docs/content.ts'
+import { addCommand, GROUPS, pages, RELEASED, REPO, SITE, type Block, type Page } from '../src/docs/content.ts'
 
 const fence = (code: string) => '```tsx\n' + code.trim() + '\n```'
 const cell = (text: string) => text.replaceAll('|', '\\|')
@@ -34,7 +34,7 @@ for (const page of pages) {
 rmSync('public/changelog.md', { force: true })
 writeFileSync('public/changelog.md', markdown(pages.find((p) => p.path === '/changelog')!))
 const group = (name: Page['group']) => [`## ${name}`, pages.filter((p) => p.group === name).map((p) => `- [${p.title}](${SITE}${file(p)}): ${p.summary}`).join('\n')]
-writeFileSync('public/llms.txt', ['# Neoteric UI', `> Glass surfaces for React that bend a backdrop they are given. ${RELEASED ? `Source: ${REPO}` : 'In development, not released yet.'}`, ...group('Start'), ...group('Components'), ...group('More')].join('\n\n') + '\n')
+writeFileSync('public/llms.txt', ['# Neoteric UI', `> Glass surfaces for React that bend a backdrop they are given. ${RELEASED ? `Source: ${REPO}` : 'In development, not released yet.'}`, ...GROUPS.flatMap(group)].join('\n\n') + '\n')
 writeFileSync('public/llms-full.txt', pages.map(markdown).join('\n---\n\n'))
 
 const urls = ['/', ...pages.map((p) => p.path), '/gallery', '/lab'].map((path) => `  <url><loc>${SITE}${path}</loc></url>`)

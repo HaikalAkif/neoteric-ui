@@ -2,6 +2,8 @@ import '@fontsource-variable/geologica'
 import font from '@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url'
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router'
 
+import '../site/base.css'
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [

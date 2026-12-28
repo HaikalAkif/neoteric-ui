@@ -1,0 +1,10 @@
+/* On every page. */
+:root {
+  --select: #f2946f;
+  --select-ink: #0c1b22;
+}
+::selection {
+  background: var(--select);
+  color: var(--select-ink);
+  text-shadow: none;
+}

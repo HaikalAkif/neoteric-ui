@@ -11,13 +11,25 @@ export type Block =
   | { props: [name: string, type: string, what: string][] }
   | { keys: [keys: string, does: string][] }
 
+/** The order of the lists in the docs. The five in the middle hold the components. */
+export const KINDS = {
+  Surfaces: 'What everything else sits on, or opens in.',
+  Navigation: 'Getting from one place to another.',
+  Forms: 'What people press, type and choose.',
+  Feedback: 'What the app says back.',
+  Showpieces: 'Whole pieces of a desktop, ready to use.',
+}
+export type Kind = keyof typeof KINDS
+export type Group = 'Start' | Kind | 'More'
+export const GROUPS = ['Start', ...Object.keys(KINDS), 'More'] as Group[]
+
 export type Page = {
   path: string
   title: string
   summary: string
   /** The description in search results: up to about 155 characters. */
   about: string
-  group: 'Start' | 'Components' | 'More'
+  group: Group
   badge?: 'New' | 'Updated'
   /** A file in demos/ to show at the top. */
   demo?: string
@@ -223,7 +235,6 @@ export const pages: Page[] = [
   {
     path: '/docs/ai',
     title: 'For AI agents',
-    badge: 'New',
     summary: 'Plain text docs, a skill and a prompt, so that an assistant uses the real components.',
     about: 'Give a coding agent the Neoteric UI docs as plain text: llms.txt, a Markdown copy of every page, an installable skill and a ready prompt.',
     group: 'Start',
@@ -268,10 +279,9 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-pane',
     title: 'Glass Pane',
-    badge: 'Updated',
     summary: 'The base surface. Everything else is built on it.',
     about: 'A React glass pane that bends its backdrop at the rim, frosts it in the middle, and adds just enough shade to keep text readable. Live preview and props.',
-    group: 'Components',
+    group: 'Surfaces',
     demo: 'glass-pane',
     item: 'glass-pane',
     sections: [
@@ -304,11 +314,185 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-window',
+    title: 'Glass Window',
+    summary: 'A pane with a title that can be moved, and that fits what it holds.',
+    about: 'A movable glass window for React that fits what it holds. Drag it, or move it with the arrow keys. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-window',
+    item: 'glass-window',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Settings and tools that stay open beside the work.', 'Several small tasks at once.'] }, 'Not for a question that must be answered first. That is a dialog.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['title', 'string', 'Shown at the top, and names the window. Required.'],
+              ['open', 'boolean', 'Shows the window. Required.'],
+              ['onClose', '() => void', 'Runs when the close button is pressed. Required.'],
+              ['children', 'ReactNode', 'What the window holds. Its height follows.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Place it', body: ['`className` goes to the outer element, which is the one that moves. Use it to set where the window starts, for example with `position: absolute`. `style` goes to the pane.'] },
+      { title: 'Keyboard', body: ['On the move button:', { keys: [['Arrow keys', 'Move the window by 12 pixels.'], ['Shift + arrow keys', 'Move it by 48 pixels.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-dialog',
+    title: 'Glass Dialog',
+    summary: 'Asks one thing over the whole page, which dims and waits.',
+    about: 'A modal glass dialog for React on the native dialog element: focus stays inside, Escape closes it, and the page dims. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-dialog',
+    item: 'glass-dialog',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A question that must be answered first.', 'A short form.'] }, 'Not for news that needs no answer. Use a [toast](/docs/glass-toast).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['open', 'boolean', 'Shows the dialog. Required.'],
+              ['onClose', '() => void', 'Runs on Escape and on a press outside. Required.'],
+              ['title', 'string', 'The question. Required.'],
+              ['description', 'ReactNode', 'A line that explains it.'],
+              ['children', 'ReactNode', 'The answers, in a row.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves between the answers.'], ['Escape', 'Closes the dialog.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-drawer',
+    title: 'Glass Drawer',
+    badge: 'New',
+    summary: 'A tall pane that comes in from a side of the page, which dims and waits.',
+    about: 'A glass drawer and bottom sheet for React on the native dialog element. The focus stays inside and Escape closes it. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-drawer',
+    item: 'glass-drawer',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Settings or details that need more room than a popover.', 'A sheet from below on a phone, with `side="bottom"`.'] }, 'Not for one short question. Use a [dialog](/docs/glass-dialog).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['open', 'boolean', 'Shows the drawer. Required.'],
+              ['onClose', '() => void', 'Runs on Escape, on the close button and on a press outside. Required.'],
+              ['title', 'string', 'What it is about. Required.'],
+              ['side', "'left' | 'right' | 'bottom'", 'Where it comes from. `right` by default.'],
+              ['children', 'ReactNode', 'What it holds. It scrolls when there is too much of it.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through what it holds.'], ['Escape', 'Closes it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-popover',
+    title: 'Glass Popover',
+    summary: 'A button that opens a small pane beside it. The page stays usable.',
+    about: 'A glass popover for React that holds controls or a short form, keeps itself on the screen and gives the focus back. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-popover',
+    item: 'glass-popover',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A few settings for one thing.', 'A short form that belongs to a button.'] }, 'Not for a question that must be answered. Use a [dialog](/docs/glass-dialog).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'ReactNode', 'What the button says. Required.'],
+              ['title', 'string', 'The title of the pane. Required.'],
+              ['children', 'ReactNode | (close) => ReactNode', 'What it holds. A function is given a way to close it.'],
+              ['align', "'start' | 'end'", 'The side of the button that the pane lines up with. `start` by default.'],
+              ['width', 'number', 'In pixels. 280 by default, and never wider than the screen.'],
+            ],
+          },
+          'It also takes the props of [Glass Button](/docs/glass-button).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens the pane and goes to its first control.'], ['Tab', 'Moves through it. Leaving it closes it.'], ['Escape', 'Closes it and goes back to the button.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-tooltip',
+    title: 'Glass Tooltip',
+    summary: 'A few words about a control, for the pointer and for the keyboard.',
+    about: 'A glass tooltip for React that opens on hover and on keyboard focus, stays on the screen and closes with Escape. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-tooltip',
+    item: 'glass-tooltip',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Saying what an icon does.', 'A short fact about a button.'] }, 'Not for anything that people must read: a touch screen does not show it.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['text', 'string', 'The words. Required.'],
+              ['children', 'ReactElement', 'One element that can take the focus. Required.'],
+              ['side', "'top' | 'bottom'", 'It goes to the other side if there is no room. `top` by default.'],
+              ['delay', 'number', 'How long the pointer must rest first, in ms. 400 by default.'],
+            ],
+          },
+          'It also takes `look` and `appearance`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Shows it when the focus arrives, and hides it when the focus leaves.'], ['Escape', 'Hides it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-accordion',
+    title: 'Glass Accordion',
+    badge: 'New',
+    summary: 'Questions and their answers. One is open at a time.',
+    about: 'A glass accordion for React with smooth heights, real headings and hidden answers that the keyboard skips. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-accordion',
+    item: 'glass-accordion',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Common questions.', 'Settings that few people change.'] }, 'Not for something everyone must read. Leave that open on the page.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['items', 'GlassFold[]', 'Each has an `id`, a `title` and a `body`. Required.'],
+              ['open', 'string[]', 'The ids that are open at the start. None by default.'],
+              ['several', 'boolean', 'Lets more than one stay open. Off by default.'],
+              ['heading', "'h2' | 'h3' | 'h4'", 'The level that fits your page. `h3` by default.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the questions.'], ['Enter or Space', 'Opens or closes one.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-dock',
     title: 'Glass Dock',
     summary: 'A row of an app’s main places. A lens rests on the open one.',
     about: 'A React dock in refracting glass, with a lens that glides to the open place and follows the pointer and the keyboard. Live preview, code and props.',
-    group: 'Components',
+    group: 'Navigation',
     demo: 'glass-dock',
     item: 'glass-dock',
     sections: [
@@ -341,11 +525,96 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-sidebar',
+    title: 'Glass Sidebar',
+    summary: 'The places of an app in a column that folds to icons.',
+    about: 'A glass sidebar for React with groups, counts, links and a folded state. The lens rests on the open place. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-sidebar',
+    item: 'glass-sidebar',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Apps with more places than a dock can hold.', 'Places in groups, such as folders or albums.'] }, 'Not for three to six places. Use a [dock](/docs/glass-dock).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names the navigation for screen readers. Required.'],
+              ['groups', '{ title?, items }[]', 'Each item has an `id` and a `label`, and may have an `icon`, a `hint` and an `href`. Required.'],
+              ['active', 'string', 'The id of the open place. Required.'],
+              ['onSelect', '(id: string) => void', 'Runs when a place is pressed.'],
+              ['collapsed', 'boolean', 'Shows only the icons. Off by default.'],
+              ['onCollapse', '(collapsed: boolean) => void', 'Adds the button that folds it.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the places.'], ['Enter or Space', 'Opens a place.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-tabs',
+    title: 'Glass Tabs',
+    summary: 'Views of one thing in a single pane. The lens glides to the open one.',
+    about: 'Glass tabs for React: one pane, a lens that glides to the open tab, arrow key support and ARIA roles. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-tabs',
+    item: 'glass-tabs',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Two to five views of the same thing.', 'Settings in groups.'] }, 'Not for moving between pages. Use a [dock](/docs/glass-dock).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['tabs', 'GlassTab[]', 'Each has an `id`, a `label` and a `panel`. Required.'],
+              ['label', 'string', 'Names the tabs for screen readers. Required.'],
+              ['value', 'string', 'The open tab. Leave it out and the tabs keep their own state.'],
+              ['onChange', '(id: string) => void', 'Runs when another tab opens.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['← →', 'Open the tab before or after.'], ['Home, End', 'Open the first or last.'], ['Tab', 'Moves on into the page.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-menu',
+    title: 'Glass Menu',
+    summary: 'A button that opens a short list of actions.',
+    about: 'A glass dropdown menu for React with a lens on the active row, arrow keys, disabled items and shortcuts. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-menu',
+    item: 'glass-menu',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Three to eight actions on one thing.', 'Actions that are used too rarely for a button.'] }, 'Not for every action in an app. Use a [command palette](/docs/glass-command).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'ReactNode', 'What the button says. Required.'],
+              ['items', 'GlassMenuItem[]', 'Each has an `id`, a `label` and `onSelect`, and may have a `hint` and `disabled`. Required.'],
+              ['align', "'start' | 'end'", 'The side of the button that the list lines up with. `start` by default.'],
+            ],
+          },
+          'It also takes the props of [Glass Button](/docs/glass-button).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter, Space or ↓', 'Opens the menu from its button.'], ['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Runs the action.'], ['Escape', 'Closes the menu.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-command',
     title: 'Glass Command',
     summary: 'A command palette. Type to find an action, Enter to run it.',
     about: 'A React command palette in refracting glass: type to filter, arrow keys to move, Enter to run. Accessible dialog, live preview, code and props.',
-    group: 'Components',
+    group: 'Navigation',
     demo: 'glass-command',
     item: 'glass-command',
     sections: [
@@ -381,42 +650,67 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
-    path: '/docs/glass-window',
-    title: 'Glass Window',
-    badge: 'Updated',
-    summary: 'A pane with a title that can be moved, and that fits what it holds.',
-    about: 'A movable glass window for React that fits what it holds. Drag it, or move it with the arrow keys. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-window',
-    item: 'glass-window',
+    path: '/docs/glass-breadcrumbs',
+    title: 'Glass Breadcrumbs',
+    badge: 'New',
+    summary: 'The way back up from a page.',
+    about: 'Glass breadcrumbs for React with links or buttons, the current page marked for screen readers, and scrolling when space is short. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-breadcrumbs',
+    item: 'glass-breadcrumbs',
     sections: [
-      { title: 'Use it for', body: [{ list: ['Settings and tools that stay open beside the work.', 'Several small tasks at once.'] }, 'Not for a question that must be answered first. That is a dialog.'] },
+      { title: 'Use it for', body: [{ list: ['Pages that are three or more levels deep.'] }, 'Not for the steps of a form.'] },
       {
         title: 'Props',
         body: [
           {
             props: [
-              ['title', 'string', 'Shown at the top, and names the window. Required.'],
-              ['open', 'boolean', 'Shows the window. Required.'],
-              ['onClose', '() => void', 'Runs when the close button is pressed. Required.'],
-              ['children', 'ReactNode', 'What the window holds. Its height follows.'],
+              ['items', 'GlassCrumb[]', 'Each has a `label` with an `href` or an `onPress`. The last one is the page itself. Required.'],
+              ['label', 'string', 'Names it for screen readers. `Breadcrumbs` by default.'],
             ],
           },
           PANE_PROPS,
         ],
       },
-      { title: 'Place it', body: ['`className` goes to the outer element, which is the one that moves. Use it to set where the window starts, for example with `position: absolute`. `style` goes to the pane.'] },
-      { title: 'Keyboard', body: ['On the move button:', { keys: [['Arrow keys', 'Move the window by 12 pixels.'], ['Shift + arrow keys', 'Move it by 48 pixels.']] }] },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the levels.'], ['Enter', 'Goes to one.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-pagination',
+    title: 'Glass Pagination',
+    badge: 'New',
+    summary: 'Pages of a long list. The lens glides to the open one.',
+    about: 'Glass pagination for React that keeps its width as you go, folds long ranges and fits a phone. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-pagination',
+    item: 'glass-pagination',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Lists where people come back to a certain page.'] }, 'Not for a feed. Load more as people scroll.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['page', 'number', 'The open page. The first is 1. Required.'],
+              ['pages', 'number', 'How many there are. Required.'],
+              ['onChange', '(page: number) => void', 'Required.'],
+              ['label', 'string', 'Names it for screen readers. `Pages` by default.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the pages.'], ['Enter or Space', 'Opens one.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
     path: '/docs/glass-button',
     title: 'Glass Button',
-    badge: 'New',
     summary: 'A button that lights up under the pointer.',
     about: 'A glass button for React that refracts its backdrop and lights up under the pointer. Turns into a plain outline inside a pane. Live preview, code and props.',
-    group: 'Components',
+    group: 'Forms',
     demo: 'glass-button',
     item: 'glass-button',
     sections: [
@@ -439,183 +733,11 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
-    path: '/docs/glass-tabs',
-    title: 'Glass Tabs',
-    badge: 'New',
-    summary: 'Views of one thing in a single pane. The lens glides to the open one.',
-    about: 'Glass tabs for React: one pane, a lens that glides to the open tab, arrow key support and ARIA roles. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-tabs',
-    item: 'glass-tabs',
-    sections: [
-      { title: 'Use it for', body: [{ list: ['Two to five views of the same thing.', 'Settings in groups.'] }, 'Not for moving between pages. Use a [dock](/docs/glass-dock).'] },
-      {
-        title: 'Props',
-        body: [
-          {
-            props: [
-              ['tabs', 'GlassTab[]', 'Each has an `id`, a `label` and a `panel`. Required.'],
-              ['label', 'string', 'Names the tabs for screen readers. Required.'],
-              ['value', 'string', 'The open tab. Leave it out and the tabs keep their own state.'],
-              ['onChange', '(id: string) => void', 'Runs when another tab opens.'],
-            ],
-          },
-          PANE_PROPS,
-        ],
-      },
-      { title: 'Keyboard', body: [{ keys: [['← →', 'Open the tab before or after.'], ['Home, End', 'Open the first or last.'], ['Tab', 'Moves on into the page.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
-    ],
-  },
-  {
-    path: '/docs/glass-menu',
-    title: 'Glass Menu',
-    badge: 'New',
-    summary: 'A button that opens a short list of actions.',
-    about: 'A glass dropdown menu for React with a lens on the active row, arrow keys, disabled items and shortcuts. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-menu',
-    item: 'glass-menu',
-    sections: [
-      { title: 'Use it for', body: [{ list: ['Three to eight actions on one thing.', 'Actions that are used too rarely for a button.'] }, 'Not for every action in an app. Use a [command palette](/docs/glass-command).'] },
-      {
-        title: 'Props',
-        body: [
-          {
-            props: [
-              ['label', 'ReactNode', 'What the button says. Required.'],
-              ['items', 'GlassMenuItem[]', 'Each has an `id`, a `label` and `onSelect`, and may have a `hint` and `disabled`. Required.'],
-              ['align', "'start' | 'end'", 'The side of the button that the list lines up with. `start` by default.'],
-            ],
-          },
-          'It also takes the props of [Glass Button](/docs/glass-button).',
-        ],
-      },
-      { title: 'Keyboard', body: [{ keys: [['Enter, Space or ↓', 'Opens the menu from its button.'], ['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Runs the action.'], ['Escape', 'Closes the menu.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
-    ],
-  },
-  {
-    path: '/docs/glass-dialog',
-    title: 'Glass Dialog',
-    badge: 'New',
-    summary: 'Asks one thing over the whole page, which dims and waits.',
-    about: 'A modal glass dialog for React on the native dialog element: focus stays inside, Escape closes it, and the page dims. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-dialog',
-    item: 'glass-dialog',
-    sections: [
-      { title: 'Use it for', body: [{ list: ['A question that must be answered first.', 'A short form.'] }, 'Not for news that needs no answer. Use a [toast](/docs/glass-toast).'] },
-      {
-        title: 'Props',
-        body: [
-          {
-            props: [
-              ['open', 'boolean', 'Shows the dialog. Required.'],
-              ['onClose', '() => void', 'Runs on Escape and on a press outside. Required.'],
-              ['title', 'string', 'The question. Required.'],
-              ['description', 'ReactNode', 'A line that explains it.'],
-              ['children', 'ReactNode', 'The answers, in a row.'],
-            ],
-          },
-          PANE_PROPS,
-        ],
-      },
-      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves between the answers.'], ['Escape', 'Closes the dialog.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
-    ],
-  },
-  {
-    path: '/docs/glass-toast',
-    title: 'Glass Toast',
-    badge: 'New',
-    summary: 'Short messages from anywhere in the app.',
-    about: 'Glass toast messages for React: call toast() from anywhere, with an action, a second line and a pause while you read. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-toast',
-    item: 'glass-toast',
-    sections: [
-      { title: 'Use it for', body: [{ list: ['Saying that something worked.', 'Offering to undo it.'] }, 'Not for errors that must be fixed. Say those next to the field.'] },
-      {
-        title: 'Props',
-        body: [
-          {
-            props: [
-              ['text', 'string', 'What happened.'],
-              ['detail', 'string', 'A second line.'],
-              ['action', '{ label, onPress }', 'One thing to do about it, such as Undo.'],
-              ['stay', 'number', 'How long it stays, in ms. 5000 by default, and 0 keeps it.'],
-            ],
-          },
-          'Those are for `toast(text, options)`. Put one `GlassToaster` inside the scene. It takes `look` and `appearance`.',
-        ],
-      },
-      { title: 'Accessibility', body: ['Toasts are read aloud without moving the focus. The clock stops while the pointer or the focus is on one.'] },
-      { title: 'Fallback', body: [FALLBACK] },
-    ],
-  },
-  {
-    path: '/docs/glass-slider',
-    title: 'Glass Slider',
-    badge: 'New',
-    summary: 'A value on a line, for use inside a pane.',
-    about: 'A slider for glass panes in React, built on the native range input, with a shown value and your own format. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-slider',
-    item: 'glass-slider',
-    sections: [
-      { title: 'Use it for', body: [{ list: ['Values where the feel matters more than the number, such as volume.'] }, 'Not for exact numbers. Use a number field.'] },
-      {
-        title: 'Props',
-        body: [
-          {
-            props: [
-              ['label', 'string', 'Names the value. Required.'],
-              ['value', 'number', 'Required.'],
-              ['onChange', '(value: number) => void', 'Required.'],
-              ['min, max, step', 'number', '0, 100 and 1 by default.'],
-              ['format', '(value: number) => string', 'How the value is shown and read aloud.'],
-            ],
-          },
-        ],
-      },
-      { title: 'Keyboard', body: [{ keys: [['← →', 'Change the value by one step.'], ['Home, End', 'Go to the lowest or highest.']] }] },
-    ],
-  },
-  {
-    path: '/docs/glass-switch',
-    title: 'Glass Switch',
-    badge: 'New',
-    summary: 'Turns one thing on or off at once, for use inside a pane.',
-    about: 'An on/off switch for glass panes in React, built on a native checkbox with the switch role. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-switch',
-    item: 'glass-switch',
-    sections: [
-      { title: 'Use it for', body: [{ list: ['Settings that work the moment they change.'] }, 'Not for choices that wait for a Save button. Use a checkbox.'] },
-      {
-        title: 'Props',
-        body: [
-          {
-            props: [
-              ['label', 'ReactNode', 'What it turns on. Required.'],
-              ['checked', 'boolean', 'Required.'],
-              ['onChange', '(checked: boolean) => void', 'Required.'],
-              ['disabled', 'boolean', 'Off by default.'],
-            ],
-          },
-        ],
-      },
-      { title: 'Keyboard', body: [{ keys: [['Space', 'Turns it on or off.']] }] },
-    ],
-  },
-  {
     path: '/docs/glass-input',
     title: 'Glass Input',
-    badge: 'New',
     summary: 'A line of text to fill in, with room for help and for what is wrong.',
     about: 'A glass text input for React with its label inside, a hint, and an error that screen readers announce. Live preview, code and props.',
-    group: 'Components',
+    group: 'Forms',
     demo: 'glass-input',
     item: 'glass-input',
     sections: [
@@ -638,12 +760,41 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-textarea',
+    title: 'Glass Textarea',
+    badge: 'New',
+    summary: 'Several lines of text. It grows with what is written.',
+    about: 'A glass textarea for React that grows as people type, counts letters, and shows a hint or an error. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-textarea',
+    item: 'glass-textarea',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Notes, comments and messages.'] }, 'Not for one short line. Use an [input](/docs/glass-input).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names the field. Required.'],
+              ['hint', 'string', 'A line of help under the text.'],
+              ['error', 'string', 'What is wrong. It takes the place of the hint.'],
+              ['rows', 'number', 'How tall it is when empty. 3 by default.'],
+              ['maxLength', 'number', 'The most letters it takes. It also shows the count.'],
+            ],
+          },
+          'All other props go to the `textarea`. It also takes `look` and `appearance`. In browsers without `field-sizing` it scrolls and does not grow.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the field, and on from it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-select',
     title: 'Glass Select',
-    badge: 'New',
     summary: 'One choice from a list. The lens marks the option that Enter would take.',
     about: 'A glass select for React: arrow keys, typing to find an option, disabled options and form support. Live preview, code and props.',
-    group: 'Components',
+    group: 'Forms',
     demo: 'glass-select',
     item: 'glass-select',
     sections: [
@@ -670,92 +821,507 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
-    path: '/docs/glass-popover',
-    title: 'Glass Popover',
+    path: '/docs/glass-combobox',
+    title: 'Glass Combobox',
     badge: 'New',
-    summary: 'A button that opens a small pane beside it. The page stays usable.',
-    about: 'A glass popover for React that holds controls or a short form, keeps itself on the screen and gives the focus back. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-popover',
-    item: 'glass-popover',
+    summary: 'One choice from a long list, found by typing part of it.',
+    about: 'A glass combobox for React: type to filter, arrow keys, an empty message and form support. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-combobox',
+    item: 'glass-combobox',
     sections: [
-      { title: 'Use it for', body: [{ list: ['A few settings for one thing.', 'A short form that belongs to a button.'] }, 'Not for a question that must be answered. Use a [dialog](/docs/glass-dialog).'] },
+      { title: 'Use it for', body: [{ list: ['Cities, people and other lists of more than about ten.'] }, 'Not for a short list. Use a [select](/docs/glass-select).'] },
       {
         title: 'Props',
         body: [
           {
             props: [
-              ['label', 'ReactNode', 'What the button says. Required.'],
-              ['title', 'string', 'The title of the pane. Required.'],
-              ['children', 'ReactNode | (close) => ReactNode', 'What it holds. A function is given a way to close it.'],
-              ['align', "'start' | 'end'", 'The side of the button that the pane lines up with. `start` by default.'],
-              ['width', 'number', 'In pixels. 280 by default, and never wider than the screen.'],
-            ],
-          },
-          'It also takes the props of [Glass Button](/docs/glass-button).',
-        ],
-      },
-      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens the pane and goes to its first control.'], ['Tab', 'Moves through it. Leaving it closes it.'], ['Escape', 'Closes it and goes back to the button.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
-    ],
-  },
-  {
-    path: '/docs/glass-tooltip',
-    title: 'Glass Tooltip',
-    badge: 'New',
-    summary: 'A few words about a control, for the pointer and for the keyboard.',
-    about: 'A glass tooltip for React that opens on hover and on keyboard focus, stays on the screen and closes with Escape. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-tooltip',
-    item: 'glass-tooltip',
-    sections: [
-      { title: 'Use it for', body: [{ list: ['Saying what an icon does.', 'A short fact about a button.'] }, 'Not for anything that people must read: a touch screen does not show it.'] },
-      {
-        title: 'Props',
-        body: [
-          {
-            props: [
-              ['text', 'string', 'The words. Required.'],
-              ['children', 'ReactElement', 'One element that can take the focus. Required.'],
-              ['side', "'top' | 'bottom'", 'It goes to the other side if there is no room. `top` by default.'],
-              ['delay', 'number', 'How long the pointer must rest first, in ms. 400 by default.'],
+              ['label', 'string', 'Names the field. Required.'],
+              ['options', '{ value, label }[]', 'Required.'],
+              ['value', 'string | null', 'The chosen one, or `null` for none. Required.'],
+              ['onChange', '(value: string) => void', 'Required.'],
+              ['placeholder', 'string', 'Shown while nothing is chosen. `Type to find` by default.'],
+              ['empty', 'string', 'Shown when nothing fits what was typed.'],
+              ['hint', 'string', 'A line of help under the field.'],
+              ['name', 'string', 'Sends the value with a form.'],
             ],
           },
           'It also takes `look` and `appearance`.',
         ],
       },
-      { title: 'Keyboard', body: [{ keys: [['Tab', 'Shows it when the focus arrives, and hides it when the focus leaves.'], ['Escape', 'Hides it.']] }] },
+      { title: 'Keyboard', body: [{ keys: [['Letters', 'Filter the list.'], ['↑ ↓', 'Open the list and move through it.'], ['Enter', 'Takes the option.'], ['Escape', 'Closes the list and brings back the chosen one.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
-    path: '/docs/glass-sidebar',
-    title: 'Glass Sidebar',
+    path: '/docs/glass-checkbox',
+    title: 'Glass Checkbox',
     badge: 'New',
-    summary: 'The places of an app in a column that folds to icons.',
-    about: 'A glass sidebar for React with groups, counts, links and a folded state. The lens rests on the open place. Live preview, code and props.',
-    group: 'Components',
-    demo: 'glass-sidebar',
-    item: 'glass-sidebar',
+    summary: 'One thing to agree to or to pick, for use inside a pane.',
+    about: 'A checkbox for glass panes in React on the native input, with a second line and a mixed state. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-checkbox',
+    item: 'glass-checkbox',
     sections: [
-      { title: 'Use it for', body: [{ list: ['Apps with more places than a dock can hold.', 'Places in groups, such as folders or albums.'] }, 'Not for three to six places. Use a [dock](/docs/glass-dock).'] },
+      { title: 'Use it for', body: [{ list: ['Picking any number of things from a list.', 'Agreeing to something before a button is pressed.'] }, 'Not for a setting that works at once. Use a [switch](/docs/glass-switch).'] },
       {
         title: 'Props',
         body: [
           {
             props: [
-              ['label', 'string', 'Names the navigation for screen readers. Required.'],
-              ['groups', '{ title?, items }[]', 'Each item has an `id` and a `label`, and may have an `icon`, a `hint` and an `href`. Required.'],
-              ['active', 'string', 'The id of the open place. Required.'],
-              ['onSelect', '(id: string) => void', 'Runs when a place is pressed.'],
-              ['collapsed', 'boolean', 'Shows only the icons. Off by default.'],
-              ['onCollapse', '(collapsed: boolean) => void', 'Adds the button that folds it.'],
+              ['label', 'ReactNode', 'What it stands for. Required.'],
+              ['checked', 'boolean', 'Required.'],
+              ['onChange', '(checked: boolean) => void', 'Required.'],
+              ['detail', 'ReactNode', 'A second line.'],
+              ['mixed', 'boolean', 'Some of what it stands for is on. Off by default.'],
+              ['name, value', 'string', 'Send it with a form.'],
+              ['disabled', 'boolean', 'Off by default.'],
+            ],
+          },
+          'It has no glass of its own: put it inside a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Space', 'Ticks it or clears it.']] }] },
+    ],
+  },
+  {
+    path: '/docs/glass-radio',
+    title: 'Glass Radio',
+    badge: 'New',
+    summary: 'One choice out of a few, all of them in sight. For use inside a pane.',
+    about: 'A radio group for glass panes in React on native inputs, with a second line for each option. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-radio',
+    item: 'glass-radio',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Two to six choices that need a few words each.'] }, 'Not for long lists. Use a [select](/docs/glass-select).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'ReactNode', 'The question. Required.'],
+              ['options', 'GlassRadioOption[]', 'Each has a `value` and a `label`, and may have a `detail` and be `disabled`. Required.'],
+              ['value', 'string | null', 'The chosen one, or `null` for none. Required.'],
+              ['onChange', '(value: string) => void', 'Required.'],
+              ['name', 'string', 'Sends the value with a form.'],
+              ['disabled', 'boolean', 'Off by default.'],
+            ],
+          },
+          'It has no glass of its own: put it inside a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the chosen one.'], ['↑ ↓ ← →', 'Choose the one before or after.']] }] },
+    ],
+  },
+  {
+    path: '/docs/glass-segmented',
+    title: 'Glass Segmented',
+    badge: 'New',
+    summary: 'Two to five short choices side by side. The lens glides to the chosen one.',
+    about: 'A glass segmented control for React on native radio inputs, with a lens that glides to the choice. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-segmented',
+    item: 'glass-segmented',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Changing how the same thing is shown, such as day, week and month.'] }, 'Not for showing different content. Use [tabs](/docs/glass-tabs).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['options', 'GlassSegment[]', 'Each has a `value` and a `label`. An icon alone also needs a `name`. Required.'],
+              ['value', 'string', 'Required.'],
+              ['onChange', '(value: string) => void', 'Required.'],
+            ],
+          },
+          'It also takes `look` and `appearance`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the chosen one.'], ['← →', 'Choose the one before or after.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-switch',
+    title: 'Glass Switch',
+    summary: 'Turns one thing on or off at once, for use inside a pane.',
+    about: 'An on/off switch for glass panes in React, built on a native checkbox with the switch role. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-switch',
+    item: 'glass-switch',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Settings that work the moment they change.'] }, 'Not for choices that wait for a Save button. Use a checkbox.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'ReactNode', 'What it turns on. Required.'],
+              ['checked', 'boolean', 'Required.'],
+              ['onChange', '(checked: boolean) => void', 'Required.'],
+              ['disabled', 'boolean', 'Off by default.'],
+            ],
+          },
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Space', 'Turns it on or off.']] }] },
+    ],
+  },
+  {
+    path: '/docs/glass-slider',
+    title: 'Glass Slider',
+    summary: 'A value on a line, for use inside a pane.',
+    about: 'A slider for glass panes in React, built on the native range input, with a shown value and your own format. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-slider',
+    item: 'glass-slider',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Values where the feel matters more than the number, such as volume.'] }, 'Not for exact numbers. Use a number field.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names the value. Required.'],
+              ['value', 'number', 'Required.'],
+              ['onChange', '(value: number) => void', 'Required.'],
+              ['min, max, step', 'number', '0, 100 and 1 by default.'],
+              ['format', '(value: number) => string', 'How the value is shown and read aloud.'],
+            ],
+          },
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['← →', 'Change the value by one step.'], ['Home, End', 'Go to the lowest or highest.']] }] },
+    ],
+  },
+  {
+    path: '/docs/glass-stepper',
+    title: 'Glass Stepper',
+    badge: 'New',
+    summary: 'A small number with less and more, for use inside a pane.',
+    about: 'A number stepper for glass panes in React: hold to repeat, limits, your own format and full keyboard control. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-stepper',
+    item: 'glass-stepper',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Small counts, such as guests or copies.'] }, 'Not for large or exact numbers. Use an [input](/docs/glass-input).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names the number. Required.'],
+              ['value', 'number', 'Required.'],
+              ['onChange', '(value: number) => void', 'Required.'],
+              ['min, max, step', 'number', '0, 99 and 1 by default.'],
+              ['format', '(value: number) => string', 'How the value is shown and read aloud.'],
+              ['disabled', 'boolean', 'Off by default.'],
+            ],
+          },
+          'It has no glass of its own: put it inside a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['↑ ↓', 'Change the number by one step.'], ['Page Up, Page Down', 'Change it by ten steps.'], ['Home, End', 'Go to the lowest or highest.']] }] },
+    ],
+  },
+  {
+    path: '/docs/glass-calendar',
+    title: 'Glass Calendar',
+    badge: 'New',
+    summary: 'One day from a month. The lens rests on the chosen day.',
+    about: 'A glass calendar for React with limits, any week start, any language and full keyboard control. No date library. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-calendar',
+    item: 'glass-calendar',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Choosing a day that is near today.'] }, 'Not for a date of birth. Use an [input](/docs/glass-input).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['value', 'Date | null', 'The chosen day, or `null` for none. Required.'],
+              ['onChange', '(day: Date) => void', 'Gets the day at noon, local time. Required.'],
+              ['min, max', 'Date', 'The first and last day that can be chosen.'],
+              ['weekStart', 'number', '0 is Sunday. 1, Monday, by default.'],
+              ['locale', 'string', 'Such as `ms-MY`. The visitor’s own by default.'],
             ],
           },
           PANE_PROPS,
         ],
       },
-      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the places.'], ['Enter or Space', 'Opens a place.']] }] },
+      { title: 'Server rendering', body: ['The month, today and the language come from the visitor’s computer. On a page that is made on a server, give it a `value` and a `locale`, or show it only in the browser.'] },
+      { title: 'Keyboard', body: [{ keys: [['← →', 'Go to the day before or after.'], ['↑ ↓', 'Go to the week before or after.'], ['Home, End', 'Go to the first or last day of the week.'], ['Page Up, Page Down', 'Go to the month before or after. With Shift, the year.'], ['Enter or Space', 'Chooses the day.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-toast',
+    title: 'Glass Toast',
+    summary: 'Short messages from anywhere in the app.',
+    about: 'Glass toast messages for React: call toast() from anywhere, with an action, a second line and a pause while you read. Live preview, code and props.',
+    group: 'Feedback',
+    demo: 'glass-toast',
+    item: 'glass-toast',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Saying that something worked.', 'Offering to undo it.'] }, 'Not for errors that must be fixed. Say those next to the field.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['text', 'string', 'What happened.'],
+              ['detail', 'string', 'A second line.'],
+              ['action', '{ label, onPress }', 'One thing to do about it, such as Undo.'],
+              ['stay', 'number', 'How long it stays, in ms. 5000 by default, and 0 keeps it.'],
+            ],
+          },
+          'Those are for `toast(text, options)`. Put one `GlassToaster` inside the scene. It takes `look` and `appearance`.',
+        ],
+      },
+      { title: 'Accessibility', body: ['Toasts are read aloud without moving the focus. The clock stops while the pointer or the focus is on one.'] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-alert',
+    title: 'Glass Alert',
+    badge: 'New',
+    summary: 'Something to know about this page, which stays until it is dealt with.',
+    about: 'A glass alert for React in four kinds, each with its own shape, with an action and a way to close it. Live preview, code and props.',
+    group: 'Feedback',
+    demo: 'glass-alert',
+    item: 'glass-alert',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A problem with the account or the page.', 'News that people must not miss.'] }, 'Not for saying that something worked. Use a [toast](/docs/glass-toast).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['title', 'string', 'What is the matter. Required.'],
+              ['kind', "'info' | 'success' | 'warning' | 'danger'", 'Changes the icon. Screen readers hear `warning` and `danger` at once. `info` by default.'],
+              ['children', 'ReactNode', 'A few more words.'],
+              ['action', '{ label, onPress }', 'One thing to do about it.'],
+              ['onClose', '() => void', 'Adds a button that closes it.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the action and the close button.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-progress',
+    title: 'Glass Progress',
+    badge: 'New',
+    summary: 'How far something has come, for use inside a pane.',
+    about: 'A progress bar and a progress ring for glass panes in React, with your own words for the value and a waiting state. Live preview, code and props.',
+    group: 'Feedback',
+    demo: 'glass-progress',
+    item: 'glass-progress',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Uploads, exports and other work that takes more than a second.', 'How much of something is used, as a ring.'] }, 'Not for something people can change. Use a [slider](/docs/glass-slider).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'What is going on. Required.'],
+              ['value', 'number | null', 'Leave it out while nobody knows how long it takes.'],
+              ['max', 'number', '100 by default.'],
+              ['format', '(value, max) => string', 'How the value is shown and read aloud. A percentage by default.'],
+              ['shape', "'bar' | 'ring'", '`bar` by default.'],
+            ],
+          },
+          'It has no glass of its own: put it inside a [pane](/docs/glass-pane).',
+        ],
+      },
+    ],
+  },
+  {
+    path: '/docs/glass-badge',
+    title: 'Glass Badge',
+    badge: 'New',
+    summary: 'A word or a number about the thing beside it.',
+    about: 'A glass badge for React with an optional light that beats while something is live. Turns into an outline inside a pane. Live preview, code and props.',
+    group: 'Feedback',
+    demo: 'glass-badge',
+    item: 'glass-badge',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A count, or a state such as Beta.', 'Showing that something is live, with `dot="live"`.'] }, 'Not for something to press. Use a [button](/docs/glass-button).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['children', 'ReactNode', 'The word or the number. Required.'],
+              ['dot', "boolean | 'live'", 'A small light before the words. `live` makes it beat.'],
+            ],
+          },
+          'It also takes `look` and `appearance`.',
+        ],
+      },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-player',
+    title: 'Glass Player',
+    badge: 'New',
+    summary: 'What is playing, with its line and its buttons.',
+    about: 'A glass media player for React: cover, title, position and buttons, ready to connect to an audio element. Live preview, code and props.',
+    group: 'Showpieces',
+    demo: 'glass-player',
+    item: 'glass-player',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Music, podcasts and voice notes.'] }, 'Not for video, which needs its own controls on the picture.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['title', 'string', 'Required.'],
+              ['artist', 'string', 'A second line.'],
+              ['cover', 'ReactNode', 'A picture, about 64 px square.'],
+              ['time, duration', 'number', 'In seconds. Required.'],
+              ['playing', 'boolean', 'Required.'],
+              ['onPlay', '(playing: boolean) => void', 'Runs on play and on pause. Required.'],
+              ['onSeek', '(time: number) => void', 'Runs when the line is moved. Required.'],
+              ['onPrevious, onNext', '() => void', 'Add their buttons.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      {
+        title: 'With sound',
+        body: [
+          'The player shows the state and an audio element keeps it:',
+          {
+            file: 'song.tsx',
+            code: `const audio = useRef<HTMLAudioElement>(null)
+const [time, setTime] = useState(0)
+const [duration, setDuration] = useState(0)
+const [playing, setPlaying] = useState(false)
+
+return (
+  <>
+    <audio
+      ref={audio}
+      src="/song.mp3"
+      onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+      onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+      onPlay={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+    />
+    <GlassPlayer
+      title="Low Tide"
+      time={time}
+      duration={duration}
+      playing={playing}
+      onPlay={(on) => (on ? audio.current!.play() : audio.current!.pause())}
+      onSeek={(to) => (audio.current!.currentTime = to)}
+    />
+  </>
+)`,
+          },
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the line and the buttons.'], ['← →', 'Move the position by a second.'], ['Enter or Space', 'Presses a button.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-controls',
+    title: 'Glass Controls',
+    badge: 'New',
+    summary: 'A control centre: switches with icons, and levels under them.',
+    about: 'A glass control centre for React with icon switches and thick level sliders, all on native controls. Live preview, code and props.',
+    group: 'Showpieces',
+    demo: 'glass-controls',
+    item: 'glass-controls',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Quick settings in a desktop, a car or a home app.'] }, 'Not for a page of settings. Use [switches](/docs/glass-switch) and [sliders](/docs/glass-slider) in a pane.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['toggles', 'ControlToggle[]', 'Each has an `id`, a `label`, an `icon`, `on` and `onChange`, and may have a `detail`. Required.'],
+              ['levels', 'ControlLevel[]', 'Each has an `id`, a `label`, an `icon`, a `value` from 0 to 100 and `onChange`.'],
+            ],
+          },
+          'It also takes `look` and `appearance`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the controls.'], ['Enter or Space', 'Turns a switch on or off.'], ['← →', 'Change a level.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-notifications',
+    title: 'Glass Notifications',
+    badge: 'New',
+    summary: 'A pile that opens into a list. Drag one aside to dismiss it.',
+    about: 'A glass notification stack for React: a pile that opens into a list, with dragging to dismiss and buttons for the keyboard. Live preview, code and props.',
+    group: 'Showpieces',
+    demo: 'glass-notifications',
+    item: 'glass-notifications',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['News from several apps or people in one place.'] }, 'Not for a message that goes by itself. Use a [toast](/docs/glass-toast).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names the list for screen readers. Required.'],
+              ['items', 'GlassNotification[]', 'Each has an `id`, an `app` and a `title`, and may have a `text`, a `time`, an `icon` and `onPress`. The newest comes first. Required.'],
+              ['onDismiss', '(id: string) => void', 'Take that one out of `items`. Required.'],
+              ['onClear', '() => void', 'Adds a button for all of them at once.'],
+            ],
+          },
+          'It also takes `look` and `appearance`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens the pile, or the one in focus.'], ['Tab', 'Moves through them and their dismiss buttons.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-switcher',
+    title: 'Glass Switcher',
+    badge: 'New',
+    summary: 'The open apps in a row over the page. The lens moves along until one is taken.',
+    about: 'A glass app switcher for React, like the one on a desktop: a lens moves along the open apps with the keyboard or the pointer. Live preview, code and props.',
+    group: 'Showpieces',
+    demo: 'glass-switcher',
+    item: 'glass-switcher',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Going back and forth between a few open things, such as files or chats.'] }, 'Not for finding one of many. Use a [command palette](/docs/glass-command).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['apps', 'SwitcherApp[]', 'Each has an `id`, a `label` and an `icon`. The one used last comes first. Required.'],
+              ['open', 'boolean', 'Required.'],
+              ['onClose', '() => void', 'Runs on Escape, on a press outside and after a choice. Required.'],
+              ['onSelect', '(id: string) => void', 'Runs with the choice. Required.'],
+              ['start', 'string', 'Where the lens starts. The second app by default.'],
+            ],
+          },
+          'It also takes `look` and `appearance`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab or ← →', 'Move the lens.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Takes the app.'], ['Escape', 'Closes it.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -766,6 +1332,23 @@ Do not write your own glass shader, and do not edit the files in components/neot
     about: 'Every version of Neoteric UI: new glass components for React, improvements and fixes, with dates.',
     group: 'More',
     sections: [
+      {
+        title: 'Version 0.4.0',
+        body: [
+          '28 December 2026. Eighteen more components, sorted into five kinds.',
+          {
+            changes: [
+              ['New', 'Surfaces: [Glass Drawer](/docs/glass-drawer) and [Glass Accordion](/docs/glass-accordion).'],
+              ['New', 'Navigation: [Glass Breadcrumbs](/docs/glass-breadcrumbs) and [Glass Pagination](/docs/glass-pagination).'],
+              ['New', 'Forms: [Glass Textarea](/docs/glass-textarea), [Glass Combobox](/docs/glass-combobox), [Glass Checkbox](/docs/glass-checkbox), [Glass Radio](/docs/glass-radio), [Glass Segmented](/docs/glass-segmented), [Glass Stepper](/docs/glass-stepper) and [Glass Calendar](/docs/glass-calendar).'],
+              ['New', 'Feedback: [Glass Alert](/docs/glass-alert), [Glass Progress](/docs/glass-progress) and [Glass Badge](/docs/glass-badge).'],
+              ['New', 'Showpieces: [Glass Player](/docs/glass-player), [Glass Controls](/docs/glass-controls), [Glass Notifications](/docs/glass-notifications) and [Glass Switcher](/docs/glass-switcher).'],
+              ['New', 'The docs and the [gallery](/gallery) list the components by kind, with a box to find one.'],
+              ['Improved', 'Selected text inside a pane turns the ink of the glass inside out.'],
+            ],
+          },
+        ],
+      },
       {
         title: 'Version 0.3.0',
         body: [
