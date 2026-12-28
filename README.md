@@ -52,6 +52,6 @@ Run `pnpm build` before you open a pull request: it checks the types and builds 
 ## Credits and licence
 
 The material is ported from HyperGlass in [rustyfiles](https://github.com/gelenmedya/rustyfiles), which builds on
-[amazing-glass](https://github.com/tomacco/amazing-glass). Their notices are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[amazing-glass](https://github.com/tomacco/amazing-glass). Their notices are in [THIRD-PARTY-NOTICES.md](src/components/neoteric/engine/THIRD-PARTY-NOTICES.md).
 
 [MIT](LICENSE) © HaikalAkif

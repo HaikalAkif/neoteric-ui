@@ -1,6 +1,6 @@
 # Third-party notices
 
-The glass in `src/components/neoteric/engine/` (shaders, look values and lens motion) is ported from these projects.
+The glass in this folder (shaders, look values and lens motion) is ported from these projects.
 
 ## HyperGlass, from rustyfiles
 

@@ -72,7 +72,7 @@
           "target": "@components/neoteric/engine/stage.ts"
         },
         {
-          "path": "THIRD-PARTY-NOTICES.md",
+          "path": "src/components/neoteric/engine/THIRD-PARTY-NOTICES.md",
           "type": "registry:file",
           "target": "@components/neoteric/engine/THIRD-PARTY-NOTICES.md"
         }

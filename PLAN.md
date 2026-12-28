@@ -127,7 +127,7 @@ neoteric-ui/
 │  └─ build-ai-files.ts             # content -> llms.txt, /docs/*.md, skill reference
 ├─ skills/neoteric-ui/SKILL.md      # teaches coding agents to use the kit
 ├─ tests/                           # visual, keyboard and performance checks
-├─ THIRD-PARTY-NOTICES.md
+├─ registry.json                    # what the shadcn CLI installs
 └─ LICENSE
 ```
 
