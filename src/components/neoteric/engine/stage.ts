@@ -34,7 +34,7 @@ void main() {
 
 const LEVELS = 7
 const CELL = 8
-const READ_EVERY = 0.2
+const READ_EVERY = 0.1
 /** Shares of the screen's own resolution, for devices that cannot keep up. */
 const QUALITY = [1, 0.75, 0.5]
 const LATE = 21
@@ -67,7 +67,7 @@ export class StagePane extends PaneModel {
       this.onReading?.(reading.lowest)
     }
     // Quick to protect the text, slow to let go.
-    const ease = (from: number, to: number) => (jump ? to : from + (to - from) * (1 - Math.exp(-dt * (to > from ? 12 : 3))))
+    const ease = (from: number, to: number) => (jump ? to : from + (to - from) * (1 - Math.exp(-dt * (to > from ? 30 : 3))))
     this.scrim = ease(this.scrim, this.wanted.scrim)
     this.lensScrim = ease(this.lensScrim, this.wanted.lensScrim)
     return Math.abs(this.scrim - this.wanted.scrim) + Math.abs(this.lensScrim - this.wanted.lensScrim) > 0.01
@@ -176,6 +176,8 @@ export class Stage {
     if (!gpu || gpu.gl.isContextLost()) return
     const gap = this.last ? now - this.last : 1000 / 60
     const dt = Math.min(gap / 1000, 0.05)
+    // Keeping text readable goes by the clock, so that it does not fall behind where frames are slow.
+    const real = Math.min(gap / 1000, 1)
     this.last = now
     this.stats.frames++
     if (this.playing) this.time += dt
@@ -185,7 +187,7 @@ export class Stage {
     let moving = this.playing
     for (const step of this.onFrame) moving = step(dt, this) || moving
     this.paint(gpu)
-    this.collect(gpu, dt)
+    this.collect(gpu, real)
 
     const origin = this.canvas.getBoundingClientRect()
     const jump = this.reduced
@@ -197,7 +199,7 @@ export class Stage {
       if (box.width) pane.box = box
       if (!pane.box || !pane.presence) continue
       const place = { x: pane.box.x - origin.x, y: pane.box.y - origin.y, w: pane.box.width, h: pane.box.height }
-      moving = pane.keepReadable(dt, this.cells, this.version, place, this.width, this.height, jump) || moving
+      moving = pane.keepReadable(real, this.cells, this.version, place, this.width, this.height, jump) || moving
       this.drawPane(gpu, pane, place)
     }
     if (moving) this.wake()
