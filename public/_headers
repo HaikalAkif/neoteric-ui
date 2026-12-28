@@ -3,9 +3,11 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
 
+# These rules also count for files that are missing, for example while a release spreads. So nothing is kept for good:
+# after an hour the browser still uses its copy at once, and looks for a new one meanwhile.
 /assets/*
   ! Cache-Control
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=3600, stale-while-revalidate=31536000
 
 /preview/*
   X-Robots-Tag: noindex
