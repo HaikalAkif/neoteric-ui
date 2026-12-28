@@ -32,7 +32,7 @@ export type GlassTableProps<Row extends { id: string }> = Pick<GlassPaneProps, '
 
 const words = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 /** Nothing comes last; numbers and dates by size, and the rest by its letters. */
-function compare(a: unknown, b: unknown) {
+export function compare(a: unknown, b: unknown) {
   if (a == null || b == null) return a == null ? (b == null ? 0 : 1) : -1
   if (typeof a === 'number' && typeof b === 'number') return a - b
   if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime()

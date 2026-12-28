@@ -152,11 +152,12 @@ visual identity, not a copy of theirs.
 | **0.4 Showpieces and the rest of the forms** (built) | Player, Controls, Notifications, Switcher; Drawer, Accordion, Breadcrumbs, Pagination, Textarea, Combobox, Checkbox, Radio, Segmented, Stepper, Calendar, Alert, Progress, Badge |
 | **0.5 The hard ones** (built) | Hold, Reel, Date Reel, Kanban |
 | **0.6 Glass that magnifies, and data** (built) | Loupe, Compare, Deck; Table, Tree, Sortable, Timeline; Slide, Code, Range, Dial, Color, Drop; Split |
+| **0.7 Charts and forms** (built) | Line, Donut, Gauge, Usage, Tree Table, Activity; Form, Action, Money, Password, Tags, Chips; Expand, Search, User Menu; Countdown, Carousel, Wallet; elastic sliders |
 
 The components come in six kinds: Surfaces, Navigation, Forms, Data, Feedback and Showpieces. `KINDS` in
 `src/docs/content.ts` names them, and the sidebar, the gallery, llms.txt and the registry follow it.
 
-Ideas for later: a carousel, a mind map, a chart, a chat, and a tour through a page.
+Ideas for later: a mind map, bars and areas for charts, a chat, and a tour through a page.
 
 ## 9. Build order
 

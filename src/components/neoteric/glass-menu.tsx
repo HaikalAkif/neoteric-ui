@@ -7,10 +7,12 @@ import { keepOnScreen } from './engine/place'
 import { GlassButton, type GlassButtonProps } from './glass-button'
 import { GlassPane } from './glass-pane'
 
-export type GlassMenuItem = { id: string; label: string; hint?: string; disabled?: boolean; onSelect: () => void }
+export type GlassMenuItem = { id: string; label: string; hint?: string; icon?: ReactNode; /** Draws a line above it. */ line?: boolean; disabled?: boolean; onSelect: () => void }
+
+export type GlassMenuProps = Omit<GlassButtonProps, 'children'> & { label: ReactNode; items: GlassMenuItem[]; align?: 'start' | 'end'; /** Above the actions, such as whose menu it is. */ top?: ReactNode }
 
 /** A button that opens a short list of actions. The lens marks the one that will run. */
-export function GlassMenu({ label, items, align = 'start', ...button }: Omit<GlassButtonProps, 'children'> & { label: ReactNode; items: GlassMenuItem[]; align?: 'start' | 'end' }) {
+export function GlassMenu({ label, items, align = 'start', top, ...button }: GlassMenuProps) {
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -61,6 +63,11 @@ export function GlassMenu({ label, items, align = 'start', ...button }: Omit<Gla
       </GlassButton>
       {open && (
         <GlassPane ref={list} id={id} role="menu" radius={20} lensRadius={12} look={button.look} appearance={button.appearance} plain={button.plain} className="glass-pop glass-menu-list" data-align={align} lensOn={at}>
+          {top && (
+            <div role="presentation" className="glass-menu-top">
+              {top}
+            </div>
+          )}
           {items.map((item) => (
             <button
               key={item.id}
@@ -70,6 +77,7 @@ export function GlassMenu({ label, items, align = 'start', ...button }: Omit<Gla
               aria-disabled={item.disabled || undefined}
               data-lens-on={at?.dataset.id === item.id ? '' : undefined}
               data-id={item.id}
+              data-line={item.line ? '' : undefined}
               onFocus={(e) => setAt(e.currentTarget)}
               onPointerMove={(e) => !item.disabled && e.currentTarget !== document.activeElement && e.currentTarget.focus()}
               onClick={() => {
@@ -78,6 +86,7 @@ export function GlassMenu({ label, items, align = 'start', ...button }: Omit<Gla
                 item.onSelect()
               }}
             >
+              {item.icon && <i aria-hidden="true">{item.icon}</i>}
               <span>{item.label}</span>
               {item.hint && <small>{item.hint}</small>}
             </button>

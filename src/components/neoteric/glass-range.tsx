@@ -2,6 +2,8 @@
 
 import type { CSSProperties, PointerEvent } from 'react'
 
+import { useElastic } from './use-elastic'
+
 export type GlassRangeProps = {
   label: string
   /** The lower and the upper end. */
@@ -22,6 +24,7 @@ export type GlassRangeProps = {
 
 /** From one value to another on a line, for use inside a pane. */
 export function GlassRange({ label, value: [low, high], onChange, min = 0, max = 100, step = 1, gap = 0, format = String, names = ['From', 'To'], className = '', disabled }: GlassRangeProps) {
+  const elastic = useElastic()
   const part = (v: number) => (v - min) / (max - min || 1)
   const set = (end: 0 | 1, to: number) => onChange(end ? [low, Math.max(to, low + gap)] : [Math.min(to, high - gap), high])
   // A press on the line moves the nearer end. The ends themselves are the browser's own.
@@ -36,7 +39,7 @@ export function GlassRange({ label, value: [low, high], onChange, min = 0, max =
     e.currentTarget.querySelectorAll('input')[end].focus()
   }
   return (
-    <div role="group" aria-label={label} className={`glass-span ${className}`} style={{ '--low': part(low), '--high': part(high) } as CSSProperties}>
+    <div role="group" aria-label={label} className={`glass-span ${className}`} style={{ '--low': part(low), '--high': part(high) } as CSSProperties} {...elastic}>
       <span>{label}</span>
       <output>
         {format(low)} – {format(high)}

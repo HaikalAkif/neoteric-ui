@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useId, type ComponentProps } from 'react'
+import { useContext, useId, type ComponentProps, type ReactNode } from 'react'
 
 import { GlassPane, InPane, type GlassPaneProps } from './glass-pane'
 
@@ -11,10 +11,16 @@ export type GlassInputProps = ComponentProps<'input'> &
     hint?: string
     /** What is wrong. It takes the place of the hint. */
     error?: string
+    /** Before the text, such as a currency. */
+    start?: ReactNode
+    /** At the end of the field, such as a button. */
+    end?: ReactNode
+    /** Under the text and the hint. */
+    below?: ReactNode
   }
 
 /** A line of text to fill in. By itself it is glass; inside a pane it is an outline on that pane's glass. */
-export function GlassInput({ label, hint, error, look, appearance, plain, className = '', style, id, ...rest }: GlassInputProps) {
+export function GlassInput({ label, hint, error, start, end, below, look, appearance, plain, className = '', style, id, ...rest }: GlassInputProps) {
   const inside = useContext(InPane)
   const made = useId()
   const own = id ?? made
@@ -22,10 +28,13 @@ export function GlassInput({ label, hint, error, look, appearance, plain, classN
   const field = (
     <>
       <label htmlFor={own}>{label}</label>
+      {start && <span className="glass-field-start">{start}</span>}
       <input {...rest} id={own} aria-invalid={error ? true : undefined} aria-describedby={note ? `${own}-note` : undefined} />
       <span id={`${own}-note`} className="glass-field-note" aria-live="polite" hidden={!note}>
         {note}
       </span>
+      {end && <span className="glass-field-end">{end}</span>}
+      {below && <div className="glass-field-below">{below}</div>}
     </>
   )
   const names = `glass-field ${className}`

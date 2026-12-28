@@ -6,7 +6,7 @@ Glass components for React that bend what is behind them. Real refraction in Web
 
 [![A glass disc bending folds of silk behind the word Neoteric](public/og.jpg)](https://neoteric-ui.haikalakif.com)
 
-> Version 0.6. The components work, but names and props can still change.
+> Version 0.7. The components work, but names and props can still change.
 
 ## Install
 
@@ -55,7 +55,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 
 ## The set
 
-52 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
+70 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
 
 ### Surfaces
 
@@ -68,6 +68,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Popover](https://neoteric-ui.haikalakif.com/docs/glass-popover) | A button that opens a small pane beside it. The page stays usable. |
 | [Glass Tooltip](https://neoteric-ui.haikalakif.com/docs/glass-tooltip) | A few words about a control, for the pointer and for the keyboard. |
 | [Glass Accordion](https://neoteric-ui.haikalakif.com/docs/glass-accordion) | Questions and their answers. One is open at a time. |
+| [Glass Expand](https://neoteric-ui.haikalakif.com/docs/glass-expand) | A card that grows into a window of its own, and goes back to its place. |
 | [Glass Split](https://neoteric-ui.haikalakif.com/docs/glass-split) | Two panes that share their room, with a handle to move the border. |
 
 ### Navigation
@@ -78,7 +79,9 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Sidebar](https://neoteric-ui.haikalakif.com/docs/glass-sidebar) | The places of an app in a column that folds to icons. |
 | [Glass Tabs](https://neoteric-ui.haikalakif.com/docs/glass-tabs) | Views of one thing in a single pane. The lens glides to the open one. |
 | [Glass Menu](https://neoteric-ui.haikalakif.com/docs/glass-menu) | A button that opens a short list of actions. |
+| [Glass User Menu](https://neoteric-ui.haikalakif.com/docs/glass-user-menu) | Who is signed in, and what they can do. |
 | [Glass Command](https://neoteric-ui.haikalakif.com/docs/glass-command) | A command palette. Type to find an action, Enter to run it. |
+| [Glass Search](https://neoteric-ui.haikalakif.com/docs/glass-search) | A round button that opens into a search field, and closes when it is left empty. |
 | [Glass Breadcrumbs](https://neoteric-ui.haikalakif.com/docs/glass-breadcrumbs) | The way back up from a page. |
 | [Glass Pagination](https://neoteric-ui.haikalakif.com/docs/glass-pagination) | Pages of a long list. The lens glides to the open one. |
 
@@ -86,19 +89,25 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 
 | Component | What it is |
 |---|---|
+| [Glass Form](https://neoteric-ui.haikalakif.com/docs/glass-form) | A form from a list of fields. It says what is wrong beside each one, and goes to the first. |
 | [Glass Button](https://neoteric-ui.haikalakif.com/docs/glass-button) | A button that lights up under the pointer. |
+| [Glass Action](https://neoteric-ui.haikalakif.com/docs/glass-action) | A button for work that takes a moment. It turns, then says whether it worked. |
 | [Glass Hold](https://neoteric-ui.haikalakif.com/docs/glass-hold) | A button to hold down. The colour fills it on the way, and drains when it is let go. |
 | [Glass Slide](https://neoteric-ui.haikalakif.com/docs/glass-slide) | A knob of glass to push to the end of its track. Let go before that, and it glides back. |
 | [Glass Input](https://neoteric-ui.haikalakif.com/docs/glass-input) | A line of text to fill in, with room for help and for what is wrong. |
 | [Glass Textarea](https://neoteric-ui.haikalakif.com/docs/glass-textarea) | Several lines of text. It grows with what is written. |
+| [Glass Money](https://neoteric-ui.haikalakif.com/docs/glass-money) | An amount of money. It is grouped while it is typed, and the cursor stays where it was. |
+| [Glass Password](https://neoteric-ui.haikalakif.com/docs/glass-password) | A password that can be looked at, with its rules ticked off while it is typed. |
 | [Glass Code](https://neoteric-ui.haikalakif.com/docs/glass-code) | A code from a message, one sign to a cell. The lens is the cursor. |
+| [Glass Tags](https://neoteric-ui.haikalakif.com/docs/glass-tags) | Words to add one by one. Enter or a comma adds one, and Backspace takes the last away. |
 | [Glass Select](https://neoteric-ui.haikalakif.com/docs/glass-select) | One choice from a list. The lens marks the option that Enter would take. |
 | [Glass Combobox](https://neoteric-ui.haikalakif.com/docs/glass-combobox) | One choice from a long list, found by typing part of it. |
 | [Glass Checkbox](https://neoteric-ui.haikalakif.com/docs/glass-checkbox) | One thing to agree to or to pick, for use inside a pane. |
 | [Glass Radio](https://neoteric-ui.haikalakif.com/docs/glass-radio) | One choice out of a few, all of them in sight. For use inside a pane. |
+| [Glass Chips](https://neoteric-ui.haikalakif.com/docs/glass-chips) | Short words to turn on and off, for example to narrow a list. |
 | [Glass Segmented](https://neoteric-ui.haikalakif.com/docs/glass-segmented) | Two to five short choices side by side. The lens glides to the chosen one. |
 | [Glass Switch](https://neoteric-ui.haikalakif.com/docs/glass-switch) | Turns one thing on or off at once, for use inside a pane. |
-| [Glass Slider](https://neoteric-ui.haikalakif.com/docs/glass-slider) | A value on a line, for use inside a pane. |
+| [Glass Slider](https://neoteric-ui.haikalakif.com/docs/glass-slider) | A value on a line that gives way when it is pulled past its end, for use inside a pane. |
 | [Glass Range](https://neoteric-ui.haikalakif.com/docs/glass-range) | From one value to another on a line, for use inside a pane. |
 | [Glass Dial](https://neoteric-ui.haikalakif.com/docs/glass-dial) | A knob to turn. The lens is its notch, and it stops at both ends. |
 | [Glass Stepper](https://neoteric-ui.haikalakif.com/docs/glass-stepper) | A small number with less and more, for use inside a pane. |
@@ -114,9 +123,15 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 |---|---|
 | [Glass Table](https://neoteric-ui.haikalakif.com/docs/glass-table) | Rows and columns. A press on a heading puts the rows in order. |
 | [Glass Tree](https://neoteric-ui.haikalakif.com/docs/glass-tree) | Things inside things. The lens rests on the chosen one. |
+| [Glass Tree Table](https://neoteric-ui.haikalakif.com/docs/glass-tree-table) | A table whose rows hold more rows. |
 | [Glass Sortable](https://neoteric-ui.haikalakif.com/docs/glass-sortable) | Rows to put in order. The lens carries the lifted one, and the others make room. |
 | [Glass Kanban](https://neoteric-ui.haikalakif.com/docs/glass-kanban) | Cards in columns. Drag one, and the lens shows where it will land. |
 | [Glass Timeline](https://neoteric-ui.haikalakif.com/docs/glass-timeline) | A day of events. Drag one to another time, or stretch it from its lower edge. |
+| [Glass Activity](https://neoteric-ui.haikalakif.com/docs/glass-activity) | What happened, one after the other, and what is still to come. |
+| [Glass Line](https://neoteric-ui.haikalakif.com/docs/glass-line) | A line chart. The lens stands on the place that is looked at. |
+| [Glass Donut](https://neoteric-ui.haikalakif.com/docs/glass-donut) | What a whole is made of, with every value beside its name. |
+| [Glass Gauge](https://neoteric-ui.haikalakif.com/docs/glass-gauge) | Where a value stands on its scale. The lens is the end of the line. |
+| [Glass Usage](https://neoteric-ui.haikalakif.com/docs/glass-usage) | How much of a limit is used, and what for. |
 
 ### Feedback
 
@@ -125,6 +140,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Toast](https://neoteric-ui.haikalakif.com/docs/glass-toast) | Short messages from anywhere in the app. |
 | [Glass Alert](https://neoteric-ui.haikalakif.com/docs/glass-alert) | Something to know about this page, which stays until it is dealt with. |
 | [Glass Progress](https://neoteric-ui.haikalakif.com/docs/glass-progress) | How far something has come, for use inside a pane. |
+| [Glass Countdown](https://neoteric-ui.haikalakif.com/docs/glass-countdown) | The time that is left until something. Only the numbers that change move. |
 | [Glass Badge](https://neoteric-ui.haikalakif.com/docs/glass-badge) | A word or a number about the thing beside it. |
 
 ### Showpieces
@@ -133,6 +149,8 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 |---|---|
 | [Glass Loupe](https://neoteric-ui.haikalakif.com/docs/glass-loupe) | A round lens to drag over a picture. The glass itself magnifies it. |
 | [Glass Compare](https://neoteric-ui.haikalakif.com/docs/glass-compare) | Two pictures and a handle of clear glass between them, which bends the seam. |
+| [Glass Carousel](https://neoteric-ui.haikalakif.com/docs/glass-carousel) | Slides side by side. It scrolls like any page, and the lens glides over the dots. |
+| [Glass Wallet](https://neoteric-ui.haikalakif.com/docs/glass-wallet) | Cards that lie over each other with their titles in sight. A press takes one out. |
 | [Glass Deck](https://neoteric-ui.haikalakif.com/docs/glass-deck) | A pile of cards to decide on. A card goes where it is thrown, and can be called back. |
 | [Glass Player](https://neoteric-ui.haikalakif.com/docs/glass-player) | What is playing, with its line and its buttons. |
 | [Glass Controls](https://neoteric-ui.haikalakif.com/docs/glass-controls) | A control centre: switches with icons, and levels under them. |

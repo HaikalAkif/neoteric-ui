@@ -265,9 +265,43 @@
   margin: 0;
   border-radius: 8px;
   background:
-    linear-gradient(var(--glass-ink) 0 0) 0 / calc(10px + (100% - 20px) * var(--at)) 3px no-repeat,
-    linear-gradient(var(--glass-line) 0 0) 0 / 100% 3px no-repeat;
+    linear-gradient(var(--glass-ink) 0 0) 0 / calc(10px + (100% - 20px) * var(--at)) var(--glass-thick) no-repeat,
+    linear-gradient(var(--glass-line) 0 0) 0 / 100% var(--glass-thick) no-repeat;
   cursor: pointer;
+}
+/* It gets thicker under the hand, stretches past its end and springs back. The knob keeps its shape. */
+@property --glass-thick {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 3px;
+}
+.glass-range input,
+.glass-span > div {
+  --glass-thick: 3px;
+  transform-origin: left;
+  scale: calc(1 + var(--stretch, 0)) 1;
+  transition:
+    --glass-thick 0.25s,
+    scale 0.7s linear(0, 0.39 9%, 0.93 19%, 1.2 27%, 1.24 32%, 1.18 39%, 0.98 52%, 0.94 60%, 1.01 78%, 1);
+}
+.glass-range input:active:not(:disabled),
+.glass-span > div:active:not(:has(:disabled)) {
+  --glass-thick: 7px;
+}
+[data-pulled] > :is(input, div) {
+  --glass-thick: 7px;
+  transition: --glass-thick 0.25s;
+}
+[data-pulled='start'] > :is(input, div) {
+  transform-origin: right;
+}
+.glass-range input::-webkit-slider-thumb,
+.glass-span input::-webkit-slider-thumb {
+  scale: calc(1 / (1 + var(--stretch, 0))) 1;
+}
+.glass-range input::-moz-range-thumb,
+.glass-span input::-moz-range-thumb {
+  scale: calc(1 / (1 + var(--stretch, 0))) 1;
 }
 .glass-range input::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -517,7 +551,7 @@
 .glass-select-button:disabled {
   opacity: 0.55;
 }
-.glass-field[data-error]:not(.glass-pane) {
+.glass-field.glass-field[data-error]:not(.glass-pane) {
   border-color: var(--glass-ink);
 }
 .glass-field-note {
@@ -526,11 +560,13 @@
   font-size: 14px;
   line-height: 20px;
 }
-.glass-field[data-error] .glass-field-note {
+.glass-field[data-error] .glass-field-note,
+.glass-check [data-error] {
   color: var(--glass-ink);
   font-weight: 600;
 }
-.glass-field[data-error] .glass-field-note::before {
+.glass-field[data-error] .glass-field-note::before,
+.glass-check [data-error]::before {
   content: '!';
   display: inline-grid;
   place-items: center;
@@ -2692,16 +2728,16 @@ button.glass-note-body {
   position: relative;
   grid-column: 1 / -1;
   height: 32px;
-  background: linear-gradient(var(--glass-line) 0 0) 0 / 100% 3px no-repeat;
+  background: linear-gradient(var(--glass-line) 0 0) 0 / 100% var(--glass-thick) no-repeat;
   cursor: pointer;
 }
 .glass-span > div::before {
   content: '';
   position: absolute;
-  top: 14.5px;
+  top: calc(16px - var(--glass-thick) / 2);
   right: calc(10px + (100% - 20px) * (1 - var(--high)));
   left: calc(10px + (100% - 20px) * var(--low));
-  height: 3px;
+  height: var(--glass-thick);
   background: var(--glass-ink);
   pointer-events: none;
 }
@@ -3035,8 +3071,1396 @@ button.glass-note-body {
   text-align: center;
 }
 
+/* Before, after and under the text of a field. */
+.glass-field:has(> .glass-field-start) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.glass-field:has(> .glass-field-start) > label {
+  grid-column: 1 / 3;
+}
+.glass-field-start {
+  grid-area: 2 / 1;
+  margin-right: -6px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.glass-field:has(> .glass-field-start) > input {
+  grid-column: 2 / -1;
+  font-variant-numeric: tabular-nums;
+}
+.glass-field-end {
+  grid-area: 1 / -2 / 3 / -1;
+  display: grid;
+  margin-right: -8px;
+}
+.glass-field:has(> .glass-field-end) > input {
+  grid-column-end: -2;
+}
+.glass-field-below {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.glass-field-end [aria-pressed='true'] {
+  background: var(--glass-line);
+}
+/* The browser's own button would be a second one. */
+.glass-field input::-ms-reveal {
+  display: none;
+}
+.glass-password-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+.glass-password-bar i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--glass-line);
+  transition: background 0.2s;
+}
+.glass-password-bar [data-on] {
+  background: var(--glass-ink);
+}
+.glass-password-rules {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 2px;
+  padding: 0;
+  list-style: none;
+  color: var(--glass-ink-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+.glass-password-rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.glass-password-rules svg {
+  flex: none;
+}
+.glass-password-rules [data-met] {
+  color: var(--glass-ink);
+  font-weight: 600;
+}
+
+/* Words to add. */
+.glass-tags-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0;
+}
+.glass-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 32px;
+  padding-left: 12px;
+  border: 1px solid var(--glass-line);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.glass-tag button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.glass-tag button:focus-visible {
+  outline-offset: -2px;
+}
+.glass-tag[data-again] {
+  animation: glass-again 0.4s;
+}
+@keyframes glass-again {
+  25% {
+    translate: -4px;
+  }
+  60% {
+    translate: 4px;
+  }
+}
+.glass-field .glass-tags-row input {
+  flex: 1 1 96px;
+  width: 96px;
+  height: 32px;
+}
+
+/* A list of fields. */
+.glass-form {
+  width: min(440px, 100%);
+  padding: 24px;
+  text-align: start;
+}
+.glass-form h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.glass-form form > p {
+  margin: 4px 0 0;
+  color: var(--glass-ink-soft);
+}
+.glass-form [data-field] {
+  margin-top: 12px;
+}
+.glass-form form > :is(h2, p) + [data-field] {
+  margin-top: 20px;
+}
+/* A button for work that takes a moment. All it can say lies in one place, so it keeps its width. */
+.glass-action-faces {
+  display: grid;
+  place-items: center;
+}
+.glass-action-faces > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    opacity 0.2s,
+    translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glass-action-faces > [data-off] {
+  opacity: 0;
+  translate: 0 8px;
+  visibility: hidden;
+}
+.glass-action[aria-busy] {
+  cursor: progress;
+}
+.glass-action-faces [data-face='busy']:not([data-off]) svg {
+  animation: glass-turn 0.9s linear infinite;
+}
+.glass-action-faces :is([data-face='done'], [data-face='failed']) path {
+  stroke-dasharray: 1 1.1;
+}
+.glass-action-faces :is([data-face='done'], [data-face='failed']):not([data-off]) path {
+  animation: glass-draw 0.35s 0.08s backwards;
+}
+@keyframes glass-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.glass-action[data-state='failed'] .glass-action-faces {
+  animation: glass-again 0.4s;
+}
+
+/* A round button that opens into a field. */
+.glass-search {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  overflow: hidden;
+  transition:
+    width 0.4s cubic-bezier(0.2, 0.9, 0.25, 1),
+    color 0.5s;
+}
+.glass-search button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.glass-search button:focus-visible {
+  outline-offset: -4px;
+}
+.glass-search input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 16px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.glass-search[data-open] input {
+  opacity: 1;
+}
+.glass-pane.glass-search input:focus-visible {
+  outline: 0;
+}
+.glass-search:has(input:focus-visible) {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
+}
+.glass-search input::placeholder {
+  color: var(--glass-ink-soft);
+  font-weight: 450;
+  opacity: 1;
+}
+.glass-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Words to turn on and off. */
+.glass-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.glass-chip {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.glass-chip:not(.glass-pane) {
+  position: relative;
+  border: 1px solid var(--glass-line);
+  border-radius: 18px;
+  color: inherit;
+}
+.glass-chip::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 15px;
+  background: var(--glass-ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.glass-chip[aria-pressed='true']::before {
+  opacity: 1;
+}
+.glass-chip > span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.glass-chip[aria-pressed='true'] > span {
+  color: light-dark(#fff, #0d0e12);
+}
+.glass-chip-mark {
+  display: flex;
+  width: 0;
+  margin-right: -6px;
+  overflow: hidden;
+  transition:
+    width 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glass-chip[aria-pressed='true'] .glass-chip-mark {
+  width: 14px;
+  margin-right: 0;
+}
+.glass-chip-mark svg {
+  flex: none;
+}
+.glass-chip:disabled {
+  cursor: default;
+}
+.glass-chip:disabled > span {
+  opacity: 0.55;
+}
+.glass-chip:focus-visible {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
+}
+
+/* Whose menu it is. */
+.glass-menu-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 8px 12px 14px;
+  border-bottom: 1px solid var(--glass-line);
+  text-align: start;
+}
+.glass-menu-top > span:last-child {
+  min-width: 0;
+}
+.glass-menu-top :is(strong, small) {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 20px;
+}
+.glass-menu-top strong {
+  font-weight: 650;
+}
+.glass-menu-list button > i {
+  display: grid;
+  margin-right: -12px;
+}
+.glass-menu-list button > i + span {
+  flex: 1;
+  text-align: start;
+}
+.glass-menu-list [data-line] {
+  position: relative;
+  margin-top: 17px;
+}
+.glass-menu-list [data-line]::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  right: 8px;
+  left: 8px;
+  height: 1px;
+  background: var(--glass-line);
+}
+.glass-face {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--glass-ink);
+  color: light-dark(#fff, #0d0e12);
+  font-size: 13px;
+  font-weight: 650;
+}
+.glass-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.glass-menu-top .glass-face {
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+}
+.glass-press.glass-user {
+  padding: 0 14px 0 8px;
+}
+
+/* Charts. The colours were checked against both glasses, also for colour-blind eyes. */
+.glass-pane[data-glass='light'] {
+  --glass-c1: #257de0;
+  --glass-c2: #f47230;
+  --glass-c3: #00b894;
+  --glass-c4: #f2a600;
+  --glass-c5: #ee7fac;
+  --glass-c6: #008a17;
+  --glass-good: #0a7a0a;
+  --glass-warning: #8a5a00;
+  --glass-critical: #c02626;
+}
+.glass-pane[data-glass='dark'] {
+  --glass-c1: #338ced;
+  --glass-c2: #e76624;
+  --glass-c3: #00a888;
+  --glass-c4: #d28e05;
+  --glass-c5: #e24d8b;
+  --glass-c6: #0aac23;
+  --glass-good: #3ecf52;
+  --glass-warning: #f7bd3a;
+  --glass-critical: #ff7b72;
+}
+.glass-chart {
+  text-align: start;
+}
+.glass-chart.glass-pane {
+  padding: 20px;
+}
+.glass-chart h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.glass-chart ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.glass-chart li {
+  margin: 0;
+}
+.glass-chart li i,
+.glass-line-tip i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.glass-donut {
+  width: min(320px, 100%);
+}
+.glass-donut-ring {
+  position: relative;
+  width: min(208px, 100%);
+  margin: 16px auto;
+}
+.glass-donut-ring svg {
+  display: block;
+}
+.glass-donut-ring :is(path, circle) {
+  fill: none;
+  transition: opacity 0.2s;
+}
+.glass-donut-ring path {
+  cursor: pointer;
+}
+.glass-donut-ring [data-off] {
+  opacity: 0.35;
+}
+.glass-donut-none {
+  stroke: var(--glass-line);
+}
+.glass-donut-ring > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.glass-donut-ring strong {
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.glass-donut-ring span {
+  max-width: 124px;
+  color: var(--glass-ink-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+.glass-donut li button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto 40px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  text-align: start;
+  cursor: pointer;
+}
+.glass-donut li button:focus-visible {
+  outline-offset: -2px;
+}
+.glass-donut li :is(b, small) {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.glass-donut li b {
+  font-weight: 650;
+}
+.glass-donut li small {
+  color: var(--glass-ink-soft);
+  font-size: 14px;
+}
+
+.glass-line {
+  width: 100%;
+  min-width: 0;
+}
+.glass-line header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -6px -6px 6px 0;
+}
+.glass-line header [aria-pressed='true'] {
+  background: var(--glass-line);
+}
+.glass-line-names,
+.glass-usage ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.glass-line-names {
+  margin-bottom: 12px !important;
+}
+.glass-line-names li,
+.glass-usage li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.glass-line-plot {
+  position: relative;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.glass-line-plot[hidden] {
+  display: none;
+}
+.glass-line-plot:has(input:focus-visible) {
+  border-radius: 8px;
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 4px;
+}
+.glass-line-plot svg {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+.glass-line-plot line {
+  stroke: var(--glass-line);
+}
+.glass-line-plot text {
+  fill: var(--glass-ink-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.glass-line-plot path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glass-line-end {
+  position: absolute;
+  max-width: 82px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  translate: 0 -50%;
+}
+.glass-line-at {
+  position: absolute;
+  width: 28px;
+  pointer-events: none;
+}
+.glass-line-at::before {
+  content: '';
+  position: absolute;
+  inset: 0 13.5px;
+  background: var(--glass-ink-soft);
+}
+.glass-line-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px light-dark(#f5f1ee, #1b1b20);
+  pointer-events: none;
+}
+.glass-line-tip {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  max-width: var(--room);
+  margin-left: 20px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: light-dark(#fff, #26262d);
+  box-shadow:
+    0 0 0 1px var(--glass-line),
+    0 6px 18px rgb(0 0 0 / 0.24);
+  font-size: 14px;
+  line-height: 20px;
+  pointer-events: none;
+}
+.glass-line-tip[data-left] {
+  margin-left: -20px;
+  translate: -100%;
+}
+.glass-line-tip span {
+  color: var(--glass-ink-soft);
+}
+.glass-line-tip p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  white-space: nowrap;
+}
+.glass-line-tip p span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.glass-line-tip b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.glass-chart-table {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+.glass-chart-table:focus-visible {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
+}
+.glass-chart-table table {
+  width: 100%;
+  border-spacing: 0;
+  color: inherit;
+  font-size: 15px;
+}
+.glass-chart-table :is(th, td) {
+  height: 36px;
+  padding: 0 8px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+.glass-chart-table th:first-child {
+  font-weight: 650;
+  text-align: start;
+}
+.glass-chart-table tbody :is(th, td) {
+  border-top: 1px solid var(--glass-line);
+}
+
+.glass-gauge {
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+}
+/* The value itself moves, so the line and the lens at its end stay together. */
+@property --glass-at {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.glass-gauge > [role='meter'] {
+  --glass-at: var(--at);
+  transition: --glass-at 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  width: var(--size);
+  max-width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 200 / 168;
+}
+.glass-gauge svg {
+  display: block;
+}
+.glass-gauge path {
+  fill: none;
+}
+.glass-gauge-track,
+.glass-gauge-fill {
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.glass-gauge-track {
+  stroke: var(--glass-line);
+}
+.glass-gauge-fill {
+  stroke: var(--glass-ink);
+  stroke-dasharray: calc(var(--glass-at) * 100) 200;
+}
+.glass-gauge-zone {
+  stroke: var(--glass-ink-soft);
+  stroke-width: 4;
+  opacity: 0.4;
+}
+.glass-gauge-zone[data-on] {
+  opacity: 1;
+}
+.glass-gauge-zone[data-tone='good'] {
+  stroke: var(--glass-good);
+}
+.glass-gauge-zone[data-tone='warning'] {
+  stroke: var(--glass-warning);
+}
+.glass-gauge-zone[data-tone='critical'] {
+  stroke: var(--glass-critical);
+}
+.glass-gauge [data-tone='good'] > svg {
+  color: var(--glass-good);
+}
+.glass-chart [data-tone='warning'] > svg {
+  color: var(--glass-warning);
+}
+.glass-chart [data-tone='critical'] > svg {
+  color: var(--glass-critical);
+}
+/* It goes around the middle of the ring, which is not the middle of the box. */
+.glass-gauge-tip {
+  position: absolute;
+  top: calc(59.524% - 50% * cos((var(--glass-at) - 0.5) * 240deg));
+  left: calc(50% + 42% * sin((var(--glass-at) - 0.5) * 240deg));
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border-radius: 50%;
+}
+.glass-gauge-tip::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: light-dark(#fff, #0d0e12);
+}
+.glass-gauge-value {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  height: calc(100% * 200 / 168);
+}
+.glass-gauge-value strong {
+  font-size: calc(var(--size) * 0.17);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.glass-gauge-value > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.glass-gauge-ends {
+  position: absolute;
+  right: 6%;
+  bottom: -14px;
+  left: 6%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--glass-ink-soft);
+  font-size: 13px;
+  line-height: 16px;
+}
+.glass-gauge-ends span {
+  min-width: 40px;
+}
+.glass-gauge-label {
+  display: block;
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.glass-usage {
+  width: 100%;
+  min-width: 0;
+}
+.glass-usage + .glass-usage:not(.glass-pane) {
+  margin-top: 20px;
+}
+.glass-usage-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  font-weight: 600;
+}
+.glass-usage-top > span + span {
+  color: var(--glass-ink-soft);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.glass-usage b {
+  color: var(--glass-ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.glass-usage-bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--glass-line);
+}
+.glass-usage-bar i {
+  flex: 0 1 auto;
+  min-width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--glass-ink);
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glass-usage-bar i:not(:last-child) {
+  border-radius: 0;
+}
+.glass-usage-bar[data-tone='warning'] i {
+  background: var(--glass-warning);
+}
+.glass-usage-bar[data-tone='critical'] i {
+  background: var(--glass-critical);
+}
+.glass-usage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.glass-usage-foot p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0;
+}
+.glass-usage-foot strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+}
+.glass-usage-foot p > span {
+  color: var(--glass-ink-soft);
+}
+.glass-usage-foot .glass-button {
+  width: auto;
+  height: 40px;
+  margin: 0;
+  padding: 0 16px;
+}
+
+/* Rows that hold rows. */
+.glass-tree-table tbody tr {
+  outline: 0;
+}
+.glass-tree-table tbody tr:focus-visible :is(th, td) {
+  box-shadow:
+    inset 0 2px var(--glass-ink),
+    inset 0 -2px var(--glass-ink);
+}
+.glass-tree-table [data-holds] {
+  cursor: pointer;
+}
+.glass-tree-table tbody th > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: calc(var(--level) * 20px);
+}
+.glass-tree-table tbody th svg {
+  flex: none;
+  transition: rotate 0.2s;
+}
+.glass-tree-table tr[aria-expanded='true'] th svg {
+  rotate: 90deg;
+}
+
+/* What happened, one after the other. */
+.glass-activity {
+  width: min(400px, 100%);
+  padding: 20px 12px 12px;
+  text-align: start;
+}
+.glass-activity h3 {
+  margin: 0 8px 8px;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.glass-activity ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.glass-activity li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 8px;
+  border-radius: 14px;
+  line-height: 24px;
+}
+/* The line goes from under one mark to just over the next. */
+.glass-activity li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  bottom: -6px;
+  left: 19px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--glass-ink-soft);
+}
+.glass-activity li:is([data-state='now'], [data-state='ahead']):not(:last-child)::before {
+  background: color-mix(in srgb, var(--glass-ink) 30%, transparent);
+}
+.glass-activity li > i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--glass-ink);
+  color: light-dark(#fff, #0d0e12);
+}
+.glass-activity [data-state='ahead'] > i {
+  background: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--glass-ink) 55%, transparent);
+  color: inherit;
+}
+.glass-activity [data-state='now'] > i {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--glass-ink);
+  color: inherit;
+}
+.glass-activity [data-state='now'] > i:empty::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--glass-ink);
+  animation: glass-beat 2s ease-in-out infinite;
+}
+.glass-activity [data-state='failed'] > i {
+  background: #cf2430;
+  color: #fff;
+}
+.glass-activity strong {
+  font-weight: 650;
+}
+.glass-activity [data-state='ahead'] strong {
+  font-weight: 500;
+}
+.glass-activity li div div {
+  color: var(--glass-ink-soft);
+  font-size: 15px;
+  line-height: 22px;
+}
+.glass-activity small {
+  color: var(--glass-ink-soft);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The time that is left. */
+.glass-countdown {
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  padding: 16px 12px 12px;
+  text-align: center;
+}
+.glass-countdown p {
+  margin: 0 8px 8px;
+  font-weight: 600;
+}
+.glass-countdown > strong {
+  display: block;
+  padding: 12px 24px 20px;
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.glass-countdown > div {
+  display: flex;
+  justify-content: center;
+}
+.glass-countdown [data-unknown] b {
+  opacity: 0;
+}
+.glass-countdown > div > span {
+  display: grid;
+  justify-items: center;
+  min-width: clamp(62px, 20vw, 84px);
+  padding: 10px 4px;
+  border-radius: 16px;
+}
+.glass-countdown b {
+  display: flex;
+  height: 44px;
+  overflow: hidden;
+  font-size: clamp(30px, 9vw, 40px);
+  font-weight: 650;
+  line-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
+.glass-countdown b > i {
+  display: grid;
+  font-style: normal;
+}
+.glass-countdown b > i > i {
+  grid-area: 1 / 1;
+  font-style: normal;
+}
+.glass-countdown [data-in] {
+  animation: glass-digit-in 0.4s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.glass-countdown [data-out] {
+  opacity: 0;
+  animation: glass-digit-out 0.3s;
+}
+@keyframes glass-digit-in {
+  from {
+    opacity: 0;
+    translate: 0 -70%;
+  }
+}
+@keyframes glass-digit-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 70%;
+  }
+}
+.glass-countdown small {
+  color: var(--glass-ink-soft);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Slides side by side. */
+.glass-carousel {
+  width: 100%;
+  min-width: 0;
+}
+.glass-carousel > ul {
+  display: flex;
+  gap: 16px;
+  /* Room for the shadows, which fade out where the list would cut them off. */
+  margin: -12px;
+  padding: 12px 12px 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px calc(100% - 12px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12px calc(100% - 12px), transparent);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding: 0 12px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  border-radius: 30px;
+}
+.glass-carousel > ul::-webkit-scrollbar {
+  display: none;
+}
+.glass-carousel > ul:focus-visible {
+  outline: 0;
+}
+.glass-carousel:has(> ul:focus-visible) {
+  border-radius: 26px;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.glass-carousel li {
+  flex: none;
+  width: var(--glass-slide, min(320px, 84%));
+  margin: 0;
+  scroll-snap-align: start;
+}
+.glass-carousel-slide {
+  height: 100%;
+  padding: 24px;
+  text-align: start;
+}
+.glass-carousel-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.glass-carousel-row .glass-press {
+  width: 48px;
+  padding: 0;
+}
+.glass-carousel-row [aria-disabled] {
+  cursor: default;
+}
+.glass-carousel-row [aria-disabled] .glass-press-text {
+  opacity: 0.45;
+}
+.glass-carousel-dots {
+  display: flex;
+  min-width: 0;
+  padding: 6px;
+}
+.glass-carousel-dots button {
+  display: grid;
+  flex: 0 1 28px;
+  place-items: center;
+  min-width: 0;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.glass-carousel-dots button::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+  transition:
+    scale 0.25s,
+    opacity 0.25s;
+}
+.glass-carousel-dots [aria-current]::before {
+  opacity: 1;
+  scale: 1.5;
+}
+.glass-carousel-dots button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A card that grows into a window. */
+.glass-expand {
+  padding: 20px;
+  text-align: start;
+}
+.glass-expand[data-away] {
+  opacity: 0;
+}
+.glass-expand h3 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.glass-expand h3 svg {
+  flex: none;
+  margin-top: 3px;
+}
+.glass-expand h3 button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.glass-pane.glass-expand h3 button:focus-visible {
+  outline: 0;
+}
+/* The whole card can be pressed. */
+.glass-expand h3 button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--glass-radius);
+}
+.glass-expand h3 button:focus-visible::after {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
+}
+.glass-expand p,
+.glass-expand-body p {
+  margin: 0 0 8px;
+}
+.glass-expand p:last-child,
+.glass-expand-body p:last-child {
+  margin-bottom: 0;
+}
+.glass-expand-window {
+  width: min(560px, 100vw - 24px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.glass-expand-window[open] {
+  display: flex;
+}
+.glass-expand-window::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  animation: glass-dim 0.4s;
+  transition: opacity 0.3s;
+}
+.glass-expand-window[data-leaving]::backdrop {
+  opacity: 0;
+}
+@keyframes glass-dim {
+  from {
+    opacity: 0;
+  }
+}
+.glass-expand-window[data-moving] {
+  right: auto;
+  bottom: auto;
+  max-height: none;
+  margin: 0;
+}
+.glass-expand-window > .glass-pane {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.glass-expand-body {
+  flex: none;
+  width: min(560px, 100vw - 24px);
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  text-align: start;
+}
+.glass-expand-body h2 {
+  margin: 0 44px 8px 0;
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.glass-expand-more {
+  margin-top: 16px;
+  animation: glass-rise 0.5s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transition: opacity 0.15s;
+}
+.glass-expand-window[data-leaving] .glass-expand-more {
+  opacity: 0;
+}
+.glass-expand-window .glass-icon-button {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+}
+
+/* Cards that lie over each other. */
+.glass-wallet {
+  position: relative;
+  width: min(340px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.glass-wallet > li {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  transition: translate 0.55s cubic-bezier(0.25, 1.15, 0.4, 1);
+}
+.glass-wallet-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  text-align: start;
+}
+.glass-wallet-card > button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: 60px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.glass-wallet-card > button:focus-visible {
+  outline-offset: -4px;
+}
+.glass-wallet-card strong {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.glass-wallet-card > button span {
+  flex: none;
+  color: var(--glass-ink-soft);
+  font-size: 15px;
+  font-weight: 600;
+}
+.glass-wallet-card > div {
+  flex: 1;
+  min-height: 0;
+  padding: 0 20px 20px;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.glass-wallet > :is([data-on], [data-last]) .glass-wallet-card > div {
+  opacity: 1;
+}
+
 /* Fingers need more room than a pointer. */
 @media (pointer: coarse) {
+  .glass-chip {
+    height: 44px;
+    border-radius: 22px;
+  }
+  .glass-chip::before {
+    border-radius: 19px;
+  }
+  .glass-donut li button {
+    min-height: 44px;
+  }
+  .glass-tag,
+  .glass-tags-row input {
+    height: 40px !important;
+  }
+  .glass-tag button {
+    width: 40px;
+    height: 38px;
+  }
+  .glass-carousel-dots button {
+    height: 36px;
+  }
   .glass-tree li {
     min-height: 44px;
   }
@@ -3076,8 +4500,22 @@ button.glass-note-body {
   .glass-notes li,
   .glass-badge [data-live],
   .glass-code-cells i,
+  .glass-countdown b i,
+  .glass-tag,
+  .glass-action-faces,
+  .glass-action-faces :is([data-face='done'], [data-face='failed']) path,
+  .glass-activity i::before,
+  .glass-expand-more,
+  .glass-expand-window::backdrop,
   .glass-toast {
-    animation: none;
+    animation: none !important;
+  }
+  .glass-range,
+  .glass-span {
+    --stretch: 0 !important;
+  }
+  .glass-wallet > li {
+    transition: none;
   }
   .glass-pane *,
   .glass-pane {

@@ -14,6 +14,10 @@ export type GlassSelectProps = Pick<GlassPaneProps, 'look' | 'appearance' | 'pla
   onChange: (value: string) => void
   /** Shown while nothing is chosen. */
   placeholder?: string
+  /** A line of help under the value. */
+  hint?: string
+  /** What is wrong. It takes the place of the hint. */
+  error?: string
   /** Sends the value with a form. */
   name?: string
   disabled?: boolean
@@ -21,7 +25,7 @@ export type GlassSelectProps = Pick<GlassPaneProps, 'look' | 'appearance' | 'pla
 }
 
 /** One choice from a list. The lens marks the option that Enter would take. */
-export function GlassSelect({ label, options, value, onChange, placeholder = 'Choose', name, disabled, className = '', ...glass }: GlassSelectProps) {
+export function GlassSelect({ label, options, value, onChange, placeholder = 'Choose', hint, error, name, disabled, className = '', ...glass }: GlassSelectProps) {
   const inside = useContext(InPane)
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
@@ -98,6 +102,7 @@ export function GlassSelect({ label, options, value, onChange, placeholder = 'Ch
   }
 
   const chosen = options.find((o) => o.value === value)
+  const note = error || hint
   const face = (
     <>
       <span id={`${id}-label`} className="glass-field-label">
@@ -109,6 +114,9 @@ export function GlassSelect({ label, options, value, onChange, placeholder = 'Ch
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="m4 6 4 4 4-4" />
       </svg>
+      <span id={`${id}-note`} className="glass-field-note" hidden={!note}>
+        {note}
+      </span>
     </>
   )
   const trigger = {
@@ -119,7 +127,9 @@ export function GlassSelect({ label, options, value, onChange, placeholder = 'Ch
     'aria-expanded': open,
     'aria-controls': open ? `${id}-list` : undefined,
     'aria-labelledby': `${id}-label`,
-    'aria-describedby': `${id}-value`,
+    'aria-describedby': note ? `${id}-value ${id}-note` : `${id}-value`,
+    'aria-invalid': error ? true : undefined,
+    'data-error': error ? '' : undefined,
     'aria-activedescendant': open && at >= 0 ? `${id}-${at}` : undefined,
     className: 'glass-field glass-select-button',
     // Safari does not focus a button that is pressed, and the keys are heard here.

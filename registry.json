@@ -270,6 +270,11 @@
           "path": "src/components/neoteric/glass-slider.tsx",
           "type": "registry:component",
           "target": "@components/neoteric/glass-slider.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-elastic.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-elastic.ts"
         }
       ],
       "categories": [
@@ -910,6 +915,11 @@
           "path": "src/components/neoteric/glass-range.tsx",
           "type": "registry:component",
           "target": "@components/neoteric/glass-range.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-elastic.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-elastic.ts"
         }
       ],
       "categories": [
@@ -1132,6 +1142,393 @@
           "path": "src/components/neoteric/glass-deck.tsx",
           "type": "registry:component",
           "target": "@components/neoteric/glass-deck.tsx"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
+    },
+    {
+      "name": "glass-expand",
+      "type": "registry:component",
+      "title": "Glass Expand",
+      "description": "A card that grows into a window of its own, and goes back to its place.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-expand.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-expand.tsx"
+        }
+      ],
+      "categories": [
+        "surfaces"
+      ]
+    },
+    {
+      "name": "glass-user-menu",
+      "type": "registry:component",
+      "title": "Glass User Menu",
+      "description": "Who is signed in, and what they can do.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-menu"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-user-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-user-menu.tsx"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "glass-search",
+      "type": "registry:component",
+      "title": "Glass Search",
+      "description": "A round button that opens into a search field, and closes when it is left empty.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-search.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-search.tsx"
+        }
+      ],
+      "categories": [
+        "navigation"
+      ]
+    },
+    {
+      "name": "glass-form",
+      "type": "registry:component",
+      "title": "Glass Form",
+      "description": "A form from a list of fields. It says what is wrong beside each one, and goes to the first.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane",
+        "HaikalAkif/neoteric-ui/glass-action",
+        "HaikalAkif/neoteric-ui/glass-input",
+        "HaikalAkif/neoteric-ui/glass-select",
+        "HaikalAkif/neoteric-ui/glass-textarea",
+        "HaikalAkif/neoteric-ui/glass-checkbox"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-form.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-form.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-action",
+      "type": "registry:component",
+      "title": "Glass Action",
+      "description": "A button for work that takes a moment. It turns, then says whether it worked.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-button"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-action.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-action.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-money",
+      "type": "registry:component",
+      "title": "Glass Money",
+      "description": "An amount of money. It is grouped while it is typed, and the cursor stays where it was.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-input"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-money.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-money.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-password",
+      "type": "registry:component",
+      "title": "Glass Password",
+      "description": "A password that can be looked at, with its rules ticked off while it is typed.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-input"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-password.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-password.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-tags",
+      "type": "registry:component",
+      "title": "Glass Tags",
+      "description": "Words to add one by one. Enter or a comma adds one, and Backspace takes the last away.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-tags.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-tags.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-chips",
+      "type": "registry:component",
+      "title": "Glass Chips",
+      "description": "Short words to turn on and off, for example to narrow a list.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-chips.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-chips.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-tree-table",
+      "type": "registry:component",
+      "title": "Glass Tree Table",
+      "description": "A table whose rows hold more rows.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane",
+        "HaikalAkif/neoteric-ui/glass-table"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-tree-table.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-tree-table.tsx"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-activity",
+      "type": "registry:component",
+      "title": "Glass Activity",
+      "description": "What happened, one after the other, and what is still to come.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-activity.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-activity.tsx"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-line",
+      "type": "registry:component",
+      "title": "Glass Line",
+      "description": "A line chart. The lens stands on the place that is looked at.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-line.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-line.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-chart.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-chart.ts"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-donut",
+      "type": "registry:component",
+      "title": "Glass Donut",
+      "description": "What a whole is made of, with every value beside its name.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-donut.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-donut.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-chart.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-chart.ts"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-gauge",
+      "type": "registry:component",
+      "title": "Glass Gauge",
+      "description": "Where a value stands on its scale. The lens is the end of the line.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-gauge.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-gauge.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-chart.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-chart.ts"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-usage",
+      "type": "registry:component",
+      "title": "Glass Usage",
+      "description": "How much of a limit is used, and what for.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-usage.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-usage.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-chart.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-chart.ts"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-countdown",
+      "type": "registry:component",
+      "title": "Glass Countdown",
+      "description": "The time that is left until something. Only the numbers that change move.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-countdown.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-countdown.tsx"
+        }
+      ],
+      "categories": [
+        "feedback"
+      ]
+    },
+    {
+      "name": "glass-carousel",
+      "type": "registry:component",
+      "title": "Glass Carousel",
+      "description": "Slides side by side. It scrolls like any page, and the lens glides over the dots.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane",
+        "HaikalAkif/neoteric-ui/glass-button"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-carousel.tsx"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
+    },
+    {
+      "name": "glass-wallet",
+      "type": "registry:component",
+      "title": "Glass Wallet",
+      "description": "Cards that lie over each other with their titles in sight. A press takes one out.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-wallet.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-wallet.tsx"
         }
       ],
       "categories": [

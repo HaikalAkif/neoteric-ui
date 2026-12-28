@@ -28,6 +28,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | `glass-popover` | A button that opens a small pane beside it. The page stays usable. |
 | `glass-tooltip` | A few words about a control, for the pointer and for the keyboard. |
 | `glass-accordion` | Questions and their answers. One is open at a time. |
+| `glass-expand` | A card that grows into a window of its own, and goes back to its place. |
 | `glass-split` | Two panes that share their room, with a handle to move the border. |
 
 **Navigation**
@@ -38,7 +39,9 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | `glass-sidebar` | The places of an app in a column that folds to icons. |
 | `glass-tabs` | Views of one thing in a single pane. The lens glides to the open one. |
 | `glass-menu` | A button that opens a short list of actions. |
+| `glass-user-menu` | Who is signed in, and what they can do. |
 | `glass-command` | A command palette. Type to find an action, Enter to run it. |
+| `glass-search` | A round button that opens into a search field, and closes when it is left empty. |
 | `glass-breadcrumbs` | The way back up from a page. |
 | `glass-pagination` | Pages of a long list. The lens glides to the open one. |
 
@@ -46,19 +49,25 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 
 | Item | What it is |
 |---|---|
+| `glass-form` | A form from a list of fields. It says what is wrong beside each one, and goes to the first. |
 | `glass-button` | A button that lights up under the pointer. |
+| `glass-action` | A button for work that takes a moment. It turns, then says whether it worked. |
 | `glass-hold` | A button to hold down. The colour fills it on the way, and drains when it is let go. |
 | `glass-slide` | A knob of glass to push to the end of its track. Let go before that, and it glides back. |
 | `glass-input` | A line of text to fill in, with room for help and for what is wrong. |
 | `glass-textarea` | Several lines of text. It grows with what is written. |
+| `glass-money` | An amount of money. It is grouped while it is typed, and the cursor stays where it was. |
+| `glass-password` | A password that can be looked at, with its rules ticked off while it is typed. |
 | `glass-code` | A code from a message, one sign to a cell. The lens is the cursor. |
+| `glass-tags` | Words to add one by one. Enter or a comma adds one, and Backspace takes the last away. |
 | `glass-select` | One choice from a list. The lens marks the option that Enter would take. |
 | `glass-combobox` | One choice from a long list, found by typing part of it. |
 | `glass-checkbox` | One thing to agree to or to pick, for use inside a pane. |
 | `glass-radio` | One choice out of a few, all of them in sight. For use inside a pane. |
+| `glass-chips` | Short words to turn on and off, for example to narrow a list. |
 | `glass-segmented` | Two to five short choices side by side. The lens glides to the chosen one. |
 | `glass-switch` | Turns one thing on or off at once, for use inside a pane. |
-| `glass-slider` | A value on a line, for use inside a pane. |
+| `glass-slider` | A value on a line that gives way when it is pulled past its end, for use inside a pane. |
 | `glass-range` | From one value to another on a line, for use inside a pane. |
 | `glass-dial` | A knob to turn. The lens is its notch, and it stops at both ends. |
 | `glass-stepper` | A small number with less and more, for use inside a pane. |
@@ -74,9 +83,15 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 |---|---|
 | `glass-table` | Rows and columns. A press on a heading puts the rows in order. |
 | `glass-tree` | Things inside things. The lens rests on the chosen one. |
+| `glass-tree-table` | A table whose rows hold more rows. |
 | `glass-sortable` | Rows to put in order. The lens carries the lifted one, and the others make room. |
 | `glass-kanban` | Cards in columns. Drag one, and the lens shows where it will land. |
 | `glass-timeline` | A day of events. Drag one to another time, or stretch it from its lower edge. |
+| `glass-activity` | What happened, one after the other, and what is still to come. |
+| `glass-line` | A line chart. The lens stands on the place that is looked at. |
+| `glass-donut` | What a whole is made of, with every value beside its name. |
+| `glass-gauge` | Where a value stands on its scale. The lens is the end of the line. |
+| `glass-usage` | How much of a limit is used, and what for. |
 
 **Feedback**
 
@@ -85,6 +100,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | `glass-toast` | Short messages from anywhere in the app. |
 | `glass-alert` | Something to know about this page, which stays until it is dealt with. |
 | `glass-progress` | How far something has come, for use inside a pane. |
+| `glass-countdown` | The time that is left until something. Only the numbers that change move. |
 | `glass-badge` | A word or a number about the thing beside it. |
 
 **Showpieces**
@@ -93,6 +109,8 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 |---|---|
 | `glass-loupe` | A round lens to drag over a picture. The glass itself magnifies it. |
 | `glass-compare` | Two pictures and a handle of clear glass between them, which bends the seam. |
+| `glass-carousel` | Slides side by side. It scrolls like any page, and the lens glides over the dots. |
+| `glass-wallet` | Cards that lie over each other with their titles in sight. A press takes one out. |
 | `glass-deck` | A pile of cards to decide on. A card goes where it is thrown, and can be called back. |
 | `glass-player` | What is playing, with its line and its buttons. |
 | `glass-controls` | A control centre: switches with icons, and levels under them. |
