@@ -1,0 +1,323 @@
+.glass-scene {
+  position: relative;
+}
+.glass-scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glass-pane {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--glass-radius);
+  box-shadow: 0 4px 22px rgb(0 0 0 / 0.26);
+}
+.glass-pane[data-glass='dark'] {
+  --glass-ink: #fff;
+  --glass-ink-soft: rgb(255 255 255 / 0.9);
+  --glass-line: rgb(255 255 255 / 0.16);
+  color-scheme: dark;
+  color: var(--glass-ink);
+}
+.glass-pane[data-glass='light'] {
+  --glass-ink: #0d0e12;
+  --glass-ink-soft: rgb(13 14 18 / 0.9);
+  --glass-line: rgb(13 14 18 / 0.16);
+  color-scheme: light;
+  color: var(--glass-ink);
+}
+.glass-pane-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Without WebGL2: frost, tint and a line of light, and no bending. */
+.glass-pane[data-plain] {
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    inset 1px 1px 0 rgb(255 255 255 / 0.2),
+    0 4px 22px rgb(0 0 0 / 0.26);
+}
+.glass-pane[data-plain] [data-lens-on] {
+  border-radius: var(--glass-lens-radius);
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+.glass-pane[data-plain][data-glass='light'] [data-lens-on] {
+  background: rgb(255 255 255 / 0.6);
+}
+
+/* On a stage the glass is drawn in the scene's own canvas, under everything. */
+.glass-pane {
+  transition: color 0.5s;
+}
+.glass-scene[data-live] .glass-pane {
+  box-shadow: none;
+}
+
+.glass-dock {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+}
+.glass-dock button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.glass-dock button:active svg {
+  scale: 0.88;
+}
+.glass-dock svg {
+  flex: none;
+  transition: scale 0.2s;
+}
+.glass-dock kbd {
+  font: inherit;
+  font-size: 13px;
+  color: var(--glass-ink-soft);
+}
+
+.glass-window {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.glass-window:active {
+  cursor: grabbing;
+}
+.glass-window-size {
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    height 0.5s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.16s;
+}
+.glass-window[data-open] .glass-window-size {
+  opacity: 1;
+  transition-duration: 0.5s, 0.4s;
+  transition-delay: 0s, 0.08s;
+}
+.glass-window-body {
+  padding: 16px;
+}
+.glass-window header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-left: 8px;
+}
+.glass-window h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+.glass-icon-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.glass-icon-button[data-grip] {
+  cursor: inherit;
+}
+
+.glass-command {
+  width: min(560px, 100vw - 24px);
+  max-width: none;
+  max-height: none;
+  margin: 14vh auto auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.glass-command::backdrop {
+  background: none;
+}
+.glass-command .glass-pane {
+  padding: 8px;
+}
+.glass-command input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+}
+.glass-command input::placeholder {
+  color: var(--glass-ink-soft);
+  opacity: 1;
+}
+.glass-command-list {
+  max-height: min(386px, 52vh);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.glass-command-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 44px;
+  padding: 0 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.glass-command small {
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--glass-ink-soft);
+}
+.glass-command-none {
+  margin: 0;
+  padding: 8px 16px 16px;
+}
+
+.glass-button {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 16px;
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.glass-button:hover {
+  border-color: var(--glass-ink-soft);
+}
+.glass-button:active {
+  scale: 0.985;
+}
+
+.glass-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 0 8px;
+}
+.glass-range output {
+  font-variant-numeric: tabular-nums;
+}
+.glass-range input {
+  grid-column: 1 / -1;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background:
+    linear-gradient(var(--glass-ink) 0 0) 0 / calc(10px + (100% - 20px) * var(--at)) 3px no-repeat,
+    linear-gradient(var(--glass-line) 0 0) 0 / 100% 3px no-repeat;
+  cursor: pointer;
+}
+.glass-range input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--glass-ink);
+}
+.glass-range input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--glass-ink);
+}
+
+.glass-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+.glass-switch input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border: 1px solid var(--glass-ink-soft);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.glass-switch input::before {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: 18px;
+  border-radius: 50%;
+  background: var(--glass-ink);
+  transition: translate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.glass-switch input:checked {
+  background: var(--glass-line);
+}
+.glass-switch input:checked::before {
+  translate: 18px;
+}
+
+.glass-pane :is(button, input):focus-visible {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
+}
+.glass-command .glass-pane input {
+  outline: 0;
+}
+
+/* Fingers need more room than a pointer. */
+@media (pointer: coarse) {
+  .glass-icon-button {
+    width: 44px;
+    height: 44px;
+    margin: -4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-pane *,
+  .glass-pane {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,58 @@
+# Neoteric UI
+
+Glass surfaces for React: windows, docks and command palettes that bend what is behind them.
+
+> In development. The first components work, but names and props can still change.
+
+- **Real refraction.** WebGL2 bends the backdrop at the rim and frosts it in the middle. Without WebGL2 you get plain CSS glass.
+- **Readable text.** Each pane measures the colours behind it and adds just enough dark or light, aiming above 4.5:1.
+- **Quiet at rest.** Nothing is drawn while nothing moves.
+- **Keyboard and reduced motion** are supported in every component.
+- **No dependencies** beyond React.
+
+## Run it
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Vite prints the address. `/` is the landing page and `/lab.html` is the glass lab, where you can try your own image.
+
+## Use it
+
+```tsx
+import { GlassScene } from './components/neoteric/glass-scene'
+import { GlassPane } from './components/neoteric/glass-pane'
+import './components/neoteric/glass.css'
+
+const paint = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
+  const sky = ctx.createLinearGradient(0, 0, width, height)
+  sky.addColorStop(0, '#0b1d2a')
+  sky.addColorStop(1, '#d8643a')
+  ctx.fillStyle = sky
+  ctx.fillRect(0, 0, width, height)
+}
+
+export function Example() {
+  return (
+    <GlassScene paint={paint} style={{ padding: 48 }}>
+      <GlassPane style={{ padding: 24 }}>Hello from behind the glass</GlassPane>
+    </GlassScene>
+  )
+}
+```
+
+A web page cannot read the pixels behind an element, so the glass bends a backdrop that the scene owns, not other page content.
+
+## Contributing
+
+Issues and pull requests are welcome. [PLAN.md](PLAN.md) has the roadmap and the reasons behind the main decisions.
+Run `pnpm build` before you open a pull request: it checks the types and builds the site.
+
+## Credits and licence
+
+The material is ported from HyperGlass in [rustyfiles](https://github.com/gelenmedya/rustyfiles), which builds on
+[amazing-glass](https://github.com/tomacco/amazing-glass). Their notices are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+[MIT](LICENSE) © HaikalAkif

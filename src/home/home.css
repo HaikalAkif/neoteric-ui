@@ -1,0 +1,271 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #04070b;
+  font: 500 15px/1.45 'Hanken Grotesk Variable', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.home {
+  /* From the panes to the screen's edge, and from pane to pane. */
+  --edge: 24px;
+  --gap: 16px;
+  /* How tall the dock and the bar at the top are. */
+  --bar: 64px;
+  --head: 48px;
+  --top: max(var(--edge), env(safe-area-inset-top));
+  --right: max(var(--edge), env(safe-area-inset-right));
+  --bottom: max(var(--edge), env(safe-area-inset-bottom));
+  --left: max(var(--edge), env(safe-area-inset-left));
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.home main {
+  display: contents;
+}
+/* The silk shows the name; this one is for those who cannot see it. */
+.home[data-live] h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.about,
+.dock,
+.home > main > .glass-window {
+  animation: come 0.9s 0.5s backwards;
+}
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+.about {
+  position: absolute;
+  top: var(--top);
+  left: 50%;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--edge));
+  padding: 12px 20px;
+  translate: -50%;
+  transition:
+    color 0.5s,
+    opacity 0.2s;
+}
+.about[data-away] {
+  opacity: 0;
+}
+.about strong {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.about p {
+  margin: 0;
+}
+.dock {
+  position: absolute;
+  bottom: var(--bottom);
+  left: 50%;
+  translate: -50%;
+}
+.home .glass-window {
+  position: absolute;
+  --width: 340px;
+  bottom: calc(var(--bottom) + var(--bar) + var(--gap));
+  left: calc(50% - var(--width) / 2);
+  width: var(--width);
+}
+/* Where a screen is too low for all of it, the window scrolls inside. */
+.home .glass-window-size {
+  max-height: calc(100dvh - var(--top) - var(--head) - 2 * var(--gap) - var(--bar) - var(--bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+.clock {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0 8px;
+  font-size: 17px;
+}
+.clock span {
+  font-size: 56px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.day output {
+  display: none;
+}
+
+.disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  touch-action: none;
+  cursor: grab;
+}
+.disc:active {
+  cursor: grabbing;
+}
+.disc .glass-pane {
+  height: 100%;
+}
+.disc:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* Phones held upright: everything takes the width, up to a point. */
+@media (max-width: 760px) {
+  .home {
+    --edge: 12px;
+    --gap: 12px;
+    --bar: 68px;
+    --head: 88px;
+  }
+  .about {
+    display: block;
+    width: min(100% - 2 * var(--edge), 480px);
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .dock {
+    width: min(100% - 2 * var(--edge), 480px);
+    gap: 0;
+    padding: 6px;
+  }
+  .dock button {
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: 56px;
+    padding: 0 4px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .dock kbd {
+    display: none;
+  }
+  .home .glass-window {
+    --width: min(100% - 2 * var(--edge), 480px);
+  }
+  .home .glass-command {
+    margin-top: var(--top);
+  }
+  /* The keyboard takes the lower half. */
+  .home .glass-command-list {
+    max-height: min(386px, 45dvh);
+  }
+}
+
+/* The bar at the top takes a third line here. */
+@media (max-width: 374px) {
+  .home {
+    --head: 108px;
+  }
+}
+
+/* Phones held sideways and other low screens: the dock stands at the left, the window at the right. */
+@media (max-height: 560px) and (min-width: 520px) {
+  .home {
+    --edge: 12px;
+    --gap: 12px;
+    --side: calc(var(--left) + 84px + var(--gap));
+  }
+  .about {
+    display: block;
+    left: var(--side);
+    width: auto;
+    max-width: min(420px, 100% - var(--side) - var(--gap) - 300px - var(--right));
+    padding: 12px 16px;
+    font-size: 14px;
+    translate: none;
+  }
+  .dock {
+    top: 50%;
+    bottom: auto;
+    left: var(--left);
+    flex-direction: column;
+    gap: 0;
+    width: 84px;
+    padding: 6px;
+    translate: 0 -50%;
+  }
+  .dock button {
+    flex: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    height: 56px;
+    padding: 0 4px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .dock kbd {
+    display: none;
+  }
+  .home .glass-window {
+    --width: 300px;
+    top: var(--top);
+    right: var(--right);
+    bottom: auto;
+    left: auto;
+  }
+  .home .glass-window-size {
+    max-height: calc(100dvh - var(--top) - var(--bottom));
+  }
+  .home .glass-command {
+    inset-inline: var(--side) var(--right);
+    width: min(560px, 100vw - var(--side) - var(--right));
+    margin-top: var(--top);
+  }
+  .home .glass-command-list {
+    max-height: calc(100dvh - var(--top) - var(--bottom) - 68px);
+  }
+}
+
+/* No WebGL2: still silk, the name as text, plain panes, and no disc. */
+.home:not([data-live]) {
+  background: linear-gradient(160deg, #04070b, #1d3a47 48%, #0a141b 52%, #16303c);
+}
+.home:not([data-live]) h1 {
+  position: absolute;
+  inset: 30% 0 auto;
+  margin: 0;
+  color: #e3eeee;
+  font-size: 19vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  pointer-events: none;
+}
+.home:not([data-live]) .disc {
+  display: none;
+}
+.home:not([data-live]) .glass-window:not([data-open]) {
+  visibility: hidden;
+}
