@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, useLocation } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 
-import { pages, REPO } from '../../docs/content'
+import { pages, RELEASED, REPO } from '../../docs/content'
 import '../../site/site.css'
 
 export const Route = createFileRoute('/docs')({
@@ -48,7 +48,7 @@ function Shell() {
           Neoteric UI
         </a>
         <a href="/lab">Lab</a>
-        <a href={REPO}>GitHub</a>
+        {RELEASED && <a href={REPO}>GitHub</a>}
       </header>
       <details ref={menu} className="menu">
         <summary>{page?.title ?? 'Docs'}</summary>

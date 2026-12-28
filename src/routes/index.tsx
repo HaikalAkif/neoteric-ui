@@ -1,21 +1,51 @@
 import { ClientOnly, createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense } from 'react'
 
+import { pages, RELEASED, REPO, SITE } from '../docs/content'
 import '../home/home.css'
+import { seo } from '../site/seo'
 
 const Home = lazy(() => import('../home/home'))
+
+const DESCRIPTION = 'Glass surfaces for React that bend what is behind them: a pane, a dock, a command palette and a window. Drawn with WebGL2, with text that stays readable.'
 
 /** For search engines and until the room is ready, which needs a browser. */
 const Words = () => (
   <main className="home-words">
-    <h1>Neoteric UI</h1>
-    <p>Glass components for React, in development.</p>
-    <a href="/docs">Read the docs</a>
+    <h1>Neoteric UI: glass components for React</h1>
+    <p>{DESCRIPTION}</p>
+    <ul>
+      {pages.map((page) => (
+        <li key={page.path}>
+          <a href={page.path}>{page.title}</a>: {page.summary}
+        </li>
+      ))}
+    </ul>
   </main>
 )
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ name: 'theme-color', content: '#04070b' }, { name: 'color-scheme', content: 'dark' }] }),
+  head: () => {
+    const page = seo({
+      path: '/',
+      title: 'Neoteric UI: glass components for React',
+      description: DESCRIPTION,
+      data: [
+        { '@type': 'WebSite', name: 'Neoteric UI', url: `${SITE}/` },
+        {
+          '@type': 'SoftwareSourceCode',
+          name: 'Neoteric UI',
+          description: DESCRIPTION,
+          url: `${SITE}/`,
+          programmingLanguage: 'TypeScript',
+          runtimePlatform: 'React 19',
+          author: { '@type': 'Person', name: 'HaikalAkif', url: 'https://haikalakif.com' },
+          ...(RELEASED ? { codeRepository: REPO, license: 'https://opensource.org/license/mit' } : {}),
+        },
+      ],
+    })
+    return { ...page, meta: [...page.meta, { name: 'theme-color', content: '#04070b' }, { name: 'color-scheme', content: 'dark' }] }
+  },
   component: () => (
     <ClientOnly fallback={<Words />}>
       <Suspense fallback={<Words />}>

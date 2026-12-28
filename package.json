@@ -9,6 +9,7 @@
     "dev": "node scripts/build-ai-files.ts && vite",
     "build": "tsc --noEmit && node scripts/build-ai-files.ts && vite build",
     "preview": "vite preview",
+    "deploy": "pnpm build && wrangler deploy",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
   }
 }

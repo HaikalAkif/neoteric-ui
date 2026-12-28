@@ -1,8 +1,9 @@
 import { createRouter } from '@tanstack/react-router'
 
 import { routeTree } from './routeTree.gen'
+import { Missing } from './site/missing'
 
-export const getRouter = () => createRouter({ routeTree, scrollRestoration: true, defaultPreload: 'intent', defaultNotFoundComponent: () => <p style={{ padding: 24 }}>There is no page here. <a href="/docs">Go to the docs</a></p> })
+export const getRouter = () => createRouter({ routeTree, scrollRestoration: true, defaultPreload: 'intent', defaultNotFoundComponent: Missing })
 
 declare module '@tanstack/react-router' {
   interface Register {

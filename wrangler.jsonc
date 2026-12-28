@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "neoteric-ui",
+  "compatibility_date": "2026-12-28",
+  // Only files: every page is made at build time.
+  "assets": {
+    "directory": "./dist/client",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "neoteric-ui.haikalakif.com", "custom_domain": true }],
+  // One address only, so that search engines see no copies.
+  "workers_dev": false,
+  "preview_urls": false
+}

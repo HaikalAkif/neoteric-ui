@@ -1,0 +1,20 @@
+.missing {
+  padding: 48px 24px;
+  font: 450 16px/1.6 'Hanken Grotesk Variable', sans-serif;
+}
+.missing h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  line-height: 1.1;
+}
+.missing p {
+  margin: 0 0 8px;
+}
+body:has(.missing) {
+  margin: 0;
+  background: #081015;
+  color: #e6efef;
+}
+.missing a {
+  color: #f2946f;
+}

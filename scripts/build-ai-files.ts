@@ -1,8 +1,8 @@
-// Makes public/llms.txt and a Markdown copy of each docs page from src/docs/content.ts.
+// Makes public/llms.txt, sitemap.xml, robots.txt and a Markdown copy of each docs page from src/docs/content.ts.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
-import { addCommand, pages, REPO, type Block, type Page } from '../src/docs/content.ts'
+import { addCommand, pages, RELEASED, REPO, SITE, type Block, type Page } from '../src/docs/content.ts'
 
 const fence = (code: string) => '```tsx\n' + code.trim() + '\n```'
 const cell = (text: string) => text.replaceAll('|', '\\|')
@@ -17,7 +17,7 @@ function block(b: Block): string {
 
 function markdown(page: Page) {
   const parts = [`# ${page.title}`, page.summary]
-  if (page.item) parts.push('## Install', '```sh\n' + addCommand(page.item) + '\n```')
+  if (page.item && RELEASED) parts.push('## Install', '```sh\n' + addCommand(page.item) + '\n```')
   if (page.demo) parts.push('## Example', 'Place it inside a `GlassScene` (see /docs/scenes).', fence(readFileSync(`src/docs/demos/${page.demo}.tsx`, 'utf8')))
   for (const { title, body } of page.sections) parts.push(`## ${title}`, ...body.map(block))
   return parts.join('\n\n') + '\n'
@@ -29,5 +29,9 @@ for (const page of pages) {
   mkdirSync(dirname(`public${file(page)}`), { recursive: true })
   writeFileSync(`public${file(page)}`, markdown(page))
 }
-const group = (name: Page['group']) => [`## ${name}`, pages.filter((p) => p.group === name).map((p) => `- [${p.title}](${file(p)}): ${p.summary}`).join('\n')]
-writeFileSync('public/llms.txt', ['# Neoteric UI', `> Glass surfaces for React that bend a backdrop they are given. Source: ${REPO}`, ...group('Start'), ...group('Components')].join('\n\n') + '\n')
+const group = (name: Page['group']) => [`## ${name}`, pages.filter((p) => p.group === name).map((p) => `- [${p.title}](${SITE}${file(p)}): ${p.summary}`).join('\n')]
+writeFileSync('public/llms.txt', ['# Neoteric UI', `> Glass surfaces for React that bend a backdrop they are given. ${RELEASED ? `Source: ${REPO}` : 'In development, not released yet.'}`, ...group('Start'), ...group('Components')].join('\n\n') + '\n')
+
+const urls = ['/', ...pages.map((p) => p.path), '/lab'].map((path) => `  <url><loc>${SITE}${path}</loc></url>`)
+writeFileSync('public/sitemap.xml', ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>'].join('\n') + '\n')
+writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)

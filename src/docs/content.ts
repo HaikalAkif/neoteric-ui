@@ -12,6 +12,8 @@ export type Page = {
   path: string
   title: string
   summary: string
+  /** The description in search results: up to about 155 characters. */
+  about: string
   group: 'Start' | 'Components'
   /** A file in demos/ to show at the top. */
   demo?: string
@@ -20,6 +22,9 @@ export type Page = {
   sections: { title: string; body: Block[] }[]
 }
 
+export const SITE = 'https://neoteric-ui.haikalakif.com'
+/** Turn on when the repository is public: until then its links and the install commands work for nobody. */
+export const RELEASED: boolean = false
 export const REPO = 'https://github.com/HaikalAkif/neoteric-ui'
 export const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 export const addCommand = (item: string) => `npx shadcn@latest add HaikalAkif/neoteric-ui/${item}`
@@ -48,19 +53,46 @@ export default function Page() {
 const PANE_PROPS = 'It also takes the props of [Glass Pane](/docs/glass-pane), such as `look`, `appearance` and `radius`.'
 const FALLBACK = 'Without WebGL2 the pane is drawn with CSS: blur, tint and a line of light, and no bending. Nothing else changes.'
 
+const INSTALL: Page['sections'] = [
+  {
+    title: 'With shadcn',
+    body: [
+      'In a project that already uses shadcn:',
+      { code: addCommand('glass-dock') },
+      'The files go to `components/neoteric`. The glass engine comes along the first time.',
+    ],
+  },
+  {
+    title: 'Without shadcn',
+    body: [
+      'The components do not need Tailwind or a `components.json`. This copies all of them into any React project:',
+      { code: 'npx degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric' },
+      'The examples import from `@/`. If your project has no such alias, use a relative path instead.',
+    ],
+  },
+]
+
+const LICENCE: Page['sections'][number] = {
+    title: 'Licence',
+    body: [
+      `Neoteric UI is [MIT](${REPO}/blob/main/LICENSE). The glass is ported from other MIT projects, and their notices are in \`engine/THIRD-PARTY-NOTICES.md\`. Keep that file with the engine.`,
+    ],
+  }
+
 export const pages: Page[] = [
   {
     path: '/docs',
     title: 'Introduction',
     summary: 'Glass surfaces for React that bend what is behind them.',
+    about: 'What Neoteric UI is: large glass surfaces for React, drawn with WebGL2, that bend the backdrop at the rim and keep the text on them readable.',
     group: 'Start',
     sections: [
       {
         title: 'What it is',
         body: [
           'Neoteric UI is a small set of large surfaces: a pane, a dock, a command palette and a window. They are clear in the middle and bend the backdrop at the rim, and a lens inside them glides to what is selected.',
-          'You copy the source into your project and own it. The components need React 19 and nothing else.',
-          'It is in development. Names and props can still change.',
+          RELEASED ? 'You copy the source into your project and own it. The components need React 19 and nothing else.' : 'You will copy the source into your project and own it. The components need React 19 and nothing else.',
+          RELEASED ? 'It is in development. Names and props can still change.' : 'It is in development and not released yet. The previews in these docs are live, and names and props can still change.',
         ],
       },
       {
@@ -83,47 +115,29 @@ export const pages: Page[] = [
           },
         ],
       },
-      { title: 'Next', body: ['[Install a component](/docs/installation), or try your own picture in the [glass lab](/lab).'] },
+      { title: 'Next', body: [RELEASED ? '[Install a component](/docs/installation), or try your own picture in the [glass lab](/lab).' : 'Look at the [components](/docs/glass-pane), or try your own picture in the [glass lab](/lab).'] },
     ],
   },
   {
     path: '/docs/installation',
     title: 'Installation',
-    summary: 'One command per component. The files land in your project.',
+    summary: RELEASED ? 'One command per component. The files land in your project.' : 'It opens with the first release. Here is how it will work.',
+    about: 'How Neoteric UI gets into a React project, with or without shadcn and Tailwind, and how to put the first glass pane on a page.',
     group: 'Start',
     sections: [
-      {
-        title: 'With shadcn',
-        body: [
-          'In a project that already uses shadcn:',
-          { code: addCommand('glass-dock') },
-          'The files go to `components/neoteric`. The glass engine comes along the first time.',
-        ],
-      },
-      {
-        title: 'Without shadcn',
-        body: [
-          'The components do not need Tailwind or a `components.json`. This copies all of them into any React project:',
-          { code: 'npx degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric' },
-          'The examples import from `@/`. If your project has no such alias, use a relative path instead.',
-        ],
-      },
+      ...(RELEASED ? INSTALL : [{ title: 'Not released yet', body: ['The source is private while the first set of components is being made. When it opens, one shadcn command will add a component to your project, and one copy command will do the same for projects without shadcn. The components do not need Tailwind.'] }]),
       {
         title: 'First pane',
         body: ['Glass needs a scene around it. The scene paints the backdrop, and every pane inside bends it.', { code: SCENE }],
       },
-      {
-        title: 'Licence',
-        body: [
-          `Neoteric UI is [MIT](${REPO}/blob/main/LICENSE). The glass is ported from other MIT projects, and their notices are in \`engine/THIRD-PARTY-NOTICES.md\`. Keep that file with the engine.`,
-        ],
-      },
+      ...(RELEASED ? [LICENCE] : []),
     ],
   },
   {
     path: '/docs/material',
     title: 'Material',
     summary: 'Four knobs, a dark and a light glass, and text you can read.',
+    about: 'The four knobs of the glass: frost, tint, refraction and saturation. Plus dark and light glass, and how text on it is kept readable.',
     group: 'Start',
     sections: [
       {
@@ -158,6 +172,7 @@ export const pages: Page[] = [
     path: '/docs/scenes',
     title: 'Scenes and stages',
     summary: 'The backdrop that the glass bends: a still one, or a living one.',
+    about: 'Give the glass something to bend: a still backdrop painted on a 2D canvas, or a moving one painted by a WebGL2 shader.',
     group: 'Start',
     sections: [
       {
@@ -195,7 +210,7 @@ export const pages: Page[] = [
             ],
           },
           'Panes on a stage must not overlap: the text of the lower one would show through. In a scene they may.',
-          `There is no short example yet. The [silk on the landing page](${REPO}/blob/main/src/home/silk.ts) is a complete one.`,
+          ...(RELEASED ? [`There is no short example yet. The [silk on the landing page](${REPO}/blob/main/src/home/silk.ts) is a complete one.`] : []),
         ],
       },
     ],
@@ -204,6 +219,7 @@ export const pages: Page[] = [
     path: '/docs/glass-pane',
     title: 'Glass Pane',
     summary: 'The base surface. Everything else is built on it.',
+    about: 'A React glass pane that bends its backdrop at the rim, frosts it in the middle, and adds just enough shade to keep text readable. Live preview and props.',
     group: 'Components',
     demo: 'glass-pane',
     item: 'glass-pane',
@@ -239,6 +255,7 @@ export const pages: Page[] = [
     path: '/docs/glass-dock',
     title: 'Glass Dock',
     summary: 'A row of an app’s main places. A lens rests on the open one.',
+    about: 'A React dock in refracting glass, with a lens that glides to the open place and follows the pointer and the keyboard. Live preview, code and props.',
     group: 'Components',
     demo: 'glass-dock',
     item: 'glass-dock',
@@ -275,6 +292,7 @@ export const pages: Page[] = [
     path: '/docs/glass-command',
     title: 'Glass Command',
     summary: 'A command palette. Type to find an action, Enter to run it.',
+    about: 'A React command palette in refracting glass: type to filter, arrow keys to move, Enter to run. Accessible dialog, live preview, code and props.',
     group: 'Components',
     demo: 'glass-command',
     item: 'glass-command',
@@ -314,6 +332,7 @@ export const pages: Page[] = [
     path: '/docs/glass-window',
     title: 'Glass Window',
     summary: 'A pane with a title that can be moved, and that fits what it holds.',
+    about: 'A movable glass window for React that fits what it holds. Drag it, or move it with the arrow keys. Live preview, code and props.',
     group: 'Components',
     demo: 'glass-window',
     item: 'glass-window',

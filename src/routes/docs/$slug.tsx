@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 
 import { pages } from '../../docs/content'
 import { DocsPage } from '../../site/docs-page'
+import { crumbs, seo } from '../../site/seo'
 
 const find = (slug: string) => pages.find((page) => page.path === `/docs/${slug}`)
 
@@ -11,7 +12,9 @@ export const Route = createFileRoute('/docs/$slug')({
   },
   head: ({ params }) => {
     const page = find(params.slug)
-    return page ? { meta: [{ title: `${page.title}: Neoteric UI` }, { name: 'description', content: page.summary }] } : {}
+    if (!page) return {}
+    const title = page.group === 'Components' ? `${page.title} component for React: Neoteric UI` : `${page.title}: Neoteric UI`
+    return seo({ path: page.path, title, description: page.about, data: [crumbs(['Neoteric UI', '/'], ['Docs', '/docs'], [page.title, page.path])] })
   },
   component: () => <DocsPage path={`/docs/${Route.useParams().slug}`} />,
 })

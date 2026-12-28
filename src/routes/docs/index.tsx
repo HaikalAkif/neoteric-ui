@@ -1,8 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { pages } from '../../docs/content'
 import { DocsPage } from '../../site/docs-page'
+import { crumbs, seo } from '../../site/seo'
 
 export const Route = createFileRoute('/docs/')({
-  head: () => ({ meta: [{ title: 'Introduction: Neoteric UI' }] }),
+  head: () => seo({ path: '/docs', title: 'Docs: Neoteric UI, glass components for React', description: pages[0].about, data: [crumbs(['Neoteric UI', '/'], ['Docs', '/docs'])] }),
   component: () => <DocsPage path="/docs" />,
 })

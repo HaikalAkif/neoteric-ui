@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Fragment, useState, type ReactNode } from 'react'
 
-import { addCommand, pages, slug, type Block } from '../docs/content'
+import { addCommand, pages, RELEASED, slug, type Block } from '../docs/content'
 import { sources } from '../docs/demos'
 
 /** `code` and [links](/docs) in a line of text. */
@@ -114,7 +114,7 @@ export function DocsPage({ path }: { path: string }) {
         <h1>{page.title}</h1>
         <p className="summary">{page.summary}</p>
         {page.demo && <Demo name={page.demo} title={page.title} />}
-        {page.item && (
+        {page.item && RELEASED && (
           <section>
             <h2 id="install">Install</h2>
             <Code>{addCommand(page.item)}</Code>
@@ -137,7 +137,7 @@ export function DocsPage({ path }: { path: string }) {
       <nav className="on-page" aria-label="On this page">
         <h2>On this page</h2>
         <ul>
-          {[...(page.item ? ['Install'] : []), ...page.sections.map((s) => s.title)].map((title) => (
+          {[...(page.item && RELEASED ? ['Install'] : []), ...page.sections.map((s) => s.title)].map((title) => (
             <li key={title}><a href={`#${slug(title)}`}>{title}</a></li>
           ))}
         </ul>

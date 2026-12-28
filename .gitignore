@@ -6,4 +6,7 @@ dist
 
 # Made by scripts/build-ai-files.ts
 public/llms.txt
+public/sitemap.xml
+public/robots.txt
 public/docs
+.wrangler

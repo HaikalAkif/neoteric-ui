@@ -7,6 +7,7 @@ import { GlassDock } from '../components/neoteric/glass-dock'
 import { GlassPane } from '../components/neoteric/glass-pane'
 import { GlassStage } from '../components/neoteric/glass-stage'
 import { GlassWindow } from '../components/neoteric/glass-window'
+import { RELEASED, REPO } from '../docs/content'
 import './home.css'
 import { Room } from './room'
 import { isDay, nameOf } from './silk'
@@ -158,7 +159,7 @@ export default function Home() {
       { id: 'sound', label: sound ? 'Turn sound off' : 'Turn sound on', group: 'Room', words: 'audio mute', run: () => setSoundOn(!sound) },
       { id: 'lab', label: 'Go to the glass lab', group: 'Page', words: 'prototype test wallpaper image', run: () => location.assign('/lab') },
       { id: 'docs', label: 'Read the docs', group: 'Page', words: 'install components help', run: () => location.assign('/docs') },
-      { id: 'code', label: 'See the code on GitHub', group: 'Page', words: 'source repository', run: () => location.assign('https://github.com/HaikalAkif/neoteric-ui') },
+      ...(RELEASED ? [{ id: 'code', label: 'See the code on GitHub', group: 'Page', words: 'source repository', run: () => location.assign(REPO) }] : []),
     ],
     [goTo, show, playing, sound],
   )
@@ -174,7 +175,9 @@ export default function Home() {
       }}
     >
       <main>
-        <h1>Neoteric</h1>
+        <h1>
+          Neoteric<span className="unseen"> UI: glass components for React</span>
+        </h1>
         <GlassPane {...glass} radius={20} className="about" present={!searching} data-away={searching ? '' : undefined}>
           <strong>Neoteric UI</strong>
           <a href="/docs">Docs</a>
