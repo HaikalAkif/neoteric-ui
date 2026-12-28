@@ -121,25 +121,27 @@ function Shell() {
       <a className="skip" href="#content">
         Skip to the content
       </a>
-      <header className="site-top">
-        {/* Plain links: the landing page and the lab bring their own styles. */}
-        <a className="brand" href="/">
-          Neoteric UI
-        </a>
-        <Link className="wide" to="/docs">Docs</Link>
-        <Link className="wide" to="/changelog">Changelog</Link>
-        <a className="wide" href="/lab">Lab</a>
-        {RELEASED && <a href={REPO}>GitHub</a>}
-        <ThemeButton />
-      </header>
-      <details ref={menu} className="menu">
-        <summary>{page?.title ?? 'Docs'}</summary>
-        <Nav />
-      </details>
-      <aside>
-        <Nav />
-      </aside>
-      <Outlet />
+      <div className="frame">
+        <header className="site-top">
+          {/* Plain links: the landing page and the lab bring their own styles. */}
+          <a className="brand" href="/">
+            Neoteric UI
+          </a>
+          <Link className="wide" to="/docs">Docs</Link>
+          <Link className="wide" to="/changelog">Changelog</Link>
+          <a className="wide" href="/lab">Lab</a>
+          {RELEASED && <a href={REPO}>GitHub</a>}
+          <ThemeButton />
+        </header>
+        <details ref={menu} className="menu">
+          <summary>{page?.title ?? 'Docs'}</summary>
+          <Nav />
+        </details>
+        <aside>
+          <Nav />
+        </aside>
+        <Outlet />
+      </div>
       <Foot />
     </div>
   )

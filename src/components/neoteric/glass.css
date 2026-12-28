@@ -234,6 +234,7 @@
 }
 
 .glass-range {
+  text-align: start;
   display: grid;
   grid-template-columns: 1fr auto;
 }
