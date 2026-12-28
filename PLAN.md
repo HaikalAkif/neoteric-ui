@@ -151,23 +151,12 @@ visual identity, not a copy of theirs.
 | **0.3 Forms and desktop** (built) | Input, Select, Popover, Tooltip, Sidebar |
 | **0.4 Showpieces and the rest of the forms** (built) | Player, Controls, Notifications, Switcher; Drawer, Accordion, Breadcrumbs, Pagination, Textarea, Combobox, Checkbox, Radio, Segmented, Stepper, Calendar, Alert, Progress, Badge |
 | **0.5 The hard ones** (built) | Hold, Reel, Date Reel, Kanban |
+| **0.6 Glass that magnifies, and data** (built) | Loupe, Compare, Deck; Table, Tree, Sortable, Timeline; Slide, Code, Range, Dial, Color, Drop; Split |
 
-The components come in five kinds: Surfaces, Navigation, Forms, Feedback and Showpieces. `KINDS` in
+The components come in six kinds: Surfaces, Navigation, Forms, Data, Feedback and Showpieces. `KINDS` in
 `src/docs/content.ts` names them, and the sidebar, the gallery, llms.txt and the registry follow it.
 
-**Ideas for later**, the hardest and most worth it first:
-
-| Component | What it is | What is hard |
-|---|---|---|
-| Loupe | A round lens to drag over a picture, which really magnifies it | A second way of drawing in the engine |
-| Slide to confirm | A knob of glass to push to the end of its track | The glass stretching with the knob |
-| Card deck | Cards to flick away, with the next one behind | Throwing by speed, and an undo |
-| Sortable list | Rows to reorder. It can share the dragging of Kanban | Long lists that scroll |
-| Dial | A knob to turn, for volume or a timer | Turning by hand past the top |
-| Compare | Two pictures and a glass handle between them | Clear glass over a moving edge |
-| Colour picker | An area, a hue line and a field | Colours that screens cannot show |
-| Timeline | A day of events to drag and stretch | Events that overlap |
-| Code input, Range slider, Resizable split, File drop, Tree, Data table | Everyday parts that are still missing | Less, but each needs its keys and names |
+Ideas for later: a carousel, a mind map, a chart, a chat, and a tour through a page.
 
 ## 9. Build order
 

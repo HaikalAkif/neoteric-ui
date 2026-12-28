@@ -833,6 +833,308 @@
         }
       ],
       "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-split",
+      "type": "registry:component",
+      "title": "Glass Split",
+      "description": "Two panes that share their room, with a handle to move the border.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-split.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-split.tsx"
+        }
+      ],
+      "categories": [
+        "surfaces"
+      ]
+    },
+    {
+      "name": "glass-slide",
+      "type": "registry:component",
+      "title": "Glass Slide",
+      "description": "A knob of glass to push to the end of its track. Let go before that, and it glides back.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-slide.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-slide.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-code",
+      "type": "registry:component",
+      "title": "Glass Code",
+      "description": "A code from a message, one sign to a cell. The lens is the cursor.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-code.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-code.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-range",
+      "type": "registry:component",
+      "title": "Glass Range",
+      "description": "From one value to another on a line, for use inside a pane.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-range.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-range.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-dial",
+      "type": "registry:component",
+      "title": "Glass Dial",
+      "description": "A knob to turn. The lens is its notch, and it stops at both ends.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-dial.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-dial.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-color",
+      "type": "registry:component",
+      "title": "Glass Color",
+      "description": "A colour from an area, a line of hues, or its own code.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-color.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-color.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-drop",
+      "type": "registry:component",
+      "title": "Glass Drop",
+      "description": "A place to drop files on, or to press and choose them.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-drop.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-drop.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-table",
+      "type": "registry:component",
+      "title": "Glass Table",
+      "description": "Rows and columns. A press on a heading puts the rows in order.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-table.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-table.tsx"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-tree",
+      "type": "registry:component",
+      "title": "Glass Tree",
+      "description": "Things inside things. The lens rests on the chosen one.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-tree.tsx"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-sortable",
+      "type": "registry:component",
+      "title": "Glass Sortable",
+      "description": "Rows to put in order. The lens carries the lifted one, and the others make room.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-sortable.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-sortable.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-lift.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-lift.ts"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-timeline",
+      "type": "registry:component",
+      "title": "Glass Timeline",
+      "description": "A day of events. Drag one to another time, or stretch it from its lower edge.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-timeline.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-timeline.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-lift.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-lift.ts"
+        }
+      ],
+      "categories": [
+        "data"
+      ]
+    },
+    {
+      "name": "glass-loupe",
+      "type": "registry:component",
+      "title": "Glass Loupe",
+      "description": "A round lens to drag over a picture. The glass itself magnifies it.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-loupe.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-loupe.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-picture.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-picture.ts"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
+    },
+    {
+      "name": "glass-compare",
+      "type": "registry:component",
+      "title": "Glass Compare",
+      "description": "Two pictures and a handle of clear glass between them, which bends the seam.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane",
+        "HaikalAkif/neoteric-ui/glass-badge"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-compare.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-compare.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-picture.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-picture.ts"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
+    },
+    {
+      "name": "glass-deck",
+      "type": "registry:component",
+      "title": "Glass Deck",
+      "description": "A pile of cards to decide on. A card goes where it is thrown, and can be called back.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane",
+        "HaikalAkif/neoteric-ui/glass-button"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-deck.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-deck.tsx"
+        }
+      ],
+      "categories": [
         "showpieces"
       ]
     }

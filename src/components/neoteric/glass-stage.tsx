@@ -4,7 +4,7 @@ import { createContext, useContext, useLayoutEffect, useRef, useState, type Comp
 
 import { Stage, type LiveBackdrop } from './engine/stage'
 
-const StageContext = createContext<Stage | null>(null)
+export const StageContext = createContext<Stage | null>(null)
 /** The stage around a component; null without one, before it is ready, and where there is no WebGL2. */
 export const useStage = () => useContext(StageContext)
 

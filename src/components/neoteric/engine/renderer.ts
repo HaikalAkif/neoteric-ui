@@ -152,10 +152,13 @@ export class Scene {
   version = 0
   private readonly canvas: HTMLCanvasElement
   private paint: Paint
+  /** How many times finer than the page the backdrop is painted, for glass that magnifies it. */
+  private readonly detail: number
 
-  constructor(canvas: HTMLCanvasElement, paint: Paint) {
+  constructor(canvas: HTMLCanvasElement, paint: Paint, detail = 1) {
     this.canvas = canvas
     this.paint = paint
+    this.detail = detail
     scenes.add(this)
   }
 
@@ -201,7 +204,7 @@ export class Scene {
     this.stale = false
     this.width = width
     this.height = height
-    this.scale = Math.min(pixelRatio(), MAX_TEXTURE / Math.max(width, height))
+    this.scale = Math.min(pixelRatio() * this.detail, MAX_TEXTURE / Math.max(width, height))
     const w = Math.round(width * this.scale)
     const h = Math.round(height * this.scale)
     const { canvas } = this
