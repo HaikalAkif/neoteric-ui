@@ -6,7 +6,7 @@ Glass components for React that bend what is behind them. Real refraction in Web
 
 [![A glass disc bending folds of silk behind the word Neoteric](public/og.jpg)](https://neoteric-ui.haikalakif.com)
 
-> Version 0.4. The components work, but names and props can still change.
+> Version 0.5. The components work, but names and props can still change.
 
 ## Install
 
@@ -55,7 +55,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 
 ## The set
 
-34 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
+38 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
 
 ### Surfaces
 
@@ -86,6 +86,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | Component | What it is |
 |---|---|
 | [Glass Button](https://neoteric-ui.haikalakif.com/docs/glass-button) | A button that lights up under the pointer. |
+| [Glass Hold](https://neoteric-ui.haikalakif.com/docs/glass-hold) | A button to hold down. The colour fills it on the way, and drains when it is let go. |
 | [Glass Input](https://neoteric-ui.haikalakif.com/docs/glass-input) | A line of text to fill in, with room for help and for what is wrong. |
 | [Glass Textarea](https://neoteric-ui.haikalakif.com/docs/glass-textarea) | Several lines of text. It grows with what is written. |
 | [Glass Select](https://neoteric-ui.haikalakif.com/docs/glass-select) | One choice from a list. The lens marks the option that Enter would take. |
@@ -97,6 +98,8 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Slider](https://neoteric-ui.haikalakif.com/docs/glass-slider) | A value on a line, for use inside a pane. |
 | [Glass Stepper](https://neoteric-ui.haikalakif.com/docs/glass-stepper) | A small number with less and more, for use inside a pane. |
 | [Glass Calendar](https://neoteric-ui.haikalakif.com/docs/glass-calendar) | One day from a month. The lens rests on the chosen day. |
+| [Glass Reel](https://neoteric-ui.haikalakif.com/docs/glass-reel) | Wheels to flick and drag. They turn under one lens and land on a row. |
+| [Glass Date Reel](https://neoteric-ui.haikalakif.com/docs/glass-date-reel) | A date, a time or both, turned in on wheels. |
 
 ### Feedback
 
@@ -111,6 +114,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 
 | Component | What it is |
 |---|---|
+| [Glass Kanban](https://neoteric-ui.haikalakif.com/docs/glass-kanban) | Cards in columns. Drag one, and the lens shows where it will land. |
 | [Glass Player](https://neoteric-ui.haikalakif.com/docs/glass-player) | What is playing, with its line and its buttons. |
 | [Glass Controls](https://neoteric-ui.haikalakif.com/docs/glass-controls) | A control centre: switches with icons, and levels under them. |
 | [Glass Notifications](https://neoteric-ui.haikalakif.com/docs/glass-notifications) | A pile that opens into a list. Drag one aside to dismiss it. |

@@ -1736,8 +1736,283 @@ button.glass-note-body {
   }
 }
 
+/* Held down to the end: the fill is a second face with its ink turned inside out, uncovered from the start of the line. */
+.glass-hold {
+  position: relative;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.glass-button.glass-hold {
+  padding: 0;
+  overflow: hidden;
+}
+.glass-button.glass-hold:active {
+  scale: none;
+}
+.glass-hold-text {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  white-space: nowrap;
+}
+.glass-hold-text > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.glass-hold-text > [data-off] {
+  opacity: 0;
+  translate: 0 6px;
+}
+.glass-hold-fill {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  border-radius: inherit;
+  background: var(--glass-ink);
+  color: light-dark(#fff, #0d0e12);
+  clip-path: inset(0 calc(100% - var(--at, 0) * 100%) 0 0 round calc(var(--glass-radius) * 0.5));
+}
+.glass-hold[data-danger] .glass-hold-fill {
+  background: #cf2430;
+  color: #fff;
+}
+
+/* Wheels under one lens. */
+.glass-reel {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 12px;
+}
+.glass-reel-band {
+  position: absolute;
+  inset: calc(50% - 20px) 8px auto;
+  height: 40px;
+}
+.glass-reel[data-inside] {
+  margin-inline: auto;
+}
+.glass-reel[data-inside] .glass-reel-band {
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+}
+.glass-wheel {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 208px;
+  overflow: hidden;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: grab;
+  perspective: 640px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.glass-wheel:active {
+  cursor: grabbing;
+}
+.glass-wheel:focus-visible {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: -6px;
+}
+/* Holds the wheel as wide as its longest word, with room around it that goes first where space is short. */
+.glass-wheel-room {
+  display: block;
+  padding: 0 14px;
+  height: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.glass-wheel-drum {
+  position: absolute;
+  inset: calc(50% - 20px) 0 auto;
+  height: 40px;
+  transform: translateZ(-103px);
+  transform-style: preserve-3d;
+}
+.glass-wheel-drum span {
+  position: absolute;
+  inset: 0;
+  line-height: 40px;
+  white-space: nowrap;
+  backface-visibility: hidden;
+}
+
+/* Cards in columns. */
+.glass-kanban {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  width: 100%;
+  min-width: 0;
+}
+.glass-kanban-board {
+  display: grid;
+  box-sizing: border-box;
+  grid-auto-columns: minmax(min(220px, 74vw), 1fr);
+  grid-auto-flow: column;
+  gap: 12px;
+  overflow-x: auto;
+  /* Room for the shadows, which a scrolling box cuts off. */
+  margin: -12px -12px -28px;
+  padding: 12px 12px 28px;
+  scrollbar-width: none;
+}
+.glass-kanban-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px;
+}
+.glass-kanban-column header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+  padding: 0 6px 0 10px;
+}
+.glass-kanban-column h3 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.glass-kanban-column header > span {
+  min-width: 24px;
+  color: var(--glass-ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.glass-kanban-here {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--glass-ink);
+  color: light-dark(#fff, #0d0e12);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.glass-kanban-list {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 64px;
+  max-height: var(--glass-kanban-height, none);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border-radius: 14px;
+  list-style: none;
+  scrollbar-width: none;
+}
+.glass-kanban-list > li {
+  flex: none;
+  margin: 0;
+}
+.glass-kanban-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 4px 10px 12px;
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.glass-kanban-card:hover {
+  border-color: var(--glass-ink-soft);
+}
+.glass-kanban-card > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.glass-kanban-card strong {
+  display: block;
+  font-weight: 650;
+}
+.glass-kanban-card div > span {
+  color: var(--glass-ink-soft);
+  font-size: 13px;
+}
+.glass-kanban-card[data-away] {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+}
+.glass-kanban-card[data-lens-on] {
+  border-color: transparent;
+}
+.glass-kanban-grip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--glass-ink-soft);
+  cursor: inherit;
+}
+.glass-kanban-grip:focus-visible {
+  outline-offset: -2px !important;
+}
+.glass-kanban-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  border-color: transparent;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.42);
+  pointer-events: none;
+}
+.glass-kanban[data-lifted='hand'],
+.glass-kanban[data-lifted='hand'] * {
+  cursor: grabbing;
+}
+
 /* Fingers need more room than a pointer. */
 @media (pointer: coarse) {
+  .glass-kanban-grip {
+    width: 44px;
+    height: 44px;
+    margin: -12px -4px -12px 0;
+  }
+  .glass-kanban-here {
+    height: 36px;
+  }
   .glass-toast-action {
     height: 44px;
   }

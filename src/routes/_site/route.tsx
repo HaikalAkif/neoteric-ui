@@ -1,8 +1,8 @@
 import '@fontsource-variable/jetbrains-mono'
 import 'lenis/dist/lenis.css'
-import { createFileRoute, Link, Outlet, useLocation } from '@tanstack/react-router'
+import { createFileRoute, Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router'
 import Lenis from 'lenis'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type MouseEvent } from 'react'
 
 import { pages, RELEASED, REPO } from '../../docs/content'
 import { Nav } from '../../site/nav'
@@ -76,6 +76,7 @@ function Shell() {
   const menu = useRef<HTMLDetailsElement>(null)
   const scroll = useRef<Lenis>(null)
   const { pathname } = useLocation()
+  const go = useNavigate()
   useEffect(() => {
     if (menu.current) menu.current.open = false
     // A glide that is still running would carry the new page down with it.
@@ -84,16 +85,32 @@ function Shell() {
   }, [pathname])
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true })
+    const lenis = new Lenis({ autoRaf: true, allowNestedScroll: true })
     scroll.current = lenis
     return () => {
       scroll.current = null
       lenis.destroy()
     }
   }, [])
+  /** Glides to a section. Left to itself the browser jumps there first, and the glide would start with a flash. */
+  const onClick = (e: MouseEvent) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
+    if (!link || !scroll.current || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const id = link.hash.slice(1)
+    const target = document.getElementById(id)
+    if (!target && id !== 'top') return
+    e.preventDefault()
+    scroll.current.scrollTo(target ?? 0)
+    void go({ to: '.', hash: target ? id : '', hashScrollIntoView: false, resetScroll: false })
+    // The keyboard goes on from there too.
+    if (target) {
+      target.tabIndex = -1
+      target.focus({ preventScroll: true })
+    }
+  }
   const page = pages.find((p) => p.path === pathname.replace(/\/$/, ''))
   return (
-    <div className="site">
+    <div className="site" onClick={onClick}>
       <a className="skip" href="#content">
         Skip to the content
       </a>

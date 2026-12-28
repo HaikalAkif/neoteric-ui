@@ -755,6 +755,86 @@
       "categories": [
         "showpieces"
       ]
+    },
+    {
+      "name": "glass-hold",
+      "type": "registry:component",
+      "title": "Glass Hold",
+      "description": "A button to hold down. The colour fills it on the way, and drains when it is let go.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-hold.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-hold.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-reel",
+      "type": "registry:component",
+      "title": "Glass Reel",
+      "description": "Wheels to flick and drag. They turn under one lens and land on a row.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-reel.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-reel.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-date-reel",
+      "type": "registry:component",
+      "title": "Glass Date Reel",
+      "description": "A date, a time or both, turned in on wheels.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-reel"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-date-reel.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-date-reel.tsx"
+        }
+      ],
+      "categories": [
+        "forms"
+      ]
+    },
+    {
+      "name": "glass-kanban",
+      "type": "registry:component",
+      "title": "Glass Kanban",
+      "description": "Cards in columns. Drag one, and the lens shows where it will land.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-kanban.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-kanban.tsx"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
     }
   ]
 }
