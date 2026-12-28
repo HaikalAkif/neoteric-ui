@@ -1,3 +1,5 @@
+'use client'
+
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from 'react'
 
 import { Scene, schedule, type Paint } from './engine/renderer'

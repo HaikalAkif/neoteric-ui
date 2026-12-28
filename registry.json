@@ -1,0 +1,138 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "neoteric-ui",
+  "homepage": "https://github.com/HaikalAkif/neoteric-ui",
+  "items": [
+    {
+      "name": "glass-pane",
+      "type": "registry:component",
+      "title": "Glass Pane",
+      "description": "The base surface, its scene and stage, and the glass engine.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-pane.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-pane.tsx"
+        },
+        {
+          "path": "src/components/neoteric/glass-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-scene.tsx"
+        },
+        {
+          "path": "src/components/neoteric/glass-stage.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-stage.tsx"
+        },
+        {
+          "path": "src/components/neoteric/glass.css",
+          "type": "registry:file",
+          "target": "@components/neoteric/glass.css"
+        },
+        {
+          "path": "src/components/neoteric/engine/contrast.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/contrast.ts"
+        },
+        {
+          "path": "src/components/neoteric/engine/gl.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/gl.ts"
+        },
+        {
+          "path": "src/components/neoteric/engine/look.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/look.ts"
+        },
+        {
+          "path": "src/components/neoteric/engine/pane.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/pane.ts"
+        },
+        {
+          "path": "src/components/neoteric/engine/renderer.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/renderer.ts"
+        },
+        {
+          "path": "src/components/neoteric/engine/shaders.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/shaders.ts"
+        },
+        {
+          "path": "src/components/neoteric/engine/spring.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/spring.ts"
+        },
+        {
+          "path": "src/components/neoteric/engine/stage.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/stage.ts"
+        },
+        {
+          "path": "THIRD-PARTY-NOTICES.md",
+          "type": "registry:file",
+          "target": "@components/neoteric/engine/THIRD-PARTY-NOTICES.md"
+        }
+      ]
+    },
+    {
+      "name": "glass-dock",
+      "type": "registry:component",
+      "title": "Glass Dock",
+      "description": "A row of an app's main places, with a lens that follows the pointer and the keyboard.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-dock.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-dock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-command",
+      "type": "registry:component",
+      "title": "Glass Command",
+      "description": "A command palette: type to find an action, Enter to run it.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-command.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-window",
+      "type": "registry:component",
+      "title": "Glass Window",
+      "description": "A pane with a title that can be moved about and fits what it holds.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-window.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-window.tsx"
+        },
+        {
+          "path": "src/components/neoteric/use-drag.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/use-drag.ts"
+        }
+      ]
+    }
+  ]
+}

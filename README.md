@@ -24,7 +24,6 @@ Vite prints the address. `/` is the landing page and `/lab.html` is the glass la
 ```tsx
 import { GlassScene } from './components/neoteric/glass-scene'
 import { GlassPane } from './components/neoteric/glass-pane'
-import './components/neoteric/glass.css'
 
 const paint = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
   const sky = ctx.createLinearGradient(0, 0, width, height)

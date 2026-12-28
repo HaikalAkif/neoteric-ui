@@ -7,7 +7,6 @@ import { DEFAULT_LOOK, type Appearance, type Look } from '../components/neoteric
 import { schedule, stats, type Paint } from '../components/neoteric/engine/renderer'
 import { GlassPane, type GlassPaneProps } from '../components/neoteric/glass-pane'
 import { GlassScene } from '../components/neoteric/glass-scene'
-import '../components/neoteric/glass.css'
 import './prototype.css'
 import { useDrag } from '../components/neoteric/use-drag'
 import { folds, photo, ribbons, testCard } from './wallpapers'

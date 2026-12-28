@@ -1,3 +1,5 @@
+'use client'
+
 import { useCallback, useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react'
 
 const MARGIN = 12

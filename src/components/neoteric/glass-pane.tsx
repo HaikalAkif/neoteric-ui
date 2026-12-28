@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type CSSProperties } from 'react'
 
 import type { Reading } from './engine/contrast'
@@ -7,6 +9,7 @@ import { canDraw, onCanDraw, Pane, schedule } from './engine/renderer'
 import { StagePane } from './engine/stage'
 import { useScene } from './glass-scene'
 import { useStage } from './glass-stage'
+import './glass.css'
 
 export type GlassPaneProps = ComponentProps<'div'> & {
   look?: Look

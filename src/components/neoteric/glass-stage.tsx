@@ -1,3 +1,5 @@
+'use client'
+
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ComponentProps } from 'react'
 
 import { Stage, type LiveBackdrop } from './engine/stage'
