@@ -516,6 +516,37 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-stack',
+    title: 'Glass Stack',
+    badge: 'New',
+    summary: 'Cards in a pile that opens into a list, and closes again.',
+    about: 'An expandable card stack for React: a pile that spreads into a list, with cards of any height, one button and full keyboard support. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-stack',
+    item: 'glass-stack',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A few things that belong together, such as trips, orders or messages.'] }, 'Not for tickets or bank cards that come out one at a time. Use a [wallet](/docs/glass-wallet).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'On the button that opens it. Required.'],
+              ['items', '{ id: string, … }[]', 'The first one lies on top. Required.'],
+              ['children', '(item) => ReactNode', 'What a card shows. Cards may be of different heights. Required.'],
+              ['open', 'boolean', 'Whether it is open. Leave it out, and it keeps that itself.'],
+              ['start', 'boolean', 'Whether it is open at first. Off by default.'],
+              ['onOpen', '(open: boolean) => void', 'Runs when it opens or closes.'],
+            ],
+          },
+          'It also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On the button: opens or closes it.'], ['Tab', 'Goes through the cards when it is open.'], ['Escape', 'Closes it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-split',
     title: 'Glass Split',
     summary: 'Two panes that share their room, with a handle to move the border.',
@@ -744,7 +775,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
     title: 'Glass Search',
     badge: 'New',
     summary: 'A round button that opens into a search field, and closes when it is left empty.',
-    about: 'An expanding search field for React: a glass button that grows into an input, with clear, Escape and form submit. Live preview, code and props.',
+    about: 'An expandable search field for React: a glass button that grows into an input, with clear, Escape and form submit. Live preview, code and props.',
     group: 'Navigation',
     demo: 'glass-search',
     item: 'glass-search',
@@ -2479,6 +2510,22 @@ return (
     about: 'Every version of Neoteric UI: new glass components for React, improvements and fixes, with dates.',
     group: 'More',
     sections: [
+      {
+        title: 'Version 0.7.1',
+        body: [
+          '28 December 2026. A pile that opens, seven backdrops, and a site made with its own parts.',
+          {
+            changes: [
+              ['New', '[Stack](/docs/glass-stack), cards in a pile that opens into a list.'],
+              ['New', 'Seven backdrops for the previews and the [gallery](/gallery), drawn in code: silk, contours, a drafting board, tiles, lights, dunes and rings. Each component starts on one of them, and you can change it.'],
+              ['Improved', 'A preview has a switch with Desktop and Phone, so the way back is always in sight. The page of its own opens in a new tab.'],
+              ['Improved', 'The list of sections is a thread with a glass bead on it. The bead follows you as you read.'],
+              ['Improved', 'The controls of the docs are made with [Segmented](/docs/glass-segmented), [Action](/docs/glass-action) and [Pane](/docs/glass-pane).'],
+              ['Improved', 'The site has a new icon, and its pages say in their titles what people look for.'],
+            ],
+          },
+        ],
+      },
       {
         title: 'Version 0.7.0',
         body: [

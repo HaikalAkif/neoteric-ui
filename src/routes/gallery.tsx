@@ -8,7 +8,8 @@ import { GlassScene } from '@/components/neoteric/glass-scene'
 
 import { addCommand, KINDS, pages, RELEASED, type Kind } from '../docs/content'
 import { demos } from '../docs/demos'
-import { dawn, dusk } from '../lab/wallpapers'
+import { BACKDROPS, type Backdrop } from '../site/backdrops'
+import { BackdropPicker } from '../site/demo-bar'
 import { find } from '../site/find'
 import '../site/gallery.css'
 import { crumbs, seo } from '../site/seo'
@@ -20,7 +21,7 @@ const parts = Object.fromEntries(shown.map((page) => [page.demo, lazy(demos[page
 /** Every component on one backdrop that stands still, so the glass bends it as the page scrolls. */
 export const Route = createFileRoute('/gallery')({
   head: () => {
-    const about = seo({ path: '/gallery', title: 'Gallery: glass components for React, live', description: 'Every Neoteric UI component live on one page: docks, windows, dialogs, menus, forms and more, with install commands to copy.', data: [crumbs(['Neoteric UI', '/'], ['Gallery', '/gallery'])] })
+    const about = seo({ path: '/gallery', title: 'Liquid glass React components, live: Neoteric UI gallery', description: 'Every Neoteric UI component live on one page: docks, windows, dialogs, menus, forms and more, with install commands to copy.', data: [crumbs(['Neoteric UI', '/'], ['Gallery', '/gallery'])] })
     return { ...about, meta: [...about.meta, { name: 'color-scheme', content: 'light dark' }], scripts: [...about.scripts, { children: READ_THEME }] }
   },
   component: Gallery,
@@ -47,10 +48,11 @@ function CopyInstall({ item }: { item: string }) {
 function Gallery() {
   const theme = useTheme()
   const [query, setQuery] = useState('')
+  const [backdrop, setBackdrop] = useState<Backdrop>('dunes')
   const kinds = find(query, shown)
   const all = find('', shown)
   return (
-    <GlassScene paint={theme === 'dark' ? dusk : dawn} appearance={theme} className="gallery">
+    <GlassScene paint={BACKDROPS[backdrop][theme]} appearance={theme} className="gallery">
       <GlassPane as="header" radius={24} className="gallery-top">
         <h1>Gallery</h1>
         <p>All {shown.length} components, live. Scroll, and watch the edges bend.</p>
@@ -58,6 +60,9 @@ function Gallery() {
           <a href="/">Neoteric UI</a>
           <a href="/docs">Read the docs</a>
         </nav>
+        <ClientOnly fallback={<div className="backdrops-room" />}>
+          <BackdropPicker value={backdrop} onChange={setBackdrop} />
+        </ClientOnly>
         <div className="gallery-find">
           <GlassInput label="Find a component" type="search" placeholder="Such as “menu” or “forms”" value={query} onChange={(e) => setQuery(e.target.value)} />
           <nav aria-label="Kinds" className="gallery-kinds">

@@ -1,10 +1,10 @@
 import { ClientOnly, createFileRoute, notFound } from '@tanstack/react-router'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useSyncExternalStore } from 'react'
 
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
 import { demos } from '../docs/demos'
-import { dawn, dusk } from '../lab/wallpapers'
+import { BACKDROPS, backdropOf, isBackdrop } from '../site/backdrops'
 import '../site/preview.css'
 import { READ_THEME, useTheme } from '../site/theme'
 
@@ -19,13 +19,21 @@ export const Route = createFileRoute('/preview/$name')({
   component: Preview,
 })
 
+const onHash = (changed: () => void) => {
+  addEventListener('hashchange', changed)
+  return () => removeEventListener('hashchange', changed)
+}
+
 function Preview() {
-  const Demo = parts[Route.useParams().name]
+  const { name } = Route.useParams()
+  const Demo = parts[name]
+  // The page around the frame names another backdrop after the `#`.
+  const asked = useSyncExternalStore(onHash, () => location.hash.slice(1), () => '')
   const theme = useTheme()
   return (
     <ClientOnly>
       <Suspense>
-        <GlassScene paint={theme === 'dark' ? dusk : dawn} appearance={theme} className="preview">
+        <GlassScene paint={BACKDROPS[isBackdrop(asked) ? asked : backdropOf(name)][theme]} appearance={theme} className="preview">
           <Demo />
         </GlassScene>
       </Suspense>

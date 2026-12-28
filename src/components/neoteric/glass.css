@@ -4438,6 +4438,68 @@ button.glass-note-body {
   opacity: 1;
 }
 
+/* A pile that opens into a list. */
+.glass-stack {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.glass-stack > .glass-press small {
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  background: var(--glass-line);
+  font-size: 14px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.glass-stack > .glass-press svg {
+  transition: rotate 0.3s;
+}
+.glass-stack[data-open] > .glass-press svg {
+  rotate: 180deg;
+}
+.glass-stack > ul {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.glass-stack li {
+  margin: 0;
+}
+.glass-stack[data-ready] li {
+  position: absolute;
+  top: 0;
+}
+.glass-stack[data-ready]:not([data-open]) li:first-child {
+  cursor: pointer;
+}
+.glass-stack[data-ready] :is(ul, li) {
+  transition-duration: 0.5s;
+  transition-property: height, left, right, translate, opacity;
+  transition-timing-function: cubic-bezier(0.25, 1, 0.35, 1);
+}
+.glass-stack-card {
+  height: 100%;
+  overflow: hidden;
+  text-align: start;
+}
+.glass-stack-body {
+  width: var(--full);
+  padding: 16px 20px;
+  transition: opacity 0.25s;
+}
+.glass-stack:not([data-ready]) .glass-stack-body {
+  width: auto;
+}
+.glass-stack [data-under] .glass-stack-body {
+  opacity: 0;
+}
+
 /* Fingers need more room than a pointer. */
 @media (pointer: coarse) {
   .glass-chip {
@@ -4514,8 +4576,9 @@ button.glass-note-body {
   .glass-span {
     --stretch: 0 !important;
   }
+  .glass-stack :is(ul, li),
   .glass-wallet > li {
-    transition: none;
+    transition: none !important;
   }
   .glass-pane *,
   .glass-pane {

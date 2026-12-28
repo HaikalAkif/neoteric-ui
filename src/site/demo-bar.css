@@ -1,0 +1,36 @@
+/* The backdrops to choose from, each as a small picture of itself. */
+.backdrops.backdrops label {
+  padding: 0 8px;
+}
+.backdrops .swatch {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px light-dark(rgb(12 27 34 / 0.2), rgb(255 255 255 / 0.3));
+}
+/* As large as the choice, until it is there. */
+.backdrops-room {
+  width: 316px;
+  height: 52px;
+}
+@media (max-width: 599px) {
+  .backdrops-room {
+    width: 288px;
+  }
+  .backdrops.backdrops label {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 359px) {
+  .backdrops-room {
+    width: 218px;
+  }
+  .backdrops.backdrops label {
+    padding: 0 3px;
+  }
+  .backdrops .swatch {
+    width: 24px;
+    height: 24px;
+  }
+}

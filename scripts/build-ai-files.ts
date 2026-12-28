@@ -1,4 +1,5 @@
 // Makes public/llms.txt, sitemap.xml, robots.txt and a Markdown copy of each docs page from src/docs/content.ts.
+import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
@@ -37,6 +38,20 @@ const group = (name: Page['group']) => [`## ${name}`, pages.filter((p) => p.grou
 writeFileSync('public/llms.txt', ['# Neoteric UI', `> Glass surfaces for React that bend a backdrop they are given. ${RELEASED ? `Source: ${REPO}` : 'In development, not released yet.'}`, ...GROUPS.flatMap(group)].join('\n\n') + '\n')
 writeFileSync('public/llms-full.txt', pages.map(markdown).join('\n---\n\n'))
 
-const urls = ['/', ...pages.map((p) => p.path), '/gallery', '/lab'].map((path) => `  <url><loc>${SITE}${path}</loc></url>`)
+/** The day its files last changed, from git. Nothing is better than a wrong date, so without git there is none. */
+function changed(...files: string[]) {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { encoding: 'utf8' }).trim()
+  } catch {
+    return ''
+  }
+}
+const url = (path: string, day: string) => `  <url><loc>${SITE}${path}</loc>${day && `<lastmod>${day}</lastmod>`}</url>`
+const urls = [
+  url('/', changed('src/home', 'src/routes/index.tsx')),
+  ...pages.map((p) => url(p.path, p.item ? changed(`src/components/neoteric/${p.item}.tsx`, `src/docs/demos/${p.demo}.tsx`) : changed('src/docs/content.ts'))),
+  url('/gallery', changed('src/docs/demos')),
+  url('/lab', changed('src/lab')),
+]
 writeFileSync('public/sitemap.xml', ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>'].join('\n') + '\n')
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)

@@ -29,6 +29,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | `glass-tooltip` | A few words about a control, for the pointer and for the keyboard. |
 | `glass-accordion` | Questions and their answers. One is open at a time. |
 | `glass-expand` | A card that grows into a window of its own, and goes back to its place. |
+| `glass-stack` | Cards in a pile that opens into a list, and closes again. |
 | `glass-split` | Two panes that share their room, with a handle to move the border. |
 
 **Navigation**

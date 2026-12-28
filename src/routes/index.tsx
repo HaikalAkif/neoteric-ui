@@ -7,12 +7,13 @@ import { seo } from '../site/seo'
 
 const Home = lazy(() => import('../home/home'))
 
-const DESCRIPTION = 'Glass surfaces for React that bend what is behind them: a pane, a dock, a command palette and a window. Drawn with WebGL2, with text that stays readable.'
+const COUNT = pages.filter((page) => page.item).length
+const DESCRIPTION = `${COUNT} liquid glass components for React, free and open source. Real refraction in WebGL2, text that stays readable, and full keyboard support.`
 
 /** For search engines and until the room is ready, which needs a browser. */
 const Words = () => (
   <main className="home-words">
-    <h1>Neoteric UI: glass components for React</h1>
+    <h1>Neoteric UI: liquid glass components for React</h1>
     <p>{DESCRIPTION}</p>
     <ul>
       {pages.map((page) => (
@@ -28,7 +29,7 @@ export const Route = createFileRoute('/')({
   head: () => {
     const page = seo({
       path: '/',
-      title: 'Neoteric UI: glass components for React',
+      title: 'Neoteric UI: liquid glass components for React',
       description: DESCRIPTION,
       data: [
         { '@type': 'WebSite', name: 'Neoteric UI', url: `${SITE}/` },

@@ -1,13 +1,15 @@
 import '@fontsource-variable/jetbrains-mono'
 import 'lenis/dist/lenis.css'
-import { createFileRoute, Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router'
+import { ClientOnly, createFileRoute, Link, Outlet, useLocation, useNavigate } from '@tanstack/react-router'
 import Lenis from 'lenis'
-import { useEffect, useRef, type MouseEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, type MouseEvent } from 'react'
 
 import { pages, RELEASED, REPO } from '../../docs/content'
 import { Nav } from '../../site/nav'
 import '../../site/site.css'
 import { READ_THEME, switchTheme } from '../../site/theme'
+
+const OwnParts = lazy(() => import('../../site/own-parts'))
 
 /** The docs and the changelog: header, list of pages, footer. */
 export const Route = createFileRoute('/_site')({
@@ -136,6 +138,15 @@ function Shell() {
         </aside>
         <Outlet />
       </div>
+      {RELEASED && (
+        <section className="own" aria-label="Made with Neoteric UI">
+          <ClientOnly>
+            <Suspense>
+              <OwnParts item={page?.item ?? 'glass-dock'} name={page?.item ? page.title : 'Glass Dock'} />
+            </Suspense>
+          </ClientOnly>
+        </section>
+      )}
       <Foot />
     </div>
   )

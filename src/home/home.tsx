@@ -166,7 +166,7 @@ export default function Home() {
     >
       <main>
         <h1>
-          Neoteric<span className="unseen"> UI: glass components for React</span>
+          Neoteric<span className="unseen"> UI: liquid glass components for React</span>
         </h1>
         <GlassPane {...glass} radius={20} className="about" present={!searching} data-away={searching ? '' : undefined}>
           <strong>Neoteric UI</strong>

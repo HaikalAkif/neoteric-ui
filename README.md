@@ -55,7 +55,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 
 ## The set
 
-70 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
+71 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
 
 ### Surfaces
 
@@ -69,6 +69,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Tooltip](https://neoteric-ui.haikalakif.com/docs/glass-tooltip) | A few words about a control, for the pointer and for the keyboard. |
 | [Glass Accordion](https://neoteric-ui.haikalakif.com/docs/glass-accordion) | Questions and their answers. One is open at a time. |
 | [Glass Expand](https://neoteric-ui.haikalakif.com/docs/glass-expand) | A card that grows into a window of its own, and goes back to its place. |
+| [Glass Stack](https://neoteric-ui.haikalakif.com/docs/glass-stack) | Cards in a pile that opens into a list, and closes again. |
 | [Glass Split](https://neoteric-ui.haikalakif.com/docs/glass-split) | Two panes that share their room, with a handle to move the border. |
 
 ### Navigation

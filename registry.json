@@ -1534,6 +1534,26 @@
       "categories": [
         "showpieces"
       ]
+    },
+    {
+      "name": "glass-stack",
+      "type": "registry:component",
+      "title": "Glass Stack",
+      "description": "Cards in a pile that opens into a list, and closes again.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-button"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-stack.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-stack.tsx"
+        }
+      ],
+      "categories": [
+        "surfaces"
+      ]
     }
   ]
 }

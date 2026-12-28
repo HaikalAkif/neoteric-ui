@@ -1,9 +1,11 @@
-import { Link } from '@tanstack/react-router'
-import { Fragment, useMemo, useState } from 'react'
+import { ClientOnly, Link } from '@tanstack/react-router'
+import { Fragment, lazy, Suspense, useMemo, useRef, useState } from 'react'
 
 import { addCommand, pages, RELEASED, slug, type Block } from '../docs/content'
 import { sources } from '../docs/demos'
+import { backdropOf, type Backdrop } from './backdrops'
 import { Code, Run } from './code'
+import type { Size, View } from './demo-bar'
 import { Rail } from './rail'
 
 /** `code` and [links](/docs) in a line of text. */
@@ -61,20 +63,47 @@ function Part({ block }: { block: Block }) {
   )
 }
 
+const DemoBar = lazy(() => import('./demo-bar').then((all) => ({ default: all.DemoBar })))
+const BackdropBar = lazy(() => import('./demo-bar').then((all) => ({ default: all.BackdropBar })))
+
 function Demo({ name, title }: { name: string; title: string }) {
-  const [view, setView] = useState<'preview' | 'code'>('preview')
-  const [phone, setPhone] = useState(false)
+  const [view, setView] = useState<View>('preview')
+  const [size, setSize] = useState<Size>('desktop')
+  const [backdrop, setBackdrop] = useState<Backdrop>(() => backdropOf(name))
+  const frame = useRef<HTMLIFrameElement>(null)
+  const place = (next: Backdrop) => {
+    setBackdrop(next)
+    // Only what follows the `#` changes, so the component keeps its state.
+    frame.current?.contentWindow?.location.replace(`/preview/${name}#${next}`)
+  }
   return (
-    <section className="demo" aria-label={`${title} example`}>
+    <section className="demo" aria-label={`${title} example`} data-view={view}>
       <div className="demo-bar">
-        <button type="button" aria-pressed={view === 'preview'} onClick={() => setView('preview')}>Preview</button>
-        <button type="button" aria-pressed={view === 'code'} onClick={() => setView('code')}>Code</button>
-        <span />
-        {view === 'preview' && <button type="button" className="demo-width" aria-pressed={phone} onClick={() => setPhone(!phone)}>Phone width</button>}
-        <a href={`/preview/${name}`}>Full page</a>
+        <ClientOnly>
+          <Suspense>
+            <DemoBar view={view} onView={setView} size={size} onSize={setSize} />
+          </Suspense>
+        </ClientOnly>
+        <a href={`/preview/${name}#${backdrop}`} target="_blank" rel="noopener">
+          New tab
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M8 4h8v8M16 4 5 15" />
+          </svg>
+        </a>
       </div>
-      <iframe hidden={view === 'code'} src={`/preview/${name}`} title={`${title}, live`} loading="lazy" data-phone={phone ? '' : undefined} />
+      <div className="demo-stage" hidden={view === 'code'}>
+        <iframe ref={frame} src={`/preview/${name}`} title={`${title}, live`} loading="lazy" data-size={size} />
+      </div>
       {view === 'code' && <Code file="app.tsx">{sources[name]}</Code>}
+      {view === 'preview' && (
+        <div className="demo-bar">
+          <ClientOnly>
+            <Suspense>
+              <BackdropBar value={backdrop} onChange={place} />
+            </Suspense>
+          </ClientOnly>
+        </div>
+      )}
     </section>
   )
 }

@@ -1,4 +1,4 @@
-/* The docs are plain, so that the only glass on the page is in the previews.
+/* The docs are plain, so that the glass stands out: in the previews, on the controls around them, and on the rail.
    Space comes in steps of 4: 4, 8, 12, 16, 24, 32, 48, 64. */
 html:has(.site) {
   color-scheme: light dark;
@@ -513,49 +513,82 @@ body:has(.site) {
   }
   .demo {
     margin-top: 32px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--sheet);
+    overflow: clip;
   }
+  /* The strips above and below a preview: glass from the library, on squared paper. */
   .demo-bar {
+    position: relative;
+    height: 72px;
+    font-size: 15px;
+  }
+  .demo-glass {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    padding: 0 12px;
+  }
+  .demo-size {
+    margin-left: auto;
+    margin-right: 104px;
+  }
+  .demo-size label {
+    gap: 8px;
+  }
+  /* It leads away, so it does not look like part of the switch. */
+  .demo-bar a {
+    position: absolute;
+    inset: 0 8px 0 auto;
     display: flex;
     align-items: center;
     gap: 4px;
-    margin: 0 -8px 4px;
-  }
-  .demo-bar span {
-    flex: 1;
-  }
-  .demo-bar :is(button, a) {
-    display: flex;
-    align-items: center;
     height: 44px;
+    margin: auto;
     padding: 0 8px;
-    border: 0;
-    background: none;
-    color: var(--soft);
-    font: 550 15px 'Geologica Variable', sans-serif;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .demo-bar button[aria-pressed='true'] {
     color: var(--ink);
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 8px;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .demo-bar a:hover {
+    color: var(--mark);
+  }
+  .demo-bar a svg {
+    transition: translate 0.2s;
+  }
+  .demo-bar a:hover svg {
+    translate: 2px -2px;
+  }
+  .demo-said {
+    position: relative;
+    color: var(--ink);
+    font-weight: 550;
+  }
+  .demo-stage {
+    background: var(--sheet);
   }
   .demo iframe {
     display: block;
     width: 100%;
-    height: 420px;
+    height: 440px;
     margin: 0 auto;
     border: 0;
-    border-radius: 16px;
     background: light-dark(#e9eff0, #0a1820);
+    transition: width 0.4s cubic-bezier(0.3, 0.9, 0.3, 1);
   }
-  .demo iframe[hidden] {
-    display: none;
-  }
-  .demo iframe[data-phone] {
+  .demo iframe[data-size='phone'] {
     width: min(100%, 375px);
+    height: 408px;
+    margin: 16px auto;
+    border-radius: 28px;
+    box-shadow: 0 0 0 6px light-dark(#0c1b22, #02070a), 0 0 0 7px var(--line);
+  }
+  .demo > .code {
+    margin: 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
   }
   .as-text {
     margin: 48px 0 0;
@@ -591,12 +624,43 @@ body:has(.site) {
     grid-column: 2;
     text-align: right;
   }
+  .own {
+    min-height: 320px;
+    margin-top: 64px;
+  }
+  .own-parts {
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+    padding: 24px 12px;
+    border-radius: 20px;
+    overflow: clip;
+  }
+  .own-parts-card {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    max-width: 520px;
+    padding: 24px;
+  }
+  .own-parts-card :is(h2, p) {
+    margin: 0;
+  }
+  .own-parts-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .own-parts-card a {
+    color: inherit;
+    font-weight: 650;
+  }
   .site-foot {
     display: grid;
     gap: 32px;
-    margin-top: 64px;
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
+    margin-top: 48px;
   }
   .site-foot p {
     margin: 0;
@@ -630,8 +694,11 @@ body:has(.site) {
     font-size: 14px;
   }
   @media (max-width: 599px) {
-    .demo-width {
+    .demo-size {
       display: none !important;
+    }
+    .demo-said {
+      display: none;
     }
   }
   @media (min-width: 600px) {
@@ -706,30 +773,38 @@ body:has(.site) {
   }
   @media (min-width: 1200px) {
     .frame {
-      grid-template: 'top top top' auto 'side main toc' 1fr / 216px minmax(0, 1fr) 184px;
-      column-gap: 64px;
+      grid-template: 'top top top' auto 'side main toc' 1fr / 216px minmax(0, 1fr) 216px;
+      column-gap: 48px;
     }
     .on-page {
       display: block;
       grid-area: toc;
     }
   }
-  /* The rail: a line beside the sections, with a marker on the one being read. */
-  .on-page ul {
+  /* The rail: a thread that winds past the sections, with a glass bead on it. Until the glass is there, a plain line. */
+  .threaded {
     position: relative;
-    box-shadow: inset 1px 0 var(--line);
+    padding: 8px 0;
   }
-  .on-page ul::before {
-    content: '';
-    position: absolute;
-    left: 0;
+  .threaded:not(:has(.thread)) {
+    box-shadow: inset 28px 0 var(--paper), inset 29px 0 var(--line);
+  }
+  .threaded ul {
+    padding: 0;
+  }
+  .thread {
+    position: absolute !important;
+    inset: 0 auto 0 0;
+    width: 60px;
+    pointer-events: none;
+    mask: linear-gradient(90deg, #000 52px, transparent);
+  }
+  .thread-bead {
+    position: absolute !important;
     top: 0;
-    width: 2px;
-    height: var(--mark-height);
-    border-radius: 2px;
-    background: var(--mark);
-    translate: 0 var(--mark-top);
-    transition: 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+    left: 0;
+    padding: 0 !important;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.2) !important;
   }
   /* Only the colour changes: another weight would move the words. */
   .on-page a[aria-current] {
@@ -737,7 +812,7 @@ body:has(.site) {
   }
   .on-page li a {
     transition: color 0.2s;
-    padding: 4px 0 4px 16px;
+    padding: 6px 0 6px 60px;
     font-size: 15px;
     line-height: 1.4;
   }

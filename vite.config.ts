@@ -10,7 +10,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
     tanstackStart({
-      prerender: { enabled: true, crawlLinks: true, failOnError: true, filter: ({ path }) => !/\.(md|txt)$/.test(path) },
+      prerender: { enabled: true, crawlLinks: true, failOnError: true, filter: ({ path }) => !/\.(md|txt)$|#/.test(path) },
       pages: [{ path: '/gallery' }, ...pages.map((page) => ({ path: page.path })), ...demos.map((name) => ({ path: `/preview/${name}` }))],
     }),
     react(),

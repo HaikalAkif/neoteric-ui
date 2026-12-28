@@ -1,23 +1,50 @@
-import { useEffect, useRef, useState } from 'react'
+import { ClientOnly } from '@tanstack/react-router'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 
 import { slug } from '../docs/content'
+import type { Place } from './thread'
 
-/** The sections of a page on a line. A marker glides to the one being read. */
+const Thread = lazy(() => import('./thread'))
+
+/** Where on the page each section counts as the one being read, going up only and never past the end. */
+function stopsOf(titles: string[]) {
+  const end = document.documentElement.scrollHeight - innerHeight
+  const line = Math.min(160, innerHeight / 3)
+  // The last sections can be too short to reach the top of the screen. They share what is left of the way.
+  const least = Math.min(60, Math.max(0, end) / titles.length)
+  let limit = end - 4
+  const stops = titles.map((title) => (document.getElementById(slug(title))?.getBoundingClientRect().top ?? 0) + scrollY - line)
+  for (let i = stops.length - 1; i >= 0; i--) {
+    stops[i] = Math.min(stops[i], limit)
+    limit = stops[i] - least
+  }
+  return stops
+}
+
+/** The sections of a page on a thread. A glass bead glides along it with the reader. */
 export function Rail({ titles }: { titles: string[] }) {
   const list = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(0)
-  const [mark, setMark] = useState({ top: 0, height: 0 })
+  const place = useRef<Place>({ at: 0 }).current
   /** A pressed section stays marked on the way there, and until someone scrolls. */
   const held = useRef(false)
+  const go = (at: number) => {
+    place.at = at
+    place.moved?.()
+    setActive(Math.round(at))
+  }
 
   useEffect(() => {
     const look = () => {
-      if (held.current) return
-      const tops = titles.map((title) => document.getElementById(slug(title))?.getBoundingClientRect().top ?? Infinity)
-      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
-      // Near the end a short section can never reach the top, so the last one on screen counts there.
-      const line = atEnd ? innerHeight : Math.min(160, innerHeight / 3)
-      setActive(Math.max(0, tops.filter((top) => top < line).length - 1))
+      if (held.current || !titles.length) return
+      const stops = stopsOf(titles)
+      if (document.documentElement.scrollHeight - innerHeight < 8) return go(0)
+      const i = Math.max(0, stops.filter((stop) => stop <= scrollY).length - 1)
+      const gap = stops[i + 1] - stops[i]
+      // The bead waits at a section, and sets off shortly before the next one.
+      const way = Math.min(140, gap * 0.6)
+      const t = i + 1 < stops.length && gap > 0 ? Math.max(0, (scrollY - stops[i + 1] + way) / way) : 0
+      go(i + t * t * (3 - 2 * t))
     }
     look()
     addEventListener('scroll', look, { passive: true })
@@ -44,15 +71,16 @@ export function Rail({ titles }: { titles: string[] }) {
     }
   }, [titles])
 
-  useEffect(() => {
-    const item = list.current?.children[active] as HTMLElement | undefined
-    if (item) setMark({ top: item.offsetTop, height: item.offsetHeight })
-  }, [active, titles])
-
   return (
     <nav className="on-page" aria-label="On this page">
       <h2>On this page</h2>
-      <ul ref={list} style={{ '--mark-top': `${mark.top}px`, '--mark-height': `${mark.height}px` } as React.CSSProperties}>
+      <div className="threaded">
+        <ClientOnly>
+          <Suspense>
+            <Thread list={list} place={place} />
+          </Suspense>
+        </ClientOnly>
+        <ul ref={list}>
         {titles.map((title, i) => (
           <li key={title}>
             <a
@@ -61,7 +89,7 @@ export function Rail({ titles }: { titles: string[] }) {
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
                 held.current = true
-                setActive(i)
+                go(i)
               }}
             >
               {title}
@@ -69,12 +97,13 @@ export function Rail({ titles }: { titles: string[] }) {
           </li>
         ))}
       </ul>
+      </div>
       <a
         className="to-top"
         href="#top"
         onClick={() => {
           held.current = true
-          setActive(0)
+          go(0)
         }}
       >
         Back to top
