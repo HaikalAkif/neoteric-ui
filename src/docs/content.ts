@@ -2377,6 +2377,40 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-chat',
+    title: 'Glass Chat',
+    summary: 'A conversation with an AI. The answer grows word by word, and the lens is where you write.',
+    about: 'An AI chat for React in glass: answers that stream in, a stop button, code blocks, suggestions and copy. Bring your own AI. Live preview, code and props.',
+    group: 'Showpieces',
+    badge: 'New',
+    demo: 'glass-chat',
+    item: 'glass-chat',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Assistants and help inside an app.', 'Messages between people.'] }, 'There is no AI in it. The preview plays answers that were written beforehand.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'What the conversation is, for screen readers.'],
+              ['messages', 'ChatMessage[]', 'Each has an `id`, `from` (`me` or `them`) and its `text`. To stream an answer, pass the last message again with more text.'],
+              ['onSend', '(text: string) => void', 'Someone has sent a message. Add it to `messages`.'],
+              ['busy', 'boolean', 'An answer is on its way. The send button becomes Stop.'],
+              ['onStop', '() => void', 'Stop was pressed.'],
+              ['onRetry', '() => void', 'Adds a button under the last answer to try again.'],
+              ['suggestions', 'string[]', 'Questions to begin with.'],
+              ['welcome', 'ReactNode', 'Stands above the suggestions.'],
+              ['render', '(text: string) => ReactNode', 'Shows the text of an answer, for example as Markdown. Without it, code and code blocks are shown.'],
+            ],
+          },
+          PANE_PROPS,
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter', 'Sends the message'], ['Shift Enter', 'Starts a new line']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-player',
     title: 'Glass Player',
     summary: 'What is playing, with its line and its buttons.',

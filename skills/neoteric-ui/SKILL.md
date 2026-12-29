@@ -113,6 +113,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | `glass-carousel` | Slides side by side. It scrolls like any page, and the lens glides over the dots. |
 | `glass-wallet` | Cards that lie over each other with their titles in sight. A press takes one out. |
 | `glass-deck` | A pile of cards to decide on. A card goes where it is thrown, and can be called back. |
+| `glass-chat` | A conversation with an AI. The answer grows word by word, and the lens is where you write. |
 | `glass-player` | What is playing, with its line and its buttons. |
 | `glass-controls` | A control centre: switches with icons, and levels under them. |
 | `glass-notifications` | A pile that opens into a list. Drag one aside to dismiss it. |

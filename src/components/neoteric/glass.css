@@ -4588,3 +4588,241 @@ button.glass-note-body {
     transition: none !important;
   }
 }
+
+.glass-chat {
+  display: flex;
+  flex-direction: column;
+  width: min(480px, 100%);
+  height: 392px;
+}
+.glass-chat-log {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 20px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 20px calc(100% - 12px), transparent);
+  mask-image: linear-gradient(transparent, #000 20px calc(100% - 12px), transparent);
+}
+.glass-chat-log:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+  border-radius: inherit;
+}
+.glass-chat ol {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.glass-chat li {
+  display: grid;
+  margin: 0;
+  /* Old messages of a long conversation cost nothing while they are out of sight. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
+  animation: glass-chat-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes glass-chat-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.glass-chat-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.glass-chat-text > * {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.glass-chat-text > * + * {
+  margin-top: 12px;
+}
+.glass-chat li[data-from='me'] .glass-chat-text {
+  justify-self: end;
+  max-width: 84%;
+  padding: 10px 16px;
+  border-radius: calc(20px * var(--glass-corners, 1));
+  border-end-end-radius: calc(6px * var(--glass-corners, 1));
+  background: var(--glass-ink);
+  color: light-dark(#fff, #0d0e12);
+}
+.glass-chat li[data-live] .glass-chat-text > :last-child::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: glass-chat-beat 1s ease-in-out infinite alternate;
+}
+.glass-chat-text :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: calc(6px * var(--glass-corners, 1));
+  background: var(--glass-line);
+  font-size: 0.92em;
+}
+.glass-chat-code {
+  position: relative;
+  border: 1px solid var(--glass-line);
+  border-radius: calc(14px * var(--glass-corners, 1));
+}
+.glass-chat-code pre {
+  /* The code ends before the button, and scrolls. */
+  margin: 0 48px 0 0;
+  padding: 14px 0 14px 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.glass-chat-code > button {
+  position: absolute;
+  inset: 2px 2px auto auto;
+}
+.glass-chat-wait {
+  display: flex;
+  gap: 6px;
+  padding: 20px 2px 8px;
+}
+.glass-chat-wait i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: glass-chat-beat 0.7s ease-in-out infinite alternate;
+}
+.glass-chat-wait i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.glass-chat-wait i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+@keyframes glass-chat-beat {
+  from {
+    opacity: 0.25;
+    scale: 0.7;
+  }
+}
+.glass-chat-after {
+  display: flex;
+  margin: 2px 0 0 -12px;
+}
+.glass-chat-after button,
+.glass-chat-code > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: calc(12px * var(--glass-corners, 1));
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.glass-chat-after button:hover,
+.glass-chat-code > button:hover,
+.glass-chat-start button:hover {
+  background: var(--glass-line);
+}
+.glass-chat-start {
+  display: grid;
+  gap: 8px;
+  align-content: end;
+  min-height: 100%;
+}
+.glass-chat-start button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--glass-line);
+  border-radius: calc(16px * var(--glass-corners, 1));
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.glass-chat-down {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: calc(22px * var(--glass-corners, 1));
+  background: var(--glass-ink);
+  color: light-dark(#fff, #0d0e12);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.glass-chat form {
+  position: relative;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  margin: 0 8px 8px;
+  padding: 4px;
+}
+.glass-chat textarea {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-height: 132px;
+  padding: 11px 8px 11px 14px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 22px;
+  resize: none;
+  field-sizing: content;
+}
+.glass-chat textarea::placeholder {
+  color: var(--glass-ink-soft);
+  opacity: 1;
+}
+.glass-chat form button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: calc(16px * var(--glass-corners, 1));
+  background: var(--glass-ink);
+  color: light-dark(#fff, #0d0e12);
+  cursor: pointer;
+}
+.glass-chat form button:disabled {
+  background: var(--glass-line);
+  color: var(--glass-ink-soft);
+  cursor: default;
+}
+.glass-chat form:has(textarea:focus-visible) {
+  border-radius: calc(20px * var(--glass-corners, 1));
+  outline: 2px solid currentColor;
+}
+.glass-chat button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-chat li,
+  .glass-chat-wait i,
+  .glass-chat li[data-live] .glass-chat-text > :last-child::after {
+    animation: none;
+  }
+}

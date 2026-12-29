@@ -68,6 +68,7 @@ export const KNOWN: Record<string, string> = {
   wallet: 'Wallet card stack',
   deck: 'Swipe cards',
   player: 'Music player',
+  chat: 'AI chat',
   controls: 'Control center',
   notifications: 'Notification stack',
   switcher: 'App switcher',

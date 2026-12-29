@@ -682,6 +682,26 @@
       ]
     },
     {
+      "name": "glass-chat",
+      "type": "registry:component",
+      "title": "Glass Chat",
+      "description": "A conversation with an AI. The answer grows word by word, and the lens is where you write.",
+      "author": "HaikalAkif <https://github.com/HaikalAkif>",
+      "registryDependencies": [
+        "HaikalAkif/neoteric-ui/glass-pane"
+      ],
+      "files": [
+        {
+          "path": "src/components/neoteric/glass-chat.tsx",
+          "type": "registry:component",
+          "target": "@components/neoteric/glass-chat.tsx"
+        }
+      ],
+      "categories": [
+        "showpieces"
+      ]
+    },
+    {
       "name": "glass-player",
       "type": "registry:component",
       "title": "Glass Player",

@@ -55,7 +55,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 
 ## The set
 
-71 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
+72 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
 
 ### Surfaces
 
@@ -153,6 +153,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Carousel](https://neoteric-ui.haikalakif.com/docs/glass-carousel) | Slides side by side. It scrolls like any page, and the lens glides over the dots. |
 | [Glass Wallet](https://neoteric-ui.haikalakif.com/docs/glass-wallet) | Cards that lie over each other with their titles in sight. A press takes one out. |
 | [Glass Deck](https://neoteric-ui.haikalakif.com/docs/glass-deck) | A pile of cards to decide on. A card goes where it is thrown, and can be called back. |
+| [Glass Chat](https://neoteric-ui.haikalakif.com/docs/glass-chat) | A conversation with an AI. The answer grows word by word, and the lens is where you write. |
 | [Glass Player](https://neoteric-ui.haikalakif.com/docs/glass-player) | What is playing, with its line and its buttons. |
 | [Glass Controls](https://neoteric-ui.haikalakif.com/docs/glass-controls) | A control centre: switches with icons, and levels under them. |
 | [Glass Notifications](https://neoteric-ui.haikalakif.com/docs/glass-notifications) | A pile that opens into a list. Drag one aside to dismiss it. |
