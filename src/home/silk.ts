@@ -3,8 +3,9 @@
 
 import type { LiveBackdrop } from '../components/neoteric/engine/stage'
 
+import { WORD } from './word'
+
 const MAX_WAVES = 4
-const WORD = 'Neoteric'
 
 const FRAGMENT = `#version 300 es
 precision highp float;
@@ -187,24 +188,21 @@ export class Silk implements LiveBackdrop {
   resize(gl: WebGL2RenderingContext, width: number, height: number, scale: number) {
     const canvas = document.createElement('canvas')
     const ctx = canvas.getContext('2d')!
-    const font = (size: number) => `700 ${size}px "Geologica Variable", sans-serif`
-    ctx.font = font(100)
-    ctx.letterSpacing = '-4px'
-    const size = Math.min((width * (width < 700 ? 0.9 : 0.8) * 100) / ctx.measureText(WORD).width, height * 0.5)
-    const w = Math.min(width, Math.ceil((ctx.measureText(WORD).width * size) / 100 + size * 0.1))
-    const h = Math.ceil(size * 1.3)
+    // The size of the em. Some room around it, for the letters that go a little over their height.
+    const size = Math.min((width * (width < 700 ? 0.9 : 0.8) * 1000) / WORD.width, height * 0.5)
+    const edge = Math.ceil(size * 0.04)
+    const w = Math.min(width, Math.ceil((WORD.width * size) / 1000) + edge * 2)
+    const h = Math.ceil((WORD.high * size) / 1000) + edge * 2
     canvas.width = Math.round(w * scale)
     canvas.height = Math.round(h * scale)
     ctx.scale(canvas.width / w, canvas.height / h)
     ctx.fillStyle = '#000'
     ctx.fillRect(0, 0, w, h)
-    ctx.font = font(size)
-    ctx.letterSpacing = `${-0.04 * size}px`
+    ctx.translate((w - (WORD.width * size) / 1000) / 2, h - edge)
+    ctx.scale(size / 1000, size / 1000)
     ctx.fillStyle = '#fff'
-    ctx.textAlign = 'center'
-    ctx.textBaseline = 'alphabetic'
-    ctx.fillText(WORD, w / 2, size)
-    this.wordBox = [(width - w) / 2, height * (width < 700 ? 0.33 : 0.44) - size * 0.68, w, h]
+    ctx.fill(new Path2D(WORD.path))
+    this.wordBox = [(width - w) / 2, height * (width < 700 ? 0.33 : 0.42) - h / 2, w, h]
     gl.activeTexture(gl.TEXTURE1)
     gl.bindTexture(gl.TEXTURE_2D, this.word!)
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, canvas)

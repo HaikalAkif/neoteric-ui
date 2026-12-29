@@ -2569,6 +2569,10 @@ return (
     group: 'More',
     sections: [
       {
+        title: 'Version 0.9.2',
+        body: ['29 December 2026. A name with a shape of its own.', { changes: [['Improved', 'The name on the [landing page](/) is set in MuseoModerno, with a curved N.']] }],
+      },
+      {
         title: 'Version 0.9.1',
         body: [
           '29 December 2026. A site that is easier to read, and more fun to use.',

@@ -17,7 +17,6 @@ export class Room {
   private hand?: { x: number; y: number }
   private handAt = 0
   private dimmed = false
-  private begun = false
   private shown = ''
   /** Told when the hour on show, or whether it is day, changes. */
   onHour?: (hour: number, day: boolean) => void
@@ -30,11 +29,6 @@ export class Room {
     this.stage = stage
     stage.playing = !stage.reduced
     stage.onFrame.add(this.step)
-    // The word is drawn with the page's own font, so that has to be here first.
-    void document.fonts.load('700 100px "Geologica Variable"', 'Neoteric').then(() => {
-      this.begun = true
-      stage.resize()
-    })
     return () => {
       this.stage = undefined
     }
@@ -86,7 +80,7 @@ export class Room {
       return next
     }
 
-    if (this.begun && silk.wake < 1) {
+    if (silk.wake < 1) {
       silk.wake = stage.reduced ? 1 : Math.min(1, silk.wake + dt / 2.6)
       moving = true
     }
