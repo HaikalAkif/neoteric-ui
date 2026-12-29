@@ -371,6 +371,8 @@ function Scrub() {
   }, [])
   const pull = (to: number) => {
     if (performance.now() > led.current) return
+    // It leads for as long as it glides, which takes longer on a slow machine.
+    lead()
     setHour(to)
     const at = stops()
     const i = Math.min(HOURS.length - 2, Math.max(0, HOURS.filter((h) => h <= to).length - 1))

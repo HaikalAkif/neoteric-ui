@@ -122,7 +122,21 @@ test('the hour on the tape follows the page of the day', async ({ page }) => {
   await expect(tape).toHaveAttribute('aria-valuetext', '12:00')
   await tape.focus()
   for (let i = 0; i < 16; i++) await page.keyboard.press('ArrowRight')
-  await expect.poll(() => page.evaluate(() => Math.round((scrollY / innerHeight) * 10) / 10)).toBe(3)
+  await expect.poll(() => page.evaluate(() => Math.round((scrollY / innerHeight) * 10) / 10), { timeout: 15_000 }).toBe(3)
+})
+
+test('the page follows the tape to its end, however few frames there are', async ({ page }) => {
+  await open(page)
+  const tape = page.getByRole('slider', { name: 'The day' })
+  await page.evaluate(() => scrollTo({ top: 2 * innerHeight, behavior: 'instant' }))
+  await expect(tape).toHaveAttribute('aria-valuetext', '12:00')
+  await page.evaluate(() => {
+    const real = requestAnimationFrame
+    window.requestAnimationFrame = (draw) => window.setTimeout(() => real(draw), 180)
+  })
+  await tape.focus()
+  for (let i = 0; i < 16; i++) await page.keyboard.press('ArrowRight')
+  await expect.poll(() => page.evaluate(() => Math.round((scrollY / innerHeight) * 10) / 10), { timeout: 20_000 }).toBe(3)
 })
 
 test('looking inside names a component and opens its page', async ({ page, context }) => {
