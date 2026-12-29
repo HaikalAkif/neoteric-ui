@@ -608,6 +608,8 @@ test('covers are thrown, pressed, and moved with the keys', async ({ page }) => 
 test('the glass of an action is as wide as the action while its words change', async ({ page }) => {
   await open(page, 'action')
   const button = page.locator('.glass-action').first()
+  // Without WebGL, as in Firefox on GitHub, the glass is plain and has no canvas.
+  if (await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) await expect(button.locator('xpath=ancestor-or-self::*').locator('.glass-pane-canvas').first()).toBeAttached()
   await button.evaluate((el) => {
     const off: number[] = []
     const widths = new Set<number>()
@@ -615,7 +617,8 @@ test('the glass of an action is as wide as the action while its words change', a
     const look = () => {
       const pane = el.closest('.glass-pane') ?? el.querySelector('.glass-pane') ?? el
       widths.add(Math.round((pane as HTMLElement).offsetWidth))
-      off.push(Math.abs(pane.getBoundingClientRect().width - pane.querySelector('.glass-pane-canvas')!.getBoundingClientRect().width))
+      const glass = pane.querySelector('.glass-pane-canvas') ?? pane
+      off.push(Math.abs(pane.getBoundingClientRect().width - glass.getBoundingClientRect().width))
       requestAnimationFrame(look)
     }
     look()
