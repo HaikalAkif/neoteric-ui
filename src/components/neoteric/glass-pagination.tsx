@@ -19,7 +19,7 @@ export function GlassPagination({ page, pages, onChange, label = 'Pages', classN
   const [on, setOn] = useState<HTMLElement | null>(null)
   useLayoutEffect(() => setOn(root.current!.querySelector<HTMLElement>('[aria-current]')), [page, pages])
   const arrow = (name: string, to: number, path: string) => (
-    <button type="button" aria-label={name} disabled={to < 1 || to > pages} onClick={() => onChange(to)}>
+    <button type="button" aria-label={name} aria-disabled={to < 1 || to > pages || undefined} onClick={() => to >= 1 && to <= pages && onChange(to)}>
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={path} />
       </svg>

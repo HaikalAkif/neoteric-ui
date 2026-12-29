@@ -107,8 +107,22 @@ export function GlassNotifications({ label, items, onDismiss, onClear, className
   const [open, setOpen] = useState(false)
   const piled = !open && items.length > 1
   useLayoutEffect(() => follow(450), [open, items])
+  const list = useRef<HTMLUListElement>(null)
+  /** Where the focus was when its card went away. */
+  const lost = useRef<number | null>(null)
+  useLayoutEffect(() => {
+    const was = lost.current
+    lost.current = null
+    if (was === null) return
+    const next = list.current!.children[Math.min(was, items.length - 1)]
+    ;(next?.querySelector<HTMLElement>('.glass-icon-button') ?? list.current!.parentElement!).focus({ preventScroll: true })
+  }, [items])
+  const dismiss = (item: GlassNotification, i: number) => {
+    if (list.current!.contains(document.activeElement)) lost.current = i
+    onDismiss(item.id)
+  }
   return (
-    <section className={`glass-notes ${className}`} aria-labelledby={id} style={style}>
+    <section tabIndex={-1} className={`glass-notes ${className}`} aria-labelledby={id} style={style}>
       <h2 id={id} className="glass-unseen">
         {label}, {items.length}
       </h2>
@@ -118,15 +132,19 @@ export function GlassNotifications({ label, items, onDismiss, onClear, className
             Show less
           </button>
           {onClear && (
-            <button type="button" onClick={onClear}>
+            <button type="button" onClick={() => {
+                lost.current = 0
+                onClear()
+              }}
+            >
               Clear all
             </button>
           )}
         </GlassPane>
       )}
-      <ul data-piled={piled ? Math.min(3, items.length) : undefined}>
+      <ul ref={list} data-piled={piled ? Math.min(3, items.length) : undefined}>
         {items.slice(0, piled ? 3 : undefined).map((item, i) => (
-          <Card key={item.id} item={item} at={i} piled={piled} glass={glass} onDismiss={() => onDismiss(item.id)} onOpen={piled ? () => setOpen(true) : undefined} />
+          <Card key={item.id} item={item} at={i} piled={piled} glass={glass} onDismiss={() => dismiss(item, i)} onOpen={piled ? () => setOpen(true) : undefined} />
         ))}
       </ul>
     </section>

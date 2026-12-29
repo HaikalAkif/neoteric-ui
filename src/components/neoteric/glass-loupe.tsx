@@ -33,6 +33,16 @@ export function GlassLoupe({ src, alt, zoom: first = 2.5, size = 148, start = { 
   const [zoom, setZoom] = useState(first)
   // In shares of the picture, so that it stays on its spot when the page changes size.
   const m = useRef({ x: start.x, y: start.y, toX: start.x, toY: start.y, frame: 0 }).current
+  const latest = useRef(zoom)
+  latest.current = zoom
+  /** The fingers on it, and how far apart two of them were at first. */
+  const fingers = useRef(new Map<number, [number, number]>()).current
+  const pinch = useRef<{ apart: number; zoom: number } | null>(null)
+  const apart = () => {
+    const [a, b] = [...fingers.values()]
+    return Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1]))
+  }
+  const zoomTo = (to: number) => setZoom(clamp(Math.round(to * 10) / 10, LEAST, MOST))
   const grip = useRef<{ id: number; x: number; y: number } | null>(null)
 
   const optics = useMemo(() => ({ zoom, blur: 0, saturate: 1, brightness: 1, contrast: 1, tintAlpha: 0, depth: 1.3, bezel: 0.2, maxBezel: 26, dispersion: 0, gloss: 0.3 }), [zoom])
@@ -93,9 +103,28 @@ export function GlassLoupe({ src, alt, zoom: first = 2.5, size = 148, start = { 
     [],
   )
 
+  // Two fingers on a trackpad come as a wheel with Ctrl. Only a listener that is not passive keeps the page from zooming.
+  useEffect(() => {
+    const el = root.current!
+    const wheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return
+      e.preventDefault()
+      setZoom((z) => clamp(z * Math.exp(-clamp(e.deltaY, -30, 30) * 0.01), LEAST, MOST))
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+  }, [])
+
   const pointer = {
     onPointerDown(e: PointerEvent<HTMLElement>) {
       if (e.button !== 0) return
+      fingers.set(e.pointerId, [e.clientX, e.clientY])
+      if (fingers.size === 2) {
+        e.currentTarget.setPointerCapture(e.pointerId)
+        pinch.current = { apart: apart(), zoom: latest.current }
+        grip.current = null
+        return
+      }
       const box = root.current!.getBoundingClientRect()
       const [x, y] = [e.clientX - box.x, e.clientY - box.y]
       const on = loupe.current?.contains(e.target as Node)
@@ -104,14 +133,20 @@ export function GlassLoupe({ src, alt, zoom: first = 2.5, size = 148, start = { 
       if (!on) moveTo(x, y)
     },
     onPointerMove(e: PointerEvent<HTMLElement>) {
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY])
+      if (pinch.current && fingers.size === 2) return zoomTo((pinch.current.zoom * apart()) / pinch.current.apart)
       if (grip.current?.id !== e.pointerId) return
       const box = root.current!.getBoundingClientRect()
       moveTo(e.clientX - box.x - grip.current.x, e.clientY - box.y - grip.current.y)
     },
-    onLostPointerCapture() {
+    onLostPointerCapture(e: PointerEvent<HTMLElement>) {
+      fingers.delete(e.pointerId)
+      pinch.current = null
       grip.current = null
     },
   }
+  /** A double press shows it twice as large, and back again. */
+  const onDoubleClick = () => zoomTo(zoom > first * 1.3 ? first : first * 2)
   const onKeyDown = (e: KeyboardEvent) => {
     const step = e.shiftKey ? 48 : 12
     const nearer = (by: number) => setZoom((z) => clamp(Math.round((z + by) * 2) / 2, LEAST, MOST))
@@ -129,11 +164,11 @@ export function GlassLoupe({ src, alt, zoom: first = 2.5, size = 148, start = { 
     keys[e.key]()
   }
   return (
-    <div {...rest} ref={root} className={`glass-loupe ${className}`} {...pointer}>
+    <div {...rest} ref={root} className={`glass-loupe ${className}`} {...pointer} onDoubleClick={onDoubleClick}>
       <img src={src} alt={alt} crossOrigin="anonymous" draggable={false} />
       {picture && (
         <GlassScene paint={picture} detail={Math.min(4, first * 1.2)} className="glass-loupe-scene">
-          <GlassPane ref={loupe} radius={999} optics={optics} readable={false} role="slider" tabIndex={0} aria-label={label} aria-describedby={help} aria-valuemin={LEAST} aria-valuemax={MOST} aria-valuenow={zoom} aria-valuetext={`${zoom} times larger`} onKeyDown={onKeyDown} className="glass-loupe-lens" style={{ width: size, height: size }}>
+          <GlassPane ref={loupe} radius={999} optics={optics} readable={false} role="slider" tabIndex={0} aria-label={label} aria-describedby={help} aria-valuemin={LEAST} aria-valuemax={MOST} aria-valuenow={Math.round(zoom * 10) / 10} aria-valuetext={`${Math.round(zoom * 10) / 10} times larger`} onKeyDown={onKeyDown} className="glass-loupe-lens" style={{ width: size, height: size }}>
             <i aria-hidden="true" style={{ backgroundImage: `url("${src}")` }} />
           </GlassPane>
         </GlassScene>

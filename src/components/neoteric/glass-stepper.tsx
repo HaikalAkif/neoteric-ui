@@ -20,10 +20,15 @@ export function GlassStepper({ label, value, onChange, min = 0, max = 99, step =
   }
   const stop = () => clearTimeout(timer.current)
   useEffect(() => stop, [])
-  const hold = (by: number) => {
-    to(latest.current + by)
+  /** This press has changed the value already. */
+  const done = useRef(false)
+  const hold = (by: number, touch: boolean) => {
+    // A finger may only be on its way to scroll the page, so it counts when it lifts or stays.
+    done.current = !touch
+    if (!touch) to(latest.current + by)
     let wait = 400
     const again = () => {
+      done.current = true
       to(latest.current + by)
       wait = Math.max(50, wait * 0.7)
       timer.current = window.setTimeout(again, wait)
@@ -43,12 +48,12 @@ export function GlassStepper({ label, value, onChange, min = 0, max = 99, step =
       tabIndex={-1}
       aria-label={name}
       disabled={disabled || (by < 0 ? value <= min : value >= max)}
-      onPointerDown={(e) => e.button === 0 && hold(by)}
+      onPointerDown={(e) => e.button === 0 && hold(by, e.pointerType === 'touch')}
       onPointerUp={stop}
       onPointerLeave={stop}
       onPointerCancel={stop}
       // A screen reader presses without a pointer.
-      onClick={(e) => e.detail === 0 && to(latest.current + by)}
+      onClick={(e) => (e.detail === 0 || !done.current) && to(latest.current + by)}
     >
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
         <path d={path} />

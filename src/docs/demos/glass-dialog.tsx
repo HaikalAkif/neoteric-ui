@@ -12,6 +12,7 @@ export default function DialogDemo() {
       <GlassDialog open={open} onClose={() => setOpen(false)} title="Delete “Langkawi 2026”?" description="Its 214 photos stay in your library.">
         <GlassButton onClick={() => setOpen(false)}>Keep it</GlassButton>
         <GlassButton
+          tone="danger"
           onClick={() => {
             setKept(false)
             setOpen(false)

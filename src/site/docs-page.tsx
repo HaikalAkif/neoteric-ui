@@ -15,7 +15,7 @@ function Text({ children }: { children: string }) {
     if (part.startsWith('`')) return <code key={i}>{part.slice(1, -1)}</code>
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
     if (!link) return <Fragment key={i}>{part}</Fragment>
-    return /^\/(docs|changelog|gallery)(?!.*\.md$)/.test(link[2]) ? (
+    return /^\/(docs|changelog|gallery|privacy|terms)(?!.*(\.md$|#))/.test(link[2]) ? (
       <Link key={i} to={link[2]}>
         {link[1]}
       </Link>
@@ -153,7 +153,7 @@ export function DocsPage({ path }: { path: string }) {
       <main id="content">
         <Fragment key={`top ${path}`}>
           <h1>
-            {page.title}
+            {page.heading ?? page.title}
             {page.badge && <small className="pill" data-kind={page.badge}>{page.badge}</small>}
           </h1>
           <p className="summary">{page.summary}</p>
@@ -165,7 +165,7 @@ export function DocsPage({ path }: { path: string }) {
               <h2 id="install">Install</h2>
               <Run>{addCommand(page.item)}</Run>
               <p>
-                <Text>{'Place it inside a [scene](/docs/scenes). Not using shadcn? See [Installation](/docs/installation).'}</Text>
+                <Text>{'Place it inside a [scene](/docs/scenes). Not using shadcn? See [Get started](/docs#install-without-shadcn).'}</Text>
               </p>
             </section>
           )}
@@ -176,7 +176,7 @@ export function DocsPage({ path }: { path: string }) {
             </section>
           ))}
           <p className="as-text">
-            <a href={`${path === '/docs' ? '/docs/introduction' : path}.md`}>This page as Markdown</a>
+            <a href={`${path === '/docs' ? '/docs/get-started' : path}.md`}>This page as Markdown</a>
           </p>
           {(before || next) && (
             <nav className="steps" aria-label="Previous and next page">

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
+import { fromBackdrop } from './engine/backdrop'
 import { follow } from './engine/follow'
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 
@@ -38,7 +39,7 @@ export function GlassSwitcher({ label, apps, open, start, onClose, onSelect, cla
     go(to)
   }
   return (
-    <dialog ref={dialog} className={`glass-switcher ${className}`} aria-label={label} onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
+    <dialog ref={dialog} className={`glass-switcher ${className}`} aria-label={label} onClose={onClose} {...fromBackdrop(onClose)}>
       <GlassPane radius={32} lensRadius={22} {...glass} present={open} role="listbox" aria-label={label} aria-orientation="horizontal" className="glass-switcher-pane" lensOn={open ? on : null} onKeyDown={onKeyDown}>
         {apps.map((app, i) => (
           <button key={app.id} ref={i === at ? setOn : undefined} type="button" role="option" aria-selected={i === at} tabIndex={i === at ? 0 : -1} data-lens-on={i === at ? '' : undefined} onPointerMove={() => i !== at && go(i)} onClick={() => take(app.id)}>

@@ -88,7 +88,7 @@ export function GlassCalendar({ label, value, onChange, min, max, weekStart = 1,
     setAt(nearest(months(at, by)))
   }
   const arrow = (name: string, by: number, path: string, off: boolean) => (
-    <button type="button" className="glass-icon-button" aria-label={name} disabled={off} onClick={() => turn(by)}>
+    <button type="button" className="glass-icon-button" aria-label={name} aria-disabled={off || undefined} onClick={() => off || turn(by)}>
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={path} />
       </svg>

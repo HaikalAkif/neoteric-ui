@@ -72,13 +72,18 @@ export function GlassWallet<Card extends GlassWalletCard>({ label, cards, childr
   )
 }
 
+const bright = ([r, g, b]: [number, number, number]) => 0.2126 * r ** 2.2 + 0.7152 * g ** 2.2 + 0.0722 * b ** 2.2
+
 function Leaf({ glass, color, children }: { glass: Pick<GlassPaneProps, 'look' | 'appearance' | 'plain'>; color?: string; children: ReactNode }) {
   const optics = useMemo(() => {
     const n = color?.match(/^#([\da-f]{6})$/i) && parseInt(color.slice(1), 16)
-    return typeof n === 'number' ? { tint: [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] as [number, number, number], tintAlpha: 0.62 } : undefined
+    if (typeof n !== 'number') return
+    const tint = [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255] as [number, number, number]
+    return { tint, tintAlpha: 0.8 }
   }, [color])
   return (
-    <GlassPane radius={22} {...glass} optics={optics} className="glass-wallet-card">
+    // A dark card has light words and a light one dark words, whatever the theme is.
+    <GlassPane radius={22} {...glass} appearance={optics ? (bright(optics.tint) > 0.32 ? 'light' : 'dark') : glass.appearance} optics={optics} className="glass-wallet-card">
       {children}
     </GlassPane>
   )

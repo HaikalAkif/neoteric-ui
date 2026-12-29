@@ -15,6 +15,9 @@ const Words = () => (
   <main className="home-words">
     <h1>Neoteric UI: liquid glass components for React</h1>
     <p>{DESCRIPTION}</p>
+    <p>
+      <a href="/docs">Get started with Neoteric UI</a> or see <a href={REPO}>Neoteric UI on GitHub</a>.
+    </p>
     <ul>
       {pages.map((page) => (
         <li key={page.path}>
@@ -32,12 +35,13 @@ export const Route = createFileRoute('/')({
       title: 'Neoteric UI: liquid glass components for React',
       description: DESCRIPTION,
       data: [
-        { '@type': 'WebSite', name: 'Neoteric UI', url: `${SITE}/` },
+        { '@type': 'WebSite', name: 'Neoteric UI', alternateName: ['NeotericUI', 'neoteric-ui', 'Neoteric'], url: `${SITE}/`, description: DESCRIPTION, sameAs: [REPO] },
         {
           '@type': 'SoftwareSourceCode',
           name: 'Neoteric UI',
           description: DESCRIPTION,
           url: `${SITE}/`,
+          sameAs: [REPO],
           programmingLanguage: 'TypeScript',
           runtimePlatform: 'React 19',
           author: { '@type': 'Person', name: 'HaikalAkif', url: 'https://haikalakif.com' },

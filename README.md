@@ -9,7 +9,7 @@
 
 [![The gallery: a lens glides over a dock, the theme changes from dark to light, and a card grows into its page](.github/pictures/tour.webp)](https://neoteric-ui.haikalakif.com/gallery)
 
-**[Website](https://neoteric-ui.haikalakif.com)** · **[Gallery](https://neoteric-ui.haikalakif.com/gallery)** · **[Docs](https://neoteric-ui.haikalakif.com/docs)** · **[Lab](https://neoteric-ui.haikalakif.com/lab)** · **[Changelog](https://neoteric-ui.haikalakif.com/changelog)**
+**[Website](https://neoteric-ui.haikalakif.com)** · **[Gallery](https://neoteric-ui.haikalakif.com/gallery)** · **[Get started](https://neoteric-ui.haikalakif.com/docs)** · **[Lab](https://neoteric-ui.haikalakif.com/lab)** · **[Changelog](https://neoteric-ui.haikalakif.com/changelog)**
 
 ## Why this one
 
@@ -19,7 +19,7 @@
 - **For everyone.** Every component works from the keyboard and respects the reduced motion setting. Without WebGL2 it falls back to CSS glass.
 - **Quiet.** Nothing is drawn while nothing moves.
 
-> Version 0.9. The components work and are tested in Chromium, Firefox and WebKit, but names and props can still change.
+> Version 0.10. The components work and are tested in Chromium, Firefox and WebKit, but names and props can still change.
 
 ## Start in two minutes
 
@@ -84,7 +84,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Accordion](https://neoteric-ui.haikalakif.com/docs/glass-accordion) | Questions and their answers. One is open at a time. |
 | [Glass Expand](https://neoteric-ui.haikalakif.com/docs/glass-expand) | A card that grows into a window of its own, and goes back to its place. |
 | [Glass Stack](https://neoteric-ui.haikalakif.com/docs/glass-stack) | Cards in a pile that opens into a list, and closes again. |
-| [Glass Split](https://neoteric-ui.haikalakif.com/docs/glass-split) | Two panes that share their room, with a handle to move the border. |
+| [Glass Split](https://neoteric-ui.haikalakif.com/docs/glass-split) | Two panes that share their room. The border between them can be dragged and flicked, and gives way at its limits. |
 
 </details>
 
@@ -119,7 +119,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Textarea](https://neoteric-ui.haikalakif.com/docs/glass-textarea) | Several lines of text. It grows with what is written. |
 | [Glass Money](https://neoteric-ui.haikalakif.com/docs/glass-money) | An amount of money. It is grouped while it is typed, and the cursor stays where it was. |
 | [Glass Password](https://neoteric-ui.haikalakif.com/docs/glass-password) | A password that can be looked at, with its rules ticked off while it is typed. |
-| [Glass Code](https://neoteric-ui.haikalakif.com/docs/glass-code) | A code from a message, one sign to a cell. The lens is the cursor. |
+| [Glass Code](https://neoteric-ui.haikalakif.com/docs/glass-code) | A code from a message, one character to a cell. The lens is the cursor. |
 | [Glass Tags](https://neoteric-ui.haikalakif.com/docs/glass-tags) | Words to add one by one. Enter or a comma adds one, and Backspace takes the last away. |
 | [Glass Select](https://neoteric-ui.haikalakif.com/docs/glass-select) | One choice from a list. The lens marks the option that Enter would take. |
 | [Glass Combobox](https://neoteric-ui.haikalakif.com/docs/glass-combobox) | One choice from a long list, found by typing part of it. |

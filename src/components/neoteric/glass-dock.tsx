@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 
@@ -25,8 +25,16 @@ export function GlassDock({ items, label, className = '', ...pane }: Omit<GlassP
     return remember.get(id)!
   }
   const on = near ?? items.find((i) => i.active)?.id
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    const all = [...e.currentTarget.querySelectorAll('button')]
+    const now = all.indexOf(document.activeElement as HTMLButtonElement)
+    const to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: all.length - 1 }[e.key]
+    if (to === undefined || now < 0) return
+    e.preventDefault()
+    all[(to + all.length) % all.length].focus()
+  }
   return (
-    <GlassPane radius={24} lensRadius={16} {...pane} role="toolbar" aria-label={label} className={`glass-dock ${className}`} lensOn={on ? (elements[on] ?? null) : null} onPointerLeave={() => setNear(null)}>
+    <GlassPane radius={24} lensRadius={16} {...pane} role="toolbar" aria-label={label} className={`glass-dock ${className}`} lensOn={on ? (elements[on] ?? null) : null} onPointerLeave={() => setNear(null)} onKeyDown={onKeyDown}>
       {items.map((item) => (
         <button
           key={item.id}

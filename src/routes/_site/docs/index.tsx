@@ -5,6 +5,6 @@ import { DocsPage } from '../../../site/docs-page'
 import { crumbs, seo } from '../../../site/seo'
 
 export const Route = createFileRoute('/_site/docs/')({
-  head: () => seo({ path: '/docs', title: 'Docs: Neoteric UI, glass components for React', description: pages[0].about, data: [crumbs(['Neoteric UI', '/'], ['Docs', '/docs'])] }),
+  head: () => seo({ path: '/docs', title: 'Get started with Neoteric UI: glass components for React', description: pages[0].about, data: [crumbs(['Neoteric UI', '/'], ['Get started', '/docs'])] }),
   component: () => <DocsPage path="/docs" />,
 })

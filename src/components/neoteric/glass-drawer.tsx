@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from 'react'
 
+import { fromBackdrop } from './engine/backdrop'
 import { follow } from './engine/follow'
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 
@@ -19,7 +20,7 @@ export function GlassDrawer({ open, onClose, title, side = 'right', children, cl
     } else if (!open && el.open) el.close()
   }, [open])
   return (
-    <dialog ref={dialog} className={`glass-drawer ${className}`} data-side={side} aria-labelledby={id} onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
+    <dialog ref={dialog} className={`glass-drawer ${className}`} data-side={side} aria-labelledby={id} onClose={onClose} {...fromBackdrop(onClose)}>
       <GlassPane radius={28} {...pane} present={open} className="glass-drawer-pane">
         <header>
           <h2 id={id}>{title}</h2>

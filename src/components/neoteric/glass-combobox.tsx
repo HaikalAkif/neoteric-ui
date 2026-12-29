@@ -14,6 +14,8 @@ export type GlassComboboxProps = Pick<GlassPaneProps, 'look' | 'appearance' | 'p
   onChange: (value: string) => void
   placeholder?: string
   hint?: string
+  /** What is wrong. It takes the place of the hint. */
+  error?: string
   /** Shown when nothing fits what was typed. */
   empty?: string
   /** Sends the value with a form. */
@@ -23,7 +25,7 @@ export type GlassComboboxProps = Pick<GlassPaneProps, 'look' | 'appearance' | 'p
 }
 
 /** One choice from a long list, found by typing part of it. */
-export function GlassCombobox({ label, options, value, onChange, placeholder = 'Type to find', hint, empty = 'Nothing fits that', name, disabled, className = '', ...glass }: GlassComboboxProps) {
+export function GlassCombobox({ label, options, value, onChange, placeholder = 'Type to find', hint, error, empty = 'Nothing fits that', name, disabled, className = '', ...glass }: GlassComboboxProps) {
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -99,6 +101,7 @@ export function GlassCombobox({ label, options, value, onChange, placeholder = '
         {...glass}
         label={label}
         hint={hint}
+        error={error}
         placeholder={placeholder}
         disabled={disabled}
         value={typed ?? chosen?.label ?? ''}
@@ -118,6 +121,22 @@ export function GlassCombobox({ label, options, value, onChange, placeholder = '
         onFocus={(e) => e.currentTarget.select()}
         onBlur={close}
         onKeyDown={onKeyDown}
+        end={
+          <span
+            className="glass-chevron"
+            aria-hidden="true"
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => {
+              if (open) return close()
+              root.current!.querySelector('input')!.focus()
+              show()
+            }}
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </span>
+        }
       />
       {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
       {open && (
@@ -126,6 +145,11 @@ export function GlassCombobox({ label, options, value, onChange, placeholder = '
             {found.map((option, i) => (
               <div key={option.value} id={`${id}-${i}`} role="option" aria-selected={option.value === value} data-lens-on={i === at ? '' : undefined} onPointerMove={() => i !== at && setAt(i)} onClick={() => take(i)}>
                 <span>{option.label}</span>
+                {option.value === value && (
+                  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m3 8.5 3.5 3.5L13 5" />
+                  </svg>
+                )}
               </div>
             ))}
             {!found.length && <p>{empty}</p>}

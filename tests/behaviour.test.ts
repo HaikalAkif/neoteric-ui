@@ -201,3 +201,88 @@ test('chat sends, streams, stops, and stays where someone scrolled', async ({ pa
   await expect.poll(gap).toBeLessThan(2)
   await expect(page.getByRole('button', { name: 'Latest' })).toHaveCount(0)
 })
+
+test('split: the border goes on after a flick, gives way at its limits and springs back', async ({ page }) => {
+  await open(page, 'split')
+  const handle = page.getByRole('separator')
+  const press = () => page.locator('.glass-split').evaluate((e) => Math.abs(Number(e.style.getPropertyValue('--press'))))
+  const at = async () => {
+    const box = (await handle.boundingBox())!
+    return [box.x + box.width / 2, box.y + box.height / 2] as const
+  }
+  const [x, y] = await at()
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 200, y, { steps: 5 })
+  await page.mouse.move(x + 600, y, { steps: 5 })
+  expect(await press()).toBeGreaterThan(0.5)
+  await expect(handle).toHaveAttribute('aria-valuenow', '75')
+  await page.mouse.up()
+  await expect.poll(press).toBe(0)
+
+  await handle.press('Enter')
+  await expect(handle).toHaveAttribute('aria-valuenow', '42')
+  await expect.poll(async () => Math.abs((await at())[0] - x)).toBeLessThan(1)
+  await handle.press('ArrowLeft')
+  await expect(handle).toHaveAttribute('aria-valuenow', '38')
+  await handle.press('Home')
+  await expect(handle).toHaveAttribute('aria-valuenow', '25')
+})
+
+test('a press that begins inside a dialog does not close it', async ({ page }) => {
+  await open(page, 'dialog')
+  await page.getByRole('button').first().click()
+  const title = (await page.getByRole('dialog').getByRole('heading').boundingBox())!
+  await page.mouse.move(title.x + 10, title.y + 10)
+  await page.mouse.down()
+  await page.mouse.move(10, 10, { steps: 4 })
+  await page.mouse.up()
+  await expect(page.locator('dialog[open]')).toHaveCount(1)
+  await page.mouse.click(10, 10)
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
+})
+
+test('menu: a letter finds an action, and arrow up opens it at the end', async ({ page }) => {
+  await open(page, 'menu')
+  const button = page.getByRole('button').first()
+  await button.focus()
+  await page.keyboard.press('ArrowUp')
+  await expect(page.getByRole('menuitem').last()).toBeFocused()
+  const first = page.getByRole('menuitem').first()
+  await page.keyboard.press((await first.locator('span').textContent())![0].toLowerCase())
+  await expect(first).toBeFocused()
+})
+
+test('the keyboard keeps its place at the ends', async ({ page }) => {
+  await open(page, 'dock')
+  const buttons = page.getByRole('toolbar').getByRole('button')
+  await buttons.first().focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(buttons.last()).toBeFocused()
+  await page.keyboard.press('ArrowRight')
+  await expect(buttons.first()).toBeFocused()
+
+  await open(page, 'pagination')
+  const back = page.getByRole('button', { name: 'Previous page' })
+  await back.focus()
+  for (let i = 0; i < 12; i++) await page.keyboard.press('Enter')
+  await expect(page.locator('[aria-current=page]')).toHaveText('1')
+  await expect(back).toHaveAttribute('aria-disabled', 'true')
+  await expect(back).toBeFocused()
+
+  await open(page, 'notifications')
+  const cards = page.locator('.glass-notes li')
+  const title = await cards.nth(1).locator('strong').textContent()
+  await cards.first().getByRole('button', { name: /^Dismiss/ }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: `Dismiss ${title}` })).toBeFocused()
+})
+
+test('combobox opens from its arrow and ticks the chosen one', async ({ page }) => {
+  await open(page, 'combobox')
+  await page.locator('.glass-chevron').click()
+  await expect(page.getByRole('combobox')).toBeFocused()
+  await expect(page.locator('[role=option][aria-selected=true] svg')).toHaveCount(1)
+  await page.locator('.glass-chevron').click()
+  await expect(page.getByRole('listbox')).toHaveCount(0)
+})

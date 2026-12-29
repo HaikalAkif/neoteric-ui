@@ -8,7 +8,7 @@ export type GlassCodeProps = Pick<GlassPaneProps, 'look' | 'appearance' | 'plain
   label: string
   value: string
   onChange: (value: string) => void
-  /** How many signs it has. 6 by default. */
+  /** How many characters it has. 6 by default. */
   length?: number
   /** Runs when the last one is in. */
   onComplete?: (value: string) => void

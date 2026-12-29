@@ -7,7 +7,7 @@ export default function ButtonDemo() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12 }}>
       <GlassButton onClick={() => setSaved(!saved)}>{saved ? 'Saved' : 'Save the photo'}</GlassButton>
-      <GlassButton appearance="light">Share</GlassButton>
+      <GlassButton tone="strong">Share</GlassButton>
       <GlassButton disabled>Print</GlassButton>
     </div>
   )

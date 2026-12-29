@@ -139,6 +139,8 @@ export function GlassTimeline<Event extends GlassTimelineEvent>({ label, events,
               .sort((a, b) => a.start - b.start)
               .map((event) => {
                 const { column, columns } = place.get(event.id)!
+                // Beside others it is narrow: the times go on two lines, or only the start is shown.
+                const tall = ((event.end - event.start) / 60) * hour > 66
                 return (
                   <button
                     key={event.id}
@@ -156,7 +158,10 @@ export function GlassTimeline<Event extends GlassTimelineEvent>({ label, events,
                     onClick={(e) => (e.detail === 0 || !dragged.current) && onOpen?.(event)}
                   >
                     <strong>{event.title}</strong>
-                    <span>{time.span(event)}</span>
+                    <span data-tall={tall ? '' : undefined} aria-hidden={(columns > 1 && !tall) || undefined}>
+                      {columns > 1 && !tall ? time.of(event.start) : time.span(event)}
+                    </span>
+                    {columns > 1 && !tall && <span className="glass-unseen">{time.span(event)}</span>}
                   </button>
                 )
               })}

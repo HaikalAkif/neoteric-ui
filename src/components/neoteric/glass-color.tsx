@@ -137,7 +137,7 @@ export function GlassColor({ label, value, onChange, swatches, className = '', s
         )}
       </div>
       {swatches && (
-        <div className="glass-color-swatches">
+        <div className="glass-color-swatches" style={{ '--across': Math.min(8, swatches.length) } as CSSProperties}>
           {swatches.map((swatch) => (
             <button key={swatch} type="button" aria-label={swatch} aria-pressed={tidy(swatch) === hex} style={{ backgroundColor: swatch }} onClick={() => take(swatch)} />
           ))}

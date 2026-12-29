@@ -146,15 +146,15 @@ export function GlassDeck<Card extends GlassDeckCard>({ label, cards, children, 
         {!card && <li className="glass-deck-empty">{empty}</li>}
       </ul>
       <div className="glass-deck-row">
-        <GlassButton {...glass} disabled={!card} onClick={() => decide('left')}>
+        <GlassButton {...glass} aria-disabled={!card || undefined} onClick={() => decide('left')}>
           {left}
         </GlassButton>
-        <GlassButton {...glass} disabled={!at} aria-label="Undo" onClick={undo}>
+        <GlassButton {...glass} aria-disabled={!at || undefined} aria-label="Undo" onClick={undo}>
           <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M7 4 3.5 7.5 7 11M4 7.5h7.5a4.5 4.5 0 0 1 0 9H8" />
           </svg>
         </GlassButton>
-        <GlassButton {...glass} disabled={!card} onClick={() => decide('right')}>
+        <GlassButton {...glass} aria-disabled={!card || undefined} onClick={() => decide('right')}>
           {right}
         </GlassButton>
       </div>

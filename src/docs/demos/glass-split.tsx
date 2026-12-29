@@ -9,7 +9,7 @@ export default function SplitDemo() {
       </>
       <>
         <strong>Saturday</strong>
-        <p>Drag the handle between the two. Press it twice to put it back.</p>
+        <p>Drag the handle, or flick it. Press it twice to put it back.</p>
       </>
     </GlassSplit>
   )

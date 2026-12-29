@@ -247,6 +247,43 @@
 .glass-button:active {
   scale: 0.985;
 }
+/* The one main action of a place is filled. Red is for what cannot be undone. */
+:is(.glass-button, .glass-press)[data-tone] {
+  --tone: var(--glass-ink);
+  --on-tone: light-dark(#fff, #0d0e12);
+}
+:is(.glass-button, .glass-press)[data-tone='danger'] {
+  --tone: #cf2430;
+  --on-tone: #fff;
+}
+.glass-button[data-tone] {
+  border-color: transparent;
+  background: var(--tone);
+  color: var(--on-tone);
+}
+.glass-button[data-tone]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tone) 86%, var(--on-tone));
+}
+.glass-press[data-tone] .glass-press-face {
+  background: var(--tone);
+  transition: background 0.2s;
+}
+.glass-press[data-tone]:hover:not(:disabled) .glass-press-face {
+  background: color-mix(in srgb, var(--tone) 86%, var(--on-tone));
+}
+.glass-press[data-tone] .glass-press-text {
+  color: var(--on-tone);
+}
+:is(.glass-button, .glass-press, .glass-icon-button, .glass-pages > button)[aria-disabled='true']:not([aria-busy]) {
+  cursor: default;
+}
+.glass-press[aria-disabled='true']:not([aria-busy]) .glass-press-text,
+.glass-button[aria-disabled='true']:not([aria-busy]) {
+  opacity: 0.55;
+}
+:is(.glass-icon-button, .glass-pages > button)[aria-disabled='true'] {
+  opacity: 0.4;
+}
 
 .glass-range {
   text-align: start;
@@ -343,22 +380,43 @@
   inset: 4px auto 4px 4px;
   width: 18px;
   border-radius: 50%;
-  background: var(--glass-ink);
-  transition: translate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  background: var(--glass-ink-soft);
+  transition:
+    translate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    width 0.2s;
+}
+/* The knob gets longer under the hand, like a drop that is about to go. */
+.glass-switch:active input:not(:disabled)::before {
+  width: 22px;
 }
 .glass-switch input:checked {
-  background: var(--glass-line);
+  border-color: var(--glass-ink);
+  background: var(--glass-ink);
 }
 .glass-switch input:checked::before {
+  background: light-dark(#fff, #0d0e12);
   translate: 18px;
+}
+.glass-switch:active input:checked:not(:disabled)::before {
+  translate: 14px;
 }
 
 .glass-pane :is(button, input):focus-visible {
   outline: 2px solid var(--glass-ink);
   outline-offset: 2px;
 }
-.glass-command .glass-pane input {
+.glass-command .glass-pane input,
+.glass-pane .glass-range input:focus-visible {
   outline: 0;
+}
+/* The ring is on the knob: around the whole line it would run through the words above it. */
+.glass-range input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
+}
+.glass-range input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
 }
 
 /* A glass button by itself. */
@@ -607,6 +665,20 @@
 }
 .glass-select-button svg {
   grid-area: 1 / 2 / 3 / 3;
+}
+.glass-chevron {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  cursor: pointer;
+}
+:is(.glass-select-button, .glass-chevron, .glass-user) svg {
+  transition: rotate 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+:is(.glass-select-button, .glass-user)[aria-expanded='true'] svg,
+.glass-select:has([aria-expanded='true']) .glass-chevron svg {
+  rotate: 180deg;
 }
 .glass-list {
   width: 100%;
@@ -1156,10 +1228,6 @@
 }
 .glass-pages > button:focus-visible {
   outline-offset: -2px;
-}
-.glass-pages > button:disabled {
-  opacity: 0.4;
-  cursor: default;
 }
 @media (max-width: 480px) {
   .glass-pages > [data-near] {
@@ -2408,7 +2476,8 @@ button.glass-note-body {
   overflow: hidden;
   border: 1px solid var(--glass-line);
   border-radius: calc(10px * var(--glass-corners, 1));
-  background: none;
+  /* The lines of the hours do not run through the words. */
+  background: light-dark(rgb(255 255 255 / 0.5), rgb(0 0 0 / 0.36));
   color: inherit;
   font: inherit;
   font-size: 14px;
@@ -2455,6 +2524,9 @@ button.glass-note-body {
 .glass-timeline-events span {
   color: var(--glass-ink-soft);
   font-size: 13px;
+}
+.glass-timeline-events [data-tall] {
+  white-space: normal;
 }
 .glass-timeline-events [data-short] {
   padding-block: 0;
@@ -2565,14 +2637,37 @@ button.glass-note-body {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
+  /* Higher than the line it shows, so that a finger finds it. */
+  height: 40px;
+  margin: -8px 0;
+  border-radius: calc(12px * var(--glass-corners, 1));
+  background: none;
+  cursor: pointer;
+}
+.glass-color-hue::-webkit-slider-runnable-track {
   height: 16px;
-  margin: 4px 0;
   border-radius: calc(8px * var(--glass-corners, 1));
   background: linear-gradient(to right, #f00, #ff0 16.7%, #0f0 33.3%, #0ff 50%, #00f 66.7%, #f0f 83.3%, #f00);
-  cursor: pointer;
+}
+.glass-color-hue::-moz-range-track {
+  height: 16px;
+  border-radius: calc(8px * var(--glass-corners, 1));
+  background: linear-gradient(to right, #f00, #ff0 16.7%, #0f0 33.3%, #0ff 50%, #00f 66.7%, #f0f 83.3%, #f00);
+}
+.glass-pane .glass-color-hue:focus-visible {
+  outline: 0;
+}
+.glass-color-hue:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
+}
+.glass-color-hue:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--glass-ink);
+  outline-offset: 2px;
 }
 .glass-color-hue::-webkit-slider-thumb {
   -webkit-appearance: none;
+  margin-top: -4px;
   width: 24px;
   height: 24px;
   border: 3px solid #fff;
@@ -2620,14 +2715,14 @@ button.glass-note-body {
   border-color: var(--glass-ink);
   border-style: dashed;
 }
+/* They share the width, so that none is left alone on a second line. */
 .glass-color-swatches {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(var(--across, 6), minmax(0, var(--swatch, 32px)));
   gap: 8px;
 }
 .glass-color-swatches button {
-  width: 32px;
-  height: 32px;
+  aspect-ratio: 1;
   padding: 0;
   border: 1px solid var(--glass-line);
   border-radius: calc(10px * var(--glass-corners, 1));
@@ -2638,7 +2733,7 @@ button.glass-note-body {
   outline-offset: 2px;
 }
 
-/* A code, one sign to a cell. */
+/* A code, one character to a cell. */
 .glass-code {
   width: fit-content;
   min-width: 0;
@@ -2796,11 +2891,20 @@ button.glass-note-body {
   grid-template-rows: var(--split);
   grid-template-columns: minmax(0, 1fr);
 }
+/* --press goes from -1, pushed against its smallest, to 1, against its largest. A pane that is pressed bulges. */
 .glass-split-pane {
+  --bulge: calc(1 + 0.04 * max(0, var(--press, 0)) - 0.012 * max(0, -1 * var(--press, 0)));
   min-width: 0;
   min-height: 0;
   padding: 20px;
   overflow: auto;
+  scale: 1 var(--bulge);
+}
+.glass-split-pane:first-child {
+  --bulge: calc(1 + 0.04 * max(0, -1 * var(--press, 0)) - 0.012 * max(0, var(--press, 0)));
+}
+.glass-split[data-stacked] > .glass-split-pane {
+  scale: var(--bulge) 1;
 }
 .glass-split-handle {
   position: relative;
@@ -2823,14 +2927,18 @@ button.glass-note-body {
 .glass-split[data-stacked] > .glass-split-handle::before {
   inset: -6px 0;
 }
+/* --pace goes from 0, at rest, to 1, a quick flick. The handle gets thicker and shorter with it, like a drop. */
 .glass-split-handle::after {
   content: '';
   width: 5px;
   height: 40px;
   border-radius: 3px;
   background: #fff;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
-  transition: height 0.2s;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.25),
+    0 0 calc(18px * var(--pace, 0)) rgb(255 255 255 / 0.9);
+  scale: calc(1 + 1.2 * var(--pace, 0)) calc(1 - 0.4 * var(--pace, 0) + 0.25 * max(var(--press, 0), -1 * var(--press, 0)));
+  transition: height 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .glass-split-handle:is(:hover, :active)::after {
   height: 64px;
@@ -2838,7 +2946,8 @@ button.glass-note-body {
 .glass-split[data-stacked] > .glass-split-handle::after {
   width: 40px;
   height: 5px;
-  transition: width 0.2s;
+  scale: calc(1 - 0.4 * var(--pace, 0) + 0.25 * max(var(--press, 0), -1 * var(--press, 0))) calc(1 + 1.2 * var(--pace, 0));
+  transition: width 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .glass-split[data-stacked] > .glass-split-handle:is(:hover, :active)::after {
   width: 64px;
@@ -3060,13 +3169,13 @@ button.glass-note-body {
   rotate: 180deg;
 }
 .glass-table .glass-table-tick {
-  width: 40px;
-  padding-right: 0;
+  width: 48px;
+  padding: 0;
 }
 .glass-table .glass-check {
   display: block;
   min-height: 0;
-  padding: 10px 0;
+  padding: 10px 12px;
 }
 .glass-table .glass-table-none {
   height: 96px;
@@ -3200,6 +3309,11 @@ button.glass-note-body {
   flex: 1 1 96px;
   width: 96px;
   height: 32px;
+}
+
+/* The browser's own arrow for its suggestions says no more than the words do. */
+.glass-tags-row input::-webkit-calendar-picker-indicator {
+  display: none !important;
 }
 
 /* A list of fields. */
@@ -4529,9 +4643,8 @@ button.glass-note-body {
   .glass-tree li {
     min-height: 44px;
   }
-  .glass-color-swatches button {
-    width: 40px;
-    height: 40px;
+  .glass-color-swatches {
+    --swatch: 40px;
   }
   .glass-split-handle::before {
     inset: 0 -14px;

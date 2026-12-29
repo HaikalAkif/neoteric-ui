@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 
+import { fromBackdrop } from './engine/backdrop'
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 
 export type Command = { id: string; label: string; group: string; hint?: string; words?: string; run: () => void }
@@ -42,6 +43,8 @@ export function GlassCommand({ open, onClose, commands, placeholder = 'Type a co
     command.run()
   }
   const onKeyDown = (e: KeyboardEvent) => {
+    // Enter also ends a word that is written with an input method.
+    if (e.nativeEvent.isComposing) return
     const to = { ArrowDown: current + 1, ArrowUp: current - 1, Home: 0, End: found.length - 1 }[e.key]
     if (e.key === 'Enter') {
       e.preventDefault()
@@ -55,7 +58,7 @@ export function GlassCommand({ open, onClose, commands, placeholder = 'Type a co
   }
 
   return (
-    <dialog ref={dialog} className={`glass-command ${className}`} aria-label="Commands" onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
+    <dialog ref={dialog} className={`glass-command ${className}`} aria-label="Commands" onClose={onClose} {...fromBackdrop(onClose)}>
       <GlassPane radius={22} lensRadius={12} {...pane} present={open} lensOn={open && found.length ? row : null}>
         <input
           role="combobox"
@@ -91,7 +94,7 @@ export function GlassCommand({ open, onClose, commands, placeholder = 'Type a co
             </div>
           ))}
         </div>
-        {!found.length && <p className="glass-command-none">Nothing matches “{text}”.</p>}
+        <div role="status">{!found.length && <p className="glass-command-none">Nothing matches “{text}”.</p>}</div>
       </GlassPane>
     </dialog>
   )

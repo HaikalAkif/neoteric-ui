@@ -36,6 +36,10 @@ export type Page = {
   demo?: string
   /** What the shadcn CLI installs. */
   item?: string
+  /** The large title, when it says more than the name in the lists. */
+  heading?: string
+  /** Kept out of search engines, so that it does not stand in for the pages people look for. */
+  quiet?: true
   sections: { title: string; body: Block[] }[]
 }
 
@@ -73,7 +77,7 @@ const FALLBACK = 'Without WebGL2 the pane is drawn with CSS: blur, tint and a li
 
 const INSTALL: Page['sections'] = [
   {
-    title: 'With shadcn',
+    title: 'Install with shadcn',
     body: [
       'In a project that already uses shadcn:',
       { run: addCommand('glass-dock') },
@@ -81,7 +85,7 @@ const INSTALL: Page['sections'] = [
     ],
   },
   {
-    title: 'Without shadcn',
+    title: 'Install without shadcn',
     body: [
       'The components do not need Tailwind or a `components.json`. This copies all of them into any React project:',
       { run: 'degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric' },
@@ -100,18 +104,23 @@ const LICENCE: Page['sections'][number] = {
 export const pages: Page[] = [
   {
     path: '/docs',
-    title: 'Introduction',
-    summary: 'Glass surfaces for React that bend what is behind them.',
-    about: 'What Neoteric UI is: large glass surfaces for React, drawn with WebGL2, that bend the backdrop at the rim and keep the text on them readable.',
+    title: 'Get started',
+    heading: 'Get started with Neoteric UI',
+    summary: 'Liquid glass components for React that bend what is behind them. One command adds the first one to your project.',
+    about: 'Get started with Neoteric UI: add liquid glass components to a React project with one command, with or without shadcn, and put your first pane on a page.',
     group: 'Start',
     sections: [
       {
         title: 'What it is',
         body: [
-          'Neoteric UI is a set of glass surfaces: panes, docks, windows, dialogs and the controls that go on them. They are clear in the middle and bend the backdrop at the rim, and a lens inside them glides to what is selected.',
-          RELEASED ? 'You copy the source into your project and own it. The components need React 19 and nothing else.' : 'You will copy the source into your project and own it. The components need React 19 and nothing else.',
-          RELEASED ? 'It is in development. Names and props can still change.' : 'It is in development and not released yet. The previews in these docs are live, and names and props can still change.',
+          'Neoteric UI is a set of glass surfaces for React: panes, docks, windows, dialogs and the controls that go on them. They are clear in the middle and bend the backdrop at the rim, and a lens inside them glides to what is selected.',
+          'You copy the source into your project and own it. The components need React 19 and nothing else. See all of them, live, in the [gallery](/gallery).',
         ],
+      },
+      ...INSTALL,
+      {
+        title: 'First pane',
+        body: ['Glass needs a scene around it. The scene paints the backdrop, and every pane inside bends it.', { code: SCENE, file: 'page.tsx' }],
       },
       {
         title: 'The one rule',
@@ -131,24 +140,11 @@ export const pages: Page[] = [
               'Without WebGL2 you get plain CSS glass.',
             ],
           },
+          'It is in development. Names and props can still change, and the [changelog](/changelog) says so when they do.',
         ],
       },
-      { title: 'Next', body: [RELEASED ? '[Install a component](/docs/installation), or try your own picture in the [glass lab](/lab).' : 'Look at the [components](/docs/glass-pane), or try your own picture in the [glass lab](/lab).'] },
-    ],
-  },
-  {
-    path: '/docs/installation',
-    title: 'Installation',
-    summary: RELEASED ? 'One command per component. The files land in your project.' : 'It opens with the first release. Here is how it will work.',
-    about: 'How Neoteric UI gets into a React project, with or without shadcn and Tailwind, and how to put the first glass pane on a page.',
-    group: 'Start',
-    sections: [
-      ...(RELEASED ? INSTALL : [{ title: 'Not released yet', body: ['The source is private while the first set of components is being made. When it opens, one shadcn command will add a component to your project, and one copy command will do the same for projects without shadcn. The components do not need Tailwind.'] }]),
-      {
-        title: 'First pane',
-        body: ['Glass needs a scene around it. The scene paints the backdrop, and every pane inside bends it.', { code: SCENE, file: 'page.tsx' }],
-      },
-      ...(RELEASED ? [LICENCE] : []),
+      LICENCE,
+      { title: 'Next', body: ['Change the glass with its [four knobs](/docs/material), or try your own picture in the [glass lab](/lab).'] },
     ],
   },
   {
@@ -370,6 +366,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-dialog',
     title: 'Glass Dialog',
+    badge: 'Updated',
     summary: 'Asks one thing over the whole page, which dims and waits.',
     about: 'A modal glass dialog for React on the native dialog element: focus stays inside, Escape closes it, and the page dims. Live preview, code and props.',
     group: 'Surfaces',
@@ -383,10 +380,10 @@ Do not write your own glass shader, and do not edit the files in components/neot
           {
             props: [
               ['open', 'boolean', 'Shows the dialog. Required.'],
-              ['onClose', '() => void', 'Runs on Escape and on a press outside. Required.'],
+              ['onClose', '() => void', 'Runs on Escape and on a press that begins outside. Required.'],
               ['title', 'string', 'The question. Required.'],
               ['description', 'ReactNode', 'A line that explains it.'],
-              ['children', 'ReactNode', 'The answers, in a row.'],
+              ['children', 'ReactNode', 'The answers, in a row. Give the main one a [tone](/docs/glass-button).'],
             ],
           },
           PANE_PROPS,
@@ -573,7 +570,8 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-split',
     title: 'Glass Split',
-    summary: 'Two panes that share their room, with a handle to move the border.',
+    badge: 'Updated',
+    summary: 'Two panes that share their room. The border between them can be dragged and flicked, and gives way at its limits.',
     about: 'Resizable split panes for React with a drag handle, arrow keys, limits and double click to reset, in glass. Live preview, code and props.',
     group: 'Surfaces',
     demo: 'glass-split',
@@ -590,11 +588,13 @@ Do not write your own glass shader, and do not edit the files in components/neot
               ['start', 'number', 'The share of the first pane, in percent. 50 by default.'],
               ['min, max', 'number', 'How small and how large the first pane may get. 20 and 80 by default.'],
               ['stacked', 'boolean', 'One above the other. Give it a height.'],
+              ['onChange', '(share: number) => void', 'Called with the new share when the border has been moved, for example to remember it.'],
             ],
           },
           'It also takes `look`, `appearance`, `radius` and `plain`. All other props go to the outer element.',
         ],
       },
+      { title: 'How it moves', body: ['The border has weight. Let go of it while it moves and it goes on a little. Pulled past `min` or `max` it gives way less and less, the pressed pane bulges, and it springs back. With reduced motion it stops at once.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Move the border, or ↑ ↓ when stacked.'], ['Home, End', 'Go to the smallest or the largest.'], ['Enter', 'Puts it back where it started.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
@@ -602,6 +602,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-dock',
     title: 'Glass Dock',
+    badge: 'Updated',
     summary: 'A row of an app’s main places. A lens rests on the open one.',
     about: 'A React dock in refracting glass, with a lens that glides to the open place and follows the pointer and the keyboard. Live preview, code and props.',
     group: 'Navigation',
@@ -632,7 +633,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
           PANE_PROPS,
         ],
       },
-      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves to the next button. The lens follows.'], ['Enter or Space', 'Presses it.']] }] },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves to the next button. The lens follows.'], ['← →', 'Move along the dock and around its end.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Presses it.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -719,7 +720,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
           'It also takes the props of [Glass Button](/docs/glass-button).',
         ],
       },
-      { title: 'Keyboard', body: [{ keys: [['Enter, Space or ↓', 'Opens the menu from its button.'], ['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Runs the action.'], ['Escape', 'Closes the menu.']] }] },
+      { title: 'Keyboard', body: [{ keys: [['Enter, Space or ↓', 'Opens the menu from its button. ↑ opens it at its last action.'], ['A letter', 'Goes to the next action that starts with it.'], ['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Runs the action.'], ['Escape', 'Closes the menu.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -916,7 +917,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
               ['type', 'string', '`text`, `email`, `tel`, `url`, `number`, `textarea`, `select` or `checkbox`. `text` by default.'],
               ['required', 'boolean', 'Off by default, and then the label says that it is optional.'],
               ['options', 'GlassOption[]', 'For a select.'],
-              ['minLength, maxLength', 'number', 'The fewest and the most letters.'],
+              ['minLength, maxLength', 'number', 'The fewest and the most characters.'],
               ['check', '(value, all) => string | undefined', 'What is wrong with a value, or nothing when it is fine.'],
               ['hint, placeholder, autoComplete', 'string', 'As for an [input](/docs/glass-input).'],
             ],
@@ -931,6 +932,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-button',
     title: 'Glass Button',
+    badge: 'Updated',
     summary: 'A button that lights up under the pointer.',
     about: 'A glass button for React that refracts its backdrop and lights up under the pointer. Turns into a plain outline inside a pane. Live preview, code and props.',
     group: 'Forms',
@@ -945,10 +947,11 @@ Do not write your own glass shader, and do not edit the files in components/neot
             props: [
               ['look', 'Look', 'The [four knobs](/docs/material).'],
               ['appearance', "'dark' | 'light'", 'Taken from the scene if left out.'],
+              ['tone', "'strong' | 'danger'", '`strong` fills it, for the one main action of a place. `danger` is red, for what cannot be undone. An outline or plain glass if left out.'],
               ['radius', 'number', 'Corner radius in pixels. 24 by default.'],
             ],
           },
-          'All other props go to the `button`, such as `onClick` and `disabled`.',
+          'All other props go to the `button`, such as `onClick` and `disabled`. With `aria-disabled` it looks off but keeps the keyboard’s place.',
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Presses it.']] }] },
@@ -1188,7 +1191,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
               ['label', 'string', 'Names the field. Required.'],
               ['value', 'string', 'Required.'],
               ['onChange', '(value: string) => void', 'Required.'],
-              ['length', 'number', 'How many signs it has. 6 by default.'],
+              ['length', 'number', 'How many characters it has. 6 by default.'],
               ['onComplete', '(value: string) => void', 'Runs when the last one is in.'],
               ['letters', 'boolean', 'Takes letters too, and makes them large. Off by default.'],
               ['hint', 'string', 'A line of help under the cells.'],
@@ -1273,6 +1276,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-combobox',
     title: 'Glass Combobox',
+    badge: 'Updated',
     summary: 'One choice from a long list, found by typing part of it.',
     about: 'A glass combobox for React: type to filter, arrow keys, an empty message and form support. Live preview, code and props.',
     group: 'Forms',
@@ -1292,6 +1296,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
               ['placeholder', 'string', 'Shown while nothing is chosen. `Type to find` by default.'],
               ['empty', 'string', 'Shown when nothing fits what was typed.'],
               ['hint', 'string', 'A line of help under the field.'],
+              ['error', 'string', 'What is wrong. It takes the place of the hint.'],
               ['name', 'string', 'Sends the value with a form.'],
             ],
           },
@@ -1424,6 +1429,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-switch',
     title: 'Glass Switch',
+    badge: 'Updated',
     summary: 'Turns one thing on or off at once, for use inside a pane.',
     about: 'An on/off switch for glass panes in React, built on a native checkbox with the switch role. Live preview, code and props.',
     group: 'Forms',
@@ -1676,6 +1682,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-color',
     title: 'Glass Color',
+    badge: 'Updated',
     summary: 'A colour from an area, a line of hues, or its own code.',
     about: 'A colour picker for React with a strength and brightness area, hue slider, hex field, swatches and an eyedropper. Live preview, code and props.',
     group: 'Forms',
@@ -1902,6 +1909,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-timeline',
     title: 'Glass Timeline',
+    badge: 'Updated',
     summary: 'A day of events. Drag one to another time, or stretch it from its lower edge.',
     about: 'A day view calendar for React: drag events to move, stretch to resize, overlaps side by side, with full keyboard support. Live preview, code and props.',
     group: 'Data',
@@ -2104,13 +2112,13 @@ Do not write your own glass shader, and do not edit the files in components/neot
               ['text', 'string', 'What happened.'],
               ['detail', 'string', 'A second line.'],
               ['action', '{ label, onPress }', 'One thing to do about it, such as Undo.'],
-              ['stay', 'number', 'How long it stays, in ms. 5000 by default, and 0 keeps it.'],
+              ['stay', 'number', 'How long it stays, in ms. 5000 by default, or 8000 with an action. 0 keeps it.'],
             ],
           },
           'Those are for `toast(text, options)`. Put one `GlassToaster` inside the scene. It takes `look` and `appearance`.',
         ],
       },
-      { title: 'Accessibility', body: ['Toasts are read aloud without moving the focus. The clock stops while the pointer or the focus is on one.'] },
+      { title: 'Accessibility', body: ['Toasts are read aloud without moving the focus. The clock stops while the pointer or the focus is on one. Closed by keyboard, it gives the focus back.'] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -2227,6 +2235,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-loupe',
     title: 'Glass Loupe',
+    badge: 'Updated',
     summary: 'A round lens to drag over a picture. The glass itself magnifies it.',
     about: 'A magnifying glass for images in React, drawn in WebGL with a real bent rim and sharp detail. Drag, press or use the keys. Live preview, code and props.',
     group: 'Showpieces',
@@ -2251,7 +2260,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Pictures from other sites', body: ['The picture is drawn into a canvas, so one from another site needs that site to allow it (CORS). Without that, only the plain picture is shown.'] },
-      { title: 'Keyboard', body: [{ keys: [['Arrow keys', 'Move it by 12 pixels, or by 48 with Shift.'], ['+ and −', 'Show things larger or smaller, from 1.5 to 6 times.']] }] },
+      { title: 'Keyboard', body: [{ keys: [['Arrow keys', 'Move it by 12 pixels, or by 48 with Shift.'], ['+ and −', 'Show things larger or smaller, from 1.5 to 6 times.']] }, 'By hand: pinch on the picture or on a trackpad, or press it twice.'] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -2567,7 +2576,33 @@ return (
     summary: 'What is new, what got better and what was fixed.',
     about: 'Every version of Neoteric UI: new glass components for React, improvements and fixes, with dates.',
     group: 'More',
+    quiet: true,
     sections: [
+      {
+        title: 'Version 0.10.0',
+        body: [
+          '29 December 2026. Every component looked at again, one by one.',
+          {
+            changes: [
+              ['New', 'The border of [Glass Split](/docs/glass-split) has weight: flick it and it goes on, pull it past its limits and it gives way and springs back. `onChange` tells you the new share.'],
+              ['New', '[Glass Button](/docs/glass-button) has a `tone`: `strong` for the main action, `danger` for what cannot be undone. [Glass Form](/docs/glass-form) uses it.'],
+              ['New', 'Pinch the [loupe](/docs/glass-loupe), or press it twice, to see things larger.'],
+              ['New', 'A [privacy policy](/privacy) and [terms](/terms).'],
+              ['Improved', 'A [switch](/docs/glass-switch) that is on is filled, so on and off differ at a glance.'],
+              ['Improved', 'The cards of a [wallet](/docs/glass-wallet) keep their colours in the light theme, with words that suit each colour.'],
+              ['Improved', 'A [combobox](/docs/glass-combobox) shows that it opens, ticks the chosen option, and can say what is wrong with `error`.'],
+              ['Improved', 'The [dock](/docs/glass-dock) moves by arrow keys, and a [menu](/docs/glass-menu) finds an action by its first letter.'],
+              ['Improved', 'Events in a [timeline](/docs/glass-timeline) that lie side by side show times that fit, and no lines run through them.'],
+              ['Improved', 'Everything you need to begin is on one page: [Get started](/docs).'],
+              ['Improved', 'The rail beside a page marks the section that you are reading, and lights up exactly what is on the screen.'],
+              ['Improved', 'Larger places to touch in the [color picker](/docs/glass-color) and the [table](/docs/glass-table). A [stepper](/docs/glass-stepper) no longer changes when a finger only scrolls past.'],
+              ['Fixed', 'Marking text in a [dialog](/docs/glass-dialog), [drawer](/docs/glass-drawer) or [command palette](/docs/glass-command) past its edge closed it.'],
+              ['Fixed', 'The keyboard lost its place at the ends of [pagination](/docs/glass-pagination), [calendar](/docs/glass-calendar) and [deck](/docs/glass-deck), and after closing a [notification](/docs/glass-notifications) or [toast](/docs/glass-toast).'],
+              ['Fixed', 'The parts of a [donut](/docs/glass-donut) always add up to 100%.'],
+            ],
+          },
+        ],
+      },
       {
         title: 'Version 0.9.2',
         body: ['29 December 2026. A name with a shape of its own.', { changes: [['Improved', 'The name on the [landing page](/) is set in MuseoModerno, with a curved N.']] }],
@@ -2750,6 +2785,101 @@ return (
             ],
           },
         ],
+      },
+    ],
+  },
+  {
+    path: '/privacy',
+    title: 'Privacy policy',
+    summary: 'This site has no accounts, no ads and no trackers. Here is the little that does happen.',
+    about: 'What the Neoteric UI website does with your data: no accounts, no ads, no trackers. What stays in your browser, and what the host sees.',
+    group: 'More',
+    quiet: true,
+    sections: [
+      {
+        title: 'In short',
+        body: [
+          'Last changed on 29 December 2026.',
+          {
+            list: [
+              'You do not need an account, and we never ask for your name or address.',
+              'There are no ads, no analytics scripts and no cookies of our own.',
+              'What you type, drop or draw in a preview stays in your browser.',
+              'The components send nothing anywhere, in this site or in yours.',
+            ],
+          },
+          '“We” is HaikalAkif, who makes Neoteric UI. This policy is about the website neoteric-ui.haikalakif.com.',
+        ],
+      },
+      {
+        title: 'What stays in your browser',
+        body: [
+          'The site remembers three choices in the local storage of your browser. They are not sent to us:',
+          {
+            list: ['`theme`: whether you chose the light or the dark theme.', '`glass`: the glass that you tuned, if you did.', '`runner`: the package manager that install commands are shown for.'],
+          },
+          'Clear the data of this site in your browser and they are gone. A picture that you open in the [glass lab](/lab) is only read by the page itself. It is not uploaded, and closing the page forgets it.',
+        ],
+      },
+      {
+        title: 'What the host sees',
+        body: [
+          'The site is delivered by [Cloudflare](https://www.cloudflare.com/privacypolicy/). As with every website, your browser has to tell it your IP address, the page you ask for and what kind of browser you use. Cloudflare uses this to deliver the site and to protect it from attacks. For that protection it may set a cookie of its own, and your browser may tell it when a page could not be reached.',
+          'We see totals from Cloudflare and from Google Search, such as the number of visits, countries and search words. They do not tell us who you are.',
+        ],
+      },
+      {
+        title: 'Other sites',
+        body: ['The code lives on GitHub. When you visit it, install a component or write there, the [privacy statement of GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) counts. What you write in an issue is public.'],
+      },
+      {
+        title: 'Your rights',
+        body: ['Many laws let you ask what is kept about you, and have it put right or deleted. We keep nothing that we could connect to you, apart from what you write to us on GitHub, which you can change or delete there yourself.'],
+      },
+      {
+        title: 'Changes and questions',
+        body: [`If the site starts to do something else, this page changes first, with a new date at the top. For a question, [open an issue on GitHub](${REPO}/issues). Issues are public, so leave out anything private.`],
+      },
+    ],
+  },
+  {
+    path: '/terms',
+    title: 'Terms of service',
+    summary: 'The rules for this website and for the components, in plain words.',
+    about: 'The terms for the Neoteric UI website and its open source components: the MIT licence, fair use of the site, and no warranty.',
+    group: 'More',
+    quiet: true,
+    sections: [
+      {
+        title: 'What this covers',
+        body: ['Last changed on 29 December 2026.', 'These terms are between you and HaikalAkif, who makes Neoteric UI. They are for the website neoteric-ui.haikalakif.com. By using the site you agree to them. If you do not, please do not use it.'],
+      },
+      {
+        title: 'The components',
+        body: [
+          `The code is free and open source under the [MIT licence](${REPO}/blob/main/LICENSE). You may use it, change it and sell what you make with it, also at work. Keep the licence and the notices that come with the code. Where these terms and the licence differ about the code, the licence counts.`,
+          'Some parts come from other open source projects under their own licences. Their notices are in `engine/THIRD-PARTY-NOTICES.md`.',
+          'The licence is for the code and not for the name. Please do not present your own version as the official Neoteric UI.',
+        ],
+      },
+      {
+        title: 'The website',
+        body: ['The site is free to use and needs no account. Do not try to break it, overload it or get around its protection, and do not use it for anything against the law. The names, trips and prices in the previews are made up.'],
+      },
+      {
+        title: 'No warranty',
+        body: [
+          'The site and the components are given as they are. We work with care, but we do not promise that they are free of mistakes, that they fit your purpose or that the site is always there. Test what you use before you rely on it.',
+          'As far as the law allows, we are not liable for damage that comes from using the site or the components. Nothing here takes away rights that the law gives you and that cannot be waived.',
+        ],
+      },
+      {
+        title: 'Other sites',
+        body: ['Links lead to sites that we do not run, such as GitHub. Their own terms count there.'],
+      },
+      {
+        title: 'Changes and questions',
+        body: [`Names, props and pages can change, and so can these terms. The date at the top says when they last did. For a question, [open an issue on GitHub](${REPO}/issues). What happens with your data is in the [privacy policy](/privacy).`],
       },
     ],
   },

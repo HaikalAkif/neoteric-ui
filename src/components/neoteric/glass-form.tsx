@@ -51,7 +51,7 @@ export function GlassForm({ title, detail, fields, start, onSend, send = 'Send',
     // The browser knows what an address looks like, and says it in the visitor's language.
     const input = form.current!.elements.namedItem(f.name)
     if ((input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) && input.type !== 'hidden' && !input.validity.valid) return input.validationMessage
-    if (f.minLength && value.length < f.minLength) return `At least ${f.minLength} letters`
+    if (f.minLength && value.length < f.minLength) return `At least ${f.minLength} characters`
     return f.check?.(value, all)
   }
   const set = (f: GlassFormField, value: string) => {
@@ -107,7 +107,7 @@ export function GlassForm({ title, detail, fields, start, onSend, send = 'Send',
             </div>
           )
         })}
-        <GlassAction type="submit" state={state} busy="Sending" done={sent} failed="Not sent. Try again">
+        <GlassAction type="submit" tone="strong" state={state} busy="Sending" done={sent} failed="Not sent. Try again">
           {send}
         </GlassAction>
         <span role="status" className="glass-unseen">

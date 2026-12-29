@@ -14,6 +14,8 @@ import { Route as SiteRouteRouteImport } from './routes/_site/route'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as SiteChangelogRouteImport } from './routes/_site/changelog'
+import { Route as SitePrivacyRouteImport } from './routes/_site/privacy'
+import { Route as SiteTermsRouteImport } from './routes/_site/terms'
 import { Route as PreviewNameRouteImport } from './routes/preview.$name'
 import { Route as SiteDocsIndexRouteImport } from './routes/_site/docs/index'
 import { Route as SiteDocsSlugRouteImport } from './routes/_site/docs/$slug'
@@ -42,6 +44,16 @@ const SiteChangelogRoute = SiteChangelogRouteImport.update({
   path: '/changelog',
   getParentRoute: () => SiteRouteRoute,
 } as any)
+const SitePrivacyRoute = SitePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteTermsRoute = SiteTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
 const PreviewNameRoute = PreviewNameRouteImport.update({
   id: '/preview/$name',
   path: '/preview/$name',
@@ -63,6 +75,8 @@ export interface FileRoutesByFullPath {
   '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
   '/changelog': typeof SiteChangelogRoute
+  '/privacy': typeof SitePrivacyRoute
+  '/terms': typeof SiteTermsRoute
   '/preview/$name': typeof PreviewNameRoute
   '/docs/$slug': typeof SiteDocsSlugRoute
   '/docs/': typeof SiteDocsIndexRoute
@@ -72,6 +86,8 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
   '/changelog': typeof SiteChangelogRoute
+  '/privacy': typeof SitePrivacyRoute
+  '/terms': typeof SiteTermsRoute
   '/preview/$name': typeof PreviewNameRoute
   '/docs/$slug': typeof SiteDocsSlugRoute
   '/docs': typeof SiteDocsIndexRoute
@@ -83,6 +99,8 @@ export interface FileRoutesById {
   '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
   '/_site/changelog': typeof SiteChangelogRoute
+  '/_site/privacy': typeof SitePrivacyRoute
+  '/_site/terms': typeof SiteTermsRoute
   '/preview/$name': typeof PreviewNameRoute
   '/_site/docs/$slug': typeof SiteDocsSlugRoute
   '/_site/docs/': typeof SiteDocsIndexRoute
@@ -94,6 +112,8 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/lab'
     | '/changelog'
+    | '/privacy'
+    | '/terms'
     | '/preview/$name'
     | '/docs/$slug'
     | '/docs/'
@@ -103,6 +123,8 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/lab'
     | '/changelog'
+    | '/privacy'
+    | '/terms'
     | '/preview/$name'
     | '/docs/$slug'
     | '/docs'
@@ -113,6 +135,8 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/lab'
     | '/_site/changelog'
+    | '/_site/privacy'
+    | '/_site/terms'
     | '/preview/$name'
     | '/_site/docs/$slug'
     | '/_site/docs/'
@@ -163,6 +187,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteChangelogRouteImport
       parentRoute: typeof SiteRouteRoute
     }
+    '/_site/privacy': {
+      id: '/_site/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof SitePrivacyRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/terms': {
+      id: '/_site/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof SiteTermsRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
     '/preview/$name': {
       id: '/preview/$name'
       path: '/preview/$name'
@@ -189,12 +227,16 @@ declare module '@tanstack/react-router' {
 
 interface SiteRouteRouteChildren {
   SiteChangelogRoute: typeof SiteChangelogRoute
+  SitePrivacyRoute: typeof SitePrivacyRoute
+  SiteTermsRoute: typeof SiteTermsRoute
   SiteDocsSlugRoute: typeof SiteDocsSlugRoute
   SiteDocsIndexRoute: typeof SiteDocsIndexRoute
 }
 
 const SiteRouteRouteChildren: SiteRouteRouteChildren = {
   SiteChangelogRoute: SiteChangelogRoute,
+  SitePrivacyRoute: SitePrivacyRoute,
+  SiteTermsRoute: SiteTermsRoute,
   SiteDocsSlugRoute: SiteDocsSlugRoute,
   SiteDocsIndexRoute: SiteDocsIndexRoute,
 }

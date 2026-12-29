@@ -28,8 +28,9 @@ export const Foot = () => (
       <div>
         <h2>Docs</h2>
         <ul>
-          <li><Link to="/docs">Introduction</Link></li>
-          <li><Link to="/docs/$slug" params={{ slug: 'installation' }}>Installation</Link></li>
+          <li><Link to="/docs">Get started</Link></li>
+          <li><Link to="/docs/$slug" params={{ slug: 'material' }}>Material</Link></li>
+          <li><Link to="/docs/$slug" params={{ slug: 'scenes' }}>Scenes and stages</Link></li>
           <li><Link to="/docs/$slug" params={{ slug: 'ai' }}>For AI agents</Link></li>
         </ul>
       </div>
@@ -47,12 +48,18 @@ export const Foot = () => (
           <li><Link to="/gallery">Gallery</Link></li>
           <li><Link to="/changelog">Changelog</Link></li>
           <li><a href="/lab">Glass lab</a></li>
-          {RELEASED && <li><a href={REPO}>GitHub</a></li>}
+          {RELEASED && <li><a href={REPO}>Neoteric UI on GitHub</a></li>}
         </ul>
       </div>
     </nav>
     <p className="small">
-      Free and open source under the <a href={`${REPO}/blob/main/LICENSE`}>MIT licence</a>. Made by <a href="https://haikalakif.com">HaikalAkif</a>.
+      <span>
+        Free and open source under the <a href={`${REPO}/blob/main/LICENSE`}>MIT licence</a>. Made by <a href="https://haikalakif.com">HaikalAkif</a>.
+      </span>
+      <span className="legal">
+        <Link to="/privacy">Privacy policy</Link>
+        <Link to="/terms">Terms of service</Link>
+      </span>
     </p>
   </footer>
 )

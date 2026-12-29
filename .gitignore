@@ -8,6 +8,8 @@ dist
 public/llms.txt
 public/llms-full.txt
 public/changelog.md
+public/privacy.md
+public/terms.md
 public/sitemap.xml
 public/robots.txt
 public/docs

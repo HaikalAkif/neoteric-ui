@@ -30,7 +30,8 @@ export function GlassDonut({ label, parts, format = (v) => v.toLocaleString(), t
   const on = rows.find((p) => p.id === (near ?? held))
   const [element, setElement] = useState<HTMLElement | null>(null)
   const share = (v: number) => (sum ? v / sum : 0)
-  const percent = (v: number) => (share(v) > 0 && share(v) < 0.01 ? '<1%' : `${Math.round(share(v) * 100)}%`)
+  const percents = whole(rows.map((p) => share(p.value) * 100))
+  const percent = (i: number) => (rows[i].value && share(rows[i].value) < 0.01 ? '<1%' : `${percents[i]}%`)
   let start = 0
   return (
     <GlassPane radius={26} lensRadius={11} optics={quiet} {...glass} role="group" aria-label={label} className={`glass-chart glass-donut ${className}`} lensOn={on ? element : null}>
@@ -55,13 +56,13 @@ export function GlassDonut({ label, parts, format = (v) => v.toLocaleString(), t
         </div>
       </div>
       <ul role="list">
-        {rows.map((p) => (
+        {rows.map((p, i) => (
           <li key={p.id}>
             <button type="button" ref={on === p ? setElement : undefined} data-lens-on={on === p ? '' : undefined} aria-pressed={held === p.id} onPointerEnter={(e) => e.pointerType === 'mouse' && setNear(p.id)} onPointerLeave={() => setNear(null)} onClick={() => setHeld(held === p.id ? null : p.id)}>
               <i style={{ background: p.color } as CSSProperties} />
               <span>{p.label}</span>
               <b>{format(p.value)}</b>
-              <small>{percent(p.value)}</small>
+              <small>{percent(i)}</small>
             </button>
           </li>
         ))}
@@ -77,6 +78,15 @@ function fold(parts: GlassDonutPart[], other: string) {
   const rows = all.filter((p) => !small.has(p)).map((p, i) => ({ ...p, color: colorOf(i, p.color) }))
   if (small.size) rows.push({ id: '\0other', label: other, value: all.reduce((sum, p) => sum + (small.has(p) ? p.value : 0), 0), color: colorOf(6) })
   return rows
+}
+
+/** Whole numbers that still add up to 100: what rounding down leaves over goes to those that lost the most. */
+function whole(shares: number[]) {
+  const down = shares.map(Math.floor)
+  const left = Math.round(shares.reduce((a, b) => a + b, 0)) - down.reduce((a, b) => a + b, 0)
+  const order = shares.map((s, i) => [s - down[i], i]).sort((a, b) => b[0] - a[0])
+  for (const [, i] of order.slice(0, Math.max(0, left))) down[i]++
+  return down
 }
 
 const point = (a: number) => `${(100 + R * Math.sin(a)).toFixed(3)} ${(100 - R * Math.cos(a)).toFixed(3)}`

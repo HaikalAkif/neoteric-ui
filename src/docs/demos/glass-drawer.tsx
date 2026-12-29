@@ -19,7 +19,7 @@ export default function DrawerDemo() {
       <GlassDrawer open={open} onClose={() => setOpen(false)} title="Camera" side={side}>
         <p>Changes count from the next photo on.</p>
         <GlassSwitch label="Keep the raw file" checked={raw} onChange={setRaw} />
-        <GlassButton onClick={() => setOpen(false)}>Done</GlassButton>
+        <GlassButton tone="strong" onClick={() => setOpen(false)}>Done</GlassButton>
       </GlassDrawer>
     </div>
   )

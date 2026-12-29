@@ -11,5 +11,7 @@
   "routes": [{ "pattern": "neoteric-ui.haikalakif.com", "custom_domain": true }],
   // One address only, so that search engines see no copies.
   "workers_dev": false,
-  "preview_urls": false
+  // Branches can be looked at before they are merged: `wrangler preview`. Cloudflare tells search engines to stay out.
+  "preview_urls": true,
+  "previews": {}
 }

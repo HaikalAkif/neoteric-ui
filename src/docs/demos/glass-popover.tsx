@@ -14,7 +14,9 @@ export default function PopoverDemo() {
         <>
           <GlassSlider label="Text size" value={size} onChange={setSize} min={12} max={24} format={(v) => `${v} px`} />
           <GlassSwitch label="Serif letters" checked={serif} onChange={setSerif} />
-          <GlassButton onClick={close}>Done</GlassButton>
+          <GlassButton tone="strong" onClick={close}>
+            Done
+          </GlassButton>
         </>
       )}
     </GlassPopover>

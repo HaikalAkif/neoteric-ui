@@ -209,3 +209,27 @@ for (const width of [320, 375, 768, 1440])
       if (path === '/docs/glass-dock') expect(await page.locator('.demo-tune, .demo-foot .demo-glass').evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth).length)).toBe(0)
     }
   })
+
+test('privacy and terms are linked, and only what should be found is offered to search engines', async ({ page, request }) => {
+  await page.goto('/docs')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get started with Neoteric UI')
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy policy' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Privacy policy')
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Terms of service' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Terms of service')
+
+  const map = await (await request.get('/sitemap.xml')).text()
+  for (const path of ['/', '/docs', '/gallery', '/docs/glass-dock']) {
+    expect(map).toContain(`<loc>https://neoteric-ui.haikalakif.com${path}</loc>`)
+    expect(await (await request.get(path)).text()).not.toContain('noindex')
+  }
+  for (const path of ['/privacy', '/terms', '/changelog', '/lab']) {
+    expect(map).not.toContain(`${path}</loc>`)
+    expect(await (await request.get(path)).text()).toContain('noindex')
+  }
+})
+
+test('the old address of the installation page leads to the new one', async ({ page }) => {
+  await page.goto('/docs/installation')
+  expect(new URL(page.url()).pathname).toBe('/docs')
+})

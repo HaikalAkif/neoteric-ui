@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 
+import { fromBackdrop } from './engine/backdrop'
 import { follow } from './engine/follow'
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 
@@ -17,7 +18,7 @@ export function GlassDialog({ open, onClose, title, description, children, class
     } else if (!open && el.open) el.close()
   }, [open])
   return (
-    <dialog ref={dialog} className={`glass-dialog ${className}`} aria-labelledby={`${id}-title`} aria-describedby={description ? `${id}-text` : undefined} onClose={onClose} onClick={(e) => e.target === dialog.current && onClose()}>
+    <dialog ref={dialog} className={`glass-dialog ${className}`} aria-labelledby={`${id}-title`} aria-describedby={description ? `${id}-text` : undefined} onClose={onClose} {...fromBackdrop(onClose)}>
       <GlassPane radius={28} {...pane} present={open} className="glass-dialog-pane">
         <h2 id={`${id}-title`}>{title}</h2>
         {description && <p id={`${id}-text`}>{description}</p>}

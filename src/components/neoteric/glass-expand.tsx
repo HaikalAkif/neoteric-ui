@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from 'react'
 
+import { fromBackdrop } from './engine/backdrop'
 import { follow } from './engine/follow'
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 
@@ -97,7 +98,7 @@ export function GlassExpand({ title, children, more, onOpen, onClose, radius = 2
           e.preventDefault()
           hide()
         }}
-        onClick={(e) => e.target === dialog.current && hide()}
+        {...fromBackdrop(hide)}
       >
         <GlassPane {...glass} radius={radius} present={open}>
           <div className="glass-expand-body">

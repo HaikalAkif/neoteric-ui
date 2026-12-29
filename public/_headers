@@ -15,5 +15,11 @@
 /changelog.md
   X-Robots-Tag: noindex
 
+/privacy.md
+  X-Robots-Tag: noindex
+
+/terms.md
+  X-Robots-Tag: noindex
+
 /docs/*.md
   X-Robots-Tag: noindex

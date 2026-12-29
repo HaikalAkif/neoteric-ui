@@ -40,7 +40,7 @@ export default function TreeTableDemo() {
       columns={[
         { key: 'name', title: 'For' },
         { key: 'nights', title: 'Nights', align: 'end' },
-        { key: 'price', title: 'Price', align: 'end', show: (cost) => `RM ${cost.price}` },
+        { key: 'price', title: 'Price', align: 'end', show: (cost) => `RM ${cost.price.toLocaleString('en')}` },
       ]}
       open={['way']}
       style={{ maxWidth: 480 }}

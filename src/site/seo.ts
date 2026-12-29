@@ -2,15 +2,16 @@ import { SITE } from '../docs/content'
 
 const NAME = 'Neoteric UI'
 
-type About = { path: string; title: string; description: string; /** For search engines, as schema.org data. */ data?: Record<string, unknown>[] }
+type About = { path: string; title: string; description: string; /** Kept out of search engines. */ quiet?: boolean; /** For search engines, as schema.org data. */ data?: Record<string, unknown>[] }
 
 /** What search engines and link previews are told about a page. */
-export function seo({ path, title, description, data = [] }: About) {
+export function seo({ path, title, description, quiet, data = [] }: About) {
   const url = SITE + (path === '/' ? '/' : path)
   return {
     meta: [
       { title },
       { name: 'description', content: description },
+      ...(quiet ? [{ name: 'robots', content: 'noindex, follow' }] : []),
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: NAME },
       { property: 'og:title', content: title },

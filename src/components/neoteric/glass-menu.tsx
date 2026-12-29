@@ -18,6 +18,7 @@ export function GlassMenu({ label, items, align = 'start', top, ...button }: Gla
   const list = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const [at, setAt] = useState<HTMLElement | null>(null)
+  const last = useRef(false)
 
   const rows = () => [...list.current!.querySelectorAll<HTMLElement>('[role=menuitem]:not([aria-disabled])')]
   const close = (refocus = true) => {
@@ -28,7 +29,8 @@ export function GlassMenu({ label, items, align = 'start', top, ...button }: Gla
   useLayoutEffect(() => {
     if (!open) return
     keepOnScreen(list.current!)
-    rows()[0]?.focus()
+    rows().at(last.current ? -1 : 0)?.focus()
+    last.current = false
     follow(300)
   }, [open])
   useEffect(() => {
@@ -40,8 +42,9 @@ export function GlassMenu({ label, items, align = 'start', top, ...button }: Gla
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (!open) {
-      if (e.key !== 'ArrowDown') return
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
       e.preventDefault()
+      last.current = e.key === 'ArrowUp'
       return setOpen(true)
     }
     if (e.key === 'Escape') {
@@ -51,6 +54,12 @@ export function GlassMenu({ label, items, align = 'start', top, ...button }: Gla
     if (e.key === 'Tab') return close(false)
     const all = rows()
     const now = all.indexOf(document.activeElement as HTMLElement)
+    if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      // A letter goes to the next action that starts with it.
+      const after = [...all.slice(now + 1), ...all.slice(0, now + 1)]
+      const name = (row: HTMLElement) => items.find((item) => item.id === row.dataset.id)!.label.toLowerCase()
+      return after.find((row) => name(row).startsWith(e.key.toLowerCase()))?.focus()
+    }
     const to = { ArrowDown: now + 1, ArrowUp: now - 1, Home: 0, End: all.length - 1 }[e.key]
     if (to === undefined || !all.length) return
     e.preventDefault()

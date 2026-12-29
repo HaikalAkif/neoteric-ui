@@ -32,6 +32,11 @@
           "target": "@components/neoteric/glass.css"
         },
         {
+          "path": "src/components/neoteric/engine/backdrop.ts",
+          "type": "registry:component",
+          "target": "@components/neoteric/engine/backdrop.ts"
+        },
+        {
           "path": "src/components/neoteric/engine/follow.ts",
           "type": "registry:component",
           "target": "@components/neoteric/engine/follow.ts"

@@ -28,22 +28,24 @@ export function GlassTags({ label, value, onChange, placeholder = 'Add one', sug
   const [typed, setTyped] = useState('')
   const [again, setAgain] = useState<string | null>(null)
   const [news, setNews] = useState('')
-  const note = error || hint
+  const [twice, setTwice] = useState<string | null>(null)
+  const note = error || (twice ? `${twice} is there already` : hint)
   const full = value.length >= max
   const has = (all: string[], word: string) => all.find((v) => v.toLowerCase() === word.toLowerCase())
 
   const add = (text: string) => {
     const next = [...value]
-    let twice: string | null = null
+    let same: string | null = null
     for (const word of text.split(/[,\n]/).map((w) => w.trim())) {
       if (!word || next.length >= max) continue
       const had = has(next, word)
-      if (had) twice = had
+      if (had) same = had
       else next.push(word)
     }
     setTyped('')
-    setAgain(twice)
-    if (twice) setNews(`${twice} is there already`)
+    setAgain(same)
+    setTwice(same)
+    if (same) setNews(`${same} is there already`)
     if (next.length === value.length) return
     setNews(`${next.slice(value.length).join(', ')} added`)
     onChange(next)
@@ -91,7 +93,13 @@ export function GlassTags({ label, value, onChange, placeholder = 'Add one', sug
           autoComplete="off"
           aria-invalid={error ? true : undefined}
           aria-describedby={note ? `${id}-note` : undefined}
-          onChange={(e) => (/[,\n]/.test(e.target.value) || (suggestions?.includes(e.target.value) && !(e.nativeEvent as InputEvent).inputType?.startsWith('insertText')) ? add(e.target.value) : setTyped(e.target.value))}
+          onChange={(e) => {
+            setTwice(null)
+            const text = e.target.value
+            const picked = suggestions?.includes(text) && !(e.nativeEvent as InputEvent).inputType?.startsWith('insertText')
+            if (picked || /[,\n]/.test(text)) add(text)
+            else setTyped(text)
+          }}
           onKeyDown={onKeyDown}
           onBlur={() => typed.trim() && add(typed)}
         />

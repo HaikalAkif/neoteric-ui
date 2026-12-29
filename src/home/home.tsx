@@ -170,7 +170,7 @@ export default function Home() {
         </h1>
         <GlassPane {...glass} radius={20} className="about" present={!searching} data-away={searching ? '' : undefined}>
           <strong>Neoteric UI</strong>
-          <a href="/docs">Read the docs</a>
+          <a href="/docs">Get started</a>
           <p>Glass components for React, free and open source. Throw the disc, or touch the silk.</p>
         </GlassPane>
         <GlassDisc appearance={glass.appearance} />

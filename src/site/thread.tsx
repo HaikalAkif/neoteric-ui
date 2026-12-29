@@ -6,8 +6,8 @@ import { GlassScene, useScene } from '@/components/neoteric/glass-scene'
 
 import { useTheme } from './theme'
 
-/** Where the reader is: 2.5 is halfway from the third section to the fourth. */
-export type Place = { at: number; /** What is on the screen, from and to. */ seen: [number, number]; moved?: () => void }
+/** The section being read, and what is on the screen, from and to: 2.5 is the middle of the third section. */
+export type Place = { at: number; seen: [number, number]; moved?: () => void }
 
 const BEAD = 32
 const MIDDLE = 29
@@ -25,6 +25,13 @@ const middles = (list: HTMLElement | null) => [...(list?.children ?? [])].map((r
 const heightAt = (rows: number[], place: number) => {
   const i = Math.min(rows.length - 1, Math.max(0, Math.floor(place)))
   return rows[i] + ((rows[i + 1] ?? rows[i] + 18) - rows[i]) * Math.min(1, place - i)
+}
+/** The height of a part of a section on its own row: the middle of a section is the middle of its row. */
+const edgeAt = (list: HTMLElement | null, part: number) => {
+  const rows = list?.children ?? []
+  const i = Math.min(rows.length - 1, Math.max(0, Math.floor(part)))
+  const row = rows[i] as HTMLElement
+  return row.offsetTop + row.offsetHeight * Math.min(1, part - i)
 }
 const acrossAt = (place: number) => MIDDLE + SWING * Math.cos(Math.PI * place)
 
@@ -112,8 +119,9 @@ export default function Thread({ list, place }: { list: RefObject<HTMLElement | 
       ctx.lineWidth = 1.5
       ctx.strokeStyle = tones.rest
       trace(0, h)
-      // The bright part is what is on the screen.
-      const [from, to] = motion.seen.map((v) => heightAt(rows, v))
+      // The bright part is what is on the screen. The bead is always on it.
+      const from = Math.min(bead, edgeAt(list.current, motion.seen[0]))
+      const to = Math.max(bead, edgeAt(list.current, motion.seen[1]))
       const lit = ctx.createLinearGradient(0, from, 0, Math.max(to, from + 1))
       lit.addColorStop(0, tones.from)
       lit.addColorStop(0.55, tones.mid)

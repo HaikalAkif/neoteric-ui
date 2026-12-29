@@ -1,6 +1,8 @@
 import { useState } from 'react'
 
+import { GlassButton } from '@/components/neoteric/glass-button'
 import { GlassDock } from '@/components/neoteric/glass-dock'
+import { GlassSwitch } from '@/components/neoteric/glass-switch'
 import { GlassWindow } from '@/components/neoteric/glass-window'
 
 export default function WindowDemo() {
@@ -9,14 +11,11 @@ export default function WindowDemo() {
   return (
     <>
       <GlassWindow title="Focus" open={open} onClose={() => setOpen(false)} style={{ width: 300 }}>
-        <label className="glass-switch">
-          <span>Silence messages</span>
-          <input type="checkbox" role="switch" checked={quiet} onChange={(e) => setQuiet(e.target.checked)} />
-        </label>
+        <GlassSwitch label="Silence messages" checked={quiet} onChange={setQuiet} />
         {quiet && <p>Only calls from your favourites get through.</p>}
-        <button type="button" className="glass-button" onClick={() => setOpen(false)}>
+        <GlassButton tone="strong" onClick={() => setOpen(false)}>
           Done
-        </button>
+        </GlassButton>
       </GlassWindow>
       <GlassDock label="Windows" items={[{ id: 'focus', label: 'Focus', icon: null, active: open, onPress: () => setOpen(!open) }]} />
     </>
