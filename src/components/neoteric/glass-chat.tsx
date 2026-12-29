@@ -74,7 +74,9 @@ export function GlassChat({ label, messages, onSend, busy = false, onStop, onRet
   const [away, setAway] = useState(false)
   const log = useRef<HTMLDivElement>(null)
   const box = useRef<HTMLTextAreaElement>(null)
+  const list = useRef<HTMLOListElement>(null)
   const atEnd = useRef(true)
+  const top = useRef(0)
   const last = messages.at(-1)
   const waiting = busy && last?.from !== 'them'
 
@@ -86,14 +88,17 @@ export function GlassChat({ label, messages, onSend, busy = false, onStop, onRet
     if (atEnd.current) toEnd()
   }, [messages, busy])
   useEffect(() => {
-    // The room for the messages changes with the window, and with what is being written.
+    // The room for the messages changes with the window, and old messages get their true height only when they come into sight.
     const size = new ResizeObserver(() => atEnd.current && toEnd())
     size.observe(log.current!)
+    size.observe(list.current!)
     return () => size.disconnect()
   }, [])
   const onScroll = () => {
     const { scrollHeight, scrollTop, clientHeight } = log.current!
-    atEnd.current = scrollHeight - scrollTop - clientHeight < 32
+    // Only going up leaves the end. When the messages grow, the end moves away by itself.
+    atEnd.current = scrollHeight - scrollTop - clientHeight < 32 || (atEnd.current && scrollTop >= top.current)
+    top.current = scrollTop
     setAway(!atEnd.current)
   }
 
@@ -129,7 +134,7 @@ export function GlassChat({ label, messages, onSend, busy = false, onStop, onRet
             ))}
           </div>
         )}
-        <ol>
+        <ol ref={list}>
           {messages.map((message) => (
             <Message key={message.id} message={message} render={render} live={busy && message === last && message.from === 'them'} />
           ))}
