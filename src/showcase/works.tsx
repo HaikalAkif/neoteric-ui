@@ -1,3 +1,4 @@
+import { useLocation } from '@tanstack/react-router'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 
 import { GlassButton } from '@/components/neoteric/glass-button'
@@ -29,13 +30,16 @@ const YEARS: [number, number] = [1830, 1930]
 const PAINTERS = [...new Set(WORKS.map((w) => w.artist))].sort((a, b) => a.split(' ').at(-1)!.localeCompare(b.split(' ').at(-1)!)).map((name) => ({ value: name, label: name }))
 const lastName = (w: Work) => w.artist.split(' ').at(-1)!
 
+/** The room in the address. */
+const roomsIn = (hash: string) => ROOMS.map((r) => r.id).filter((id) => hash === `works/${id}`)
+
 export default function Works() {
-  const { route, keep, go } = useSite()
+  const { route, keep, go, asked } = useSite()
   const [words, setWords] = useState('')
-  const [rooms, setRooms] = useState<string[]>(() => {
-    const asked = location.hash.split('/')[1]
-    return ROOMS.some((r) => r.id === asked) ? [asked] : []
-  })
+  // The browser hears of the new address a little later than the router.
+  const hash = useLocation({ select: (l) => l.hash })
+  const visit = `${hash} ${asked}`
+  const [rooms, setRooms] = useState(() => roomsIn(hash))
   const [painters, setPainters] = useState<string[]>([])
   const [years, setYears] = useState(YEARS)
   const [kept, setKept] = useState(false)
@@ -59,13 +63,15 @@ export default function Works() {
         (!kept || route.includes(w.id)),
     ).sort((a, b) => (sort === 'year' ? a.made - b.made : sort === 'size' ? b.cm[0] * b.cm[1] - a.cm[0] * a.cm[1] : sort === 'painter' ? lastName(a).localeCompare(lastName(b)) : a.hour - b.hour))
   }, [words, rooms, painters, years, kept, route, sort])
-  const before = useRef(found)
+  // Another question begins at its first answer. Taking a painting off the route does not.
+  const question = JSON.stringify([words, rooms, painters, years, kept, sort])
+  const before = useRef(question)
   useEffect(() => {
-    if (before.current === found) return
-    before.current = found
+    if (before.current === question) return
+    before.current = question
     setPage(1)
     setAt(0)
-  }, [found])
+  }, [question])
 
   const more = painters.length + (years[0] > YEARS[0] || years[1] < YEARS[1] ? 1 : 0) + (kept ? 1 : 0)
   const clear = () => {
@@ -75,7 +81,17 @@ export default function Works() {
     setYears(YEARS)
     setKept(false)
   }
+  // A link to a room may be pressed while this page is open, also twice.
+  const came = useRef(visit)
+  useEffect(() => {
+    if (came.current === visit || !hash.startsWith('works')) return
+    came.current = visit
+    clear()
+    setRooms(roomsIn(hash))
+    scrollTo({ top: 0, behavior: 'instant' })
+  }, [visit])
   const pages = Math.max(1, Math.ceil(found.length / PER_PAGE))
+  const shown = Math.min(page, pages)
   const actions = (w: Work) => [
     { id: 'open', label: 'Go closer', icon: icon('near'), onSelect: () => go('work', w.id) },
     { id: 'keep', label: route.includes(w.id) ? 'Take it off your route' : 'Put it on your route', icon: icon('route'), onSelect: () => keep(w.id) },
@@ -157,7 +173,7 @@ export default function Works() {
       ) : as === 'grid' ? (
         <div className="md-grid-room">
           <div className="md-grid">
-            {found.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((w) => (
+            {found.slice((shown - 1) * PER_PAGE, shown * PER_PAGE).map((w) => (
               <Card key={w.id} work={w} actions={actions(w)} />
             ))}
           </div>
@@ -165,7 +181,7 @@ export default function Works() {
             <Part is="glass-pagination">
               <GlassPagination
                 label="More paintings"
-                page={page}
+                page={shown}
                 pages={pages}
                 onChange={(to) => {
                   setPage(to)

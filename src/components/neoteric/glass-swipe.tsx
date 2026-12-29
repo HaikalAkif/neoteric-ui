@@ -26,6 +26,8 @@ export function GlassSwipe({ children, start = [], end = [], className = '' }: G
   const onPointerMove = (e: PointerEvent<HTMLElement>) => {
     const h = hand.current
     if (h?.id !== e.pointerId) return
+    // It was let go outside, before it was held.
+    if (!e.buttons) return finish(e, false)
     const [dx, dy] = [e.clientX - h.x, e.clientY - h.y]
     if (!h.moved) {
       if (Math.hypot(dx, dy) < 6) return

@@ -137,3 +137,33 @@ test('looking inside names a component and opens its page', async ({ page, conte
   await page.keyboard.press('Escape')
   await expect(page.locator('.md-inside')).toHaveCount(0)
 })
+
+test('a room is opened from the header while the paintings are open', async ({ page }) => {
+  await page.goto('/showcase#works')
+  const chips = page.getByRole('group', { name: 'Rooms' })
+  await expect(chips).toBeVisible({ timeout: 15_000 })
+  const nav = page.getByRole('navigation').first()
+  const enter = async () => {
+    await nav.getByRole('button', { name: 'Paintings' }).focus()
+    await page.keyboard.press('Enter')
+    await page.locator('.glass-header-panel a').nth(1).click()
+    await expect(chips.locator('[aria-pressed="true"]')).toHaveCount(1)
+  }
+  await enter()
+  await expect(page).toHaveURL(/#works\/\w+$/)
+  // Taken off, and asked for again.
+  await chips.locator('[aria-pressed="true"]').click()
+  await expect(chips.locator('[aria-pressed="true"]')).toHaveCount(0)
+  await enter()
+})
+
+test('a painting is kept from the second page, and the page stays', async ({ page }) => {
+  await page.goto('/showcase#works')
+  const pages = page.getByRole('navigation', { name: 'More paintings' })
+  await expect(page.locator('.md-works')).toBeVisible({ timeout: 15_000 })
+  await page.getByRole('radio', { name: 'Grid' }).check({ force: true })
+  await pages.getByRole('button', { name: 'Page 2' }).click()
+  await page.locator('.md-grid img').first().click({ button: 'right' })
+  await page.getByRole('menuitem', { name: /your route/ }).click()
+  await expect(pages.locator('[aria-current="page"]')).toContainText('2')
+})

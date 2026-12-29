@@ -31,6 +31,8 @@ export function GlassHeader({ label, brand, items, end, here, onGo, className = 
   const [side, setSide] = useState(0)
   const [near, setNear] = useState<HTMLElement | null>(null)
   const wait = useRef(0)
+  /** What the last press was made with: a pointer, or the keys. A mouse has opened the menu before it presses. */
+  const by = useRef('')
   const was = useRef<string | null>(null)
   const later = (next: string | null, ms: number) => {
     clearTimeout(wait.current)
@@ -51,11 +53,13 @@ export function GlassHeader({ label, brand, items, end, here, onGo, className = 
     if (!open || !el) return void (was.current = null)
     const inner = el.querySelector<HTMLElement>('[data-now]')!
     const all = root.current!.getBoundingClientRect()
+    // It opens at its size, and only changes on a spring from one menu to the next.
+    if (!was.current) el.style.transition = 'none'
+    // Its height depends on its width.
+    if (narrow) el.style.width = `${all.width}px`
     const button = root.current!.querySelector<HTMLElement>(`[data-item="${CSS.escape(open)}"]`)?.getBoundingClientRect()
     const [w, h] = [narrow ? all.width : inner.offsetWidth, inner.offsetHeight]
     const x = narrow || !button ? 0 : Math.min(Math.max(0, button.x + button.width / 2 - all.x - w / 2), Math.max(0, all.width - w))
-    // It opens at its size, and only changes on a spring from one menu to the next.
-    if (!was.current) el.style.transition = 'none'
     Object.assign(el.style, { width: `${w}px`, height: `${h}px`, translate: `${x}px 0` })
     if (!was.current) {
       el.getBoundingClientRect()
@@ -104,7 +108,8 @@ export function GlassHeader({ label, brand, items, end, here, onGo, className = 
       onKeyDown={onKeyDown}
       onPointerLeave={(e) => {
         setNear(null)
-        if (e.pointerType === 'mouse' && !narrow) later(null, 220)
+        // A menu that the keyboard has opened stays, also when it opens under a resting pointer.
+        if (e.pointerType === 'mouse' && !narrow && by.current !== 'keys' && !panel.current?.querySelector(':focus-visible')) later(null, 220)
       }}
       onPointerEnter={() => clearTimeout(wait.current)}
       onBlur={(e) => e.relatedTarget && !root.current!.contains(e.relatedTarget) && show(null)}
@@ -118,6 +123,7 @@ export function GlassHeader({ label, brand, items, end, here, onGo, className = 
                 'data-item': item.id,
                 onPointerEnter: (e: { currentTarget: HTMLElement; pointerType: string }) => {
                   if (e.pointerType !== 'mouse') return
+                  by.current = 'mouse'
                   setNear(e.currentTarget)
                   // The first menu waits a moment, and the next ones do not.
                   if ('links' in item) later(item.id, open ? 40 : 110)
@@ -133,7 +139,10 @@ export function GlassHeader({ label, brand, items, end, here, onGo, className = 
                   </a>
                 )
               return (
-                <button key={item.id} type="button" {...shared} aria-expanded={open === item.id} aria-controls={open === item.id ? id : undefined} data-here={item.links.some((l) => l.href === here) ? '' : undefined} onClick={(e) => show(open === item.id && e.detail === 0 ? null : item.id)}>
+                <button key={item.id} type="button" {...shared} aria-expanded={open === item.id} aria-controls={open === item.id ? id : undefined} data-here={item.links.some((l) => l.href === here) ? '' : undefined} onPointerDown={(e) => void (by.current = e.pointerType)} onClick={(e) => {
+                    if (e.detail === 0) by.current = 'keys'
+                    show(open === item.id && by.current !== 'mouse' ? null : item.id)
+                  }}>
                   {item.label}
                   <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="m4 6 4 4 4-4" />

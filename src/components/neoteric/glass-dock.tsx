@@ -16,7 +16,7 @@ export type DockItem = {
 }
 
 /** A row of the app's main places. The lens rests on the open one and follows the pointer and the keyboard. */
-export function GlassDock({ items, label, className = '', ...pane }: Omit<GlassPaneProps, 'children' | 'lensOn'> & { items: DockItem[]; label: string }) {
+export function GlassDock({ items, label, className = '', onKeyDown: onKey, onPointerLeave, ...pane }: Omit<GlassPaneProps, 'children' | 'lensOn'> & { items: DockItem[]; label: string }) {
   const [near, setNear] = useState<string | null>(null)
   const [elements, setElements] = useState<Record<string, HTMLElement | null>>({})
   const [remember] = useState(() => new Map<string, (el: HTMLElement | null) => void>())
@@ -25,7 +25,9 @@ export function GlassDock({ items, label, className = '', ...pane }: Omit<GlassP
     return remember.get(id)!
   }
   const on = near ?? items.find((i) => i.active)?.id
-  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    onKey?.(e)
+    if (e.defaultPrevented) return
     const all = [...e.currentTarget.querySelectorAll('button')]
     const now = all.indexOf(document.activeElement as HTMLButtonElement)
     const to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: all.length - 1 }[e.key]
@@ -34,7 +36,12 @@ export function GlassDock({ items, label, className = '', ...pane }: Omit<GlassP
     all[(to + all.length) % all.length].focus()
   }
   return (
-    <GlassPane radius={24} lensRadius={16} {...pane} role="toolbar" aria-label={label} className={`glass-dock ${className}`} lensOn={on ? (elements[on] ?? null) : null} onPointerLeave={() => setNear(null)} onKeyDown={onKeyDown}>
+    <GlassPane radius={24} lensRadius={16} {...pane} role="toolbar" aria-label={label} className={`glass-dock ${className}`} lensOn={on ? (elements[on] ?? null) : null} onPointerLeave={(e) => {
+        onPointerLeave?.(e)
+        setNear(null)
+      }}
+      onKeyDown={onKeyDown}
+    >
       {items.map((item) => (
         <button
           key={item.id}

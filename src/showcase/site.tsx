@@ -13,6 +13,8 @@ export type Site = {
   /** The painting that is open. */
   work: Work
   go: (view: View, id?: string) => void
+  /** How often the paintings were asked for. The same room may be asked for twice. */
+  asked: number
   day: Date
   setDay: (day: Date) => void
   /** The hour they come in. */

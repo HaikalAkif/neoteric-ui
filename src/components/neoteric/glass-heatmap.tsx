@@ -28,9 +28,11 @@ const HEAD = 22
 export function GlassHeatmap({ label, to, values, format = String, weekStart = 1, locale, color = 'var(--glass-c1)', className = '', style, ...glass }: GlassHeatmapProps) {
   const quiet = useQuiet(glass.appearance)
   const room = useRef<HTMLDivElement>(null)
-  const [at, setAt] = useState<number | null>(null)
+  const [looked, setAt] = useState<number | null>(null)
   const [cell, setCell] = useState<HTMLElement | null>(null)
   const last = values.length - 1
+  // There may be fewer days than a moment ago.
+  const at = looked === null || last < 0 ? null : Math.min(last, looked)
   const end = `${to.getFullYear()}-${to.getMonth()}-${to.getDate()}`
   const { days, months, weeks } = useMemo(() => {
     const top = Math.max(1, ...values)

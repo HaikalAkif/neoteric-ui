@@ -27,8 +27,9 @@ const GAP = 11
 export function GlassRuler({ label, value, onChange, min = 0, max = 100, step = 1, major = 10, format = String, mark = String, disabled, className = '', ...glass }: GlassRulerProps) {
   const tape = useRef<HTMLDivElement>(null)
   const [needle, setNeedle] = useState<HTMLElement | null>(null)
-  const places = (String(step).split('.')[1] ?? '').length
-  const last = Math.round((max - min) / step)
+  const places = Math.max(...[min, step].map((n) => (String(n).split('.')[1] ?? '').length))
+  // The last line that is not past the end. 0.3 / 0.1 is a little less than 3.
+  const last = Math.floor((max - min) / step + 1e-6)
   const valueAt = (i: number) => Number((min + i * step).toFixed(places))
   const { handlers, onKeyDown } = useGlide({
     last,

@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 import { useWidth } from './use-chart'
@@ -44,6 +44,11 @@ export function GlassCoverflow({ label, covers, value, onChange, onOpen, size: m
       }
     },
   })
+  // The keyboard stays with the cover in front.
+  useLayoutEffect(() => {
+    const now = document.activeElement
+    if (now?.matches('.glass-coverflow-one') && room.current!.contains(now)) (room.current!.children[value] as HTMLElement | undefined)?.focus({ preventScroll: true })
+  }, [value])
   const cover = covers[value]
   const arrow = (name: string, step: 1 | -1, path: string) => (
     <button type="button" className="glass-icon-button" aria-label={name} aria-disabled={!covers[value + step] || undefined} onClick={() => by(step)} onPointerEnter={(e) => e.pointerType === 'mouse' && covers[value + step] && setNear(e.currentTarget)} onPointerLeave={() => setNear(null)}>

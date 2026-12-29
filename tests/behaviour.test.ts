@@ -688,3 +688,41 @@ test('what flies away does not make the page wider', async ({ page }) => {
   await page.mouse.up()
   await expect(page.getByText('The ferry leaves at 9:15')).toHaveCount(0)
 })
+
+test('the keyboard stays with the cover in front', async ({ page }) => {
+  await open(page, 'coverflow')
+  const front = page.locator('.glass-coverflow-one[aria-current]')
+  await front.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.glass-coverflow-plate strong')).toHaveText('Tekek')
+  await expect(front).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.glass-coverflow-plate strong')).toHaveText('Tekek')
+})
+
+test('a row that was only pressed does not follow the pointer later', async ({ page }) => {
+  await open(page, 'swipe')
+  const row = page.locator('.glass-swipe').first()
+  const box = (await row.boundingBox())!
+  await page.mouse.move(box.x + 100, box.y + 3)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 100, box.y - 1)
+  await page.mouse.up()
+  await page.mouse.move(box.x + 100, box.y + 4)
+  await page.mouse.move(box.x + 160, box.y + 4, { steps: 5 })
+  await expect(row).not.toHaveAttribute('data-held')
+  await expect(row).toHaveCSS('--at', '0px')
+})
+
+test.describe('by touch', () => {
+  test.use({ hasTouch: true })
+  test('a tap opens a menu of the header, and a second one closes it', async ({ page }) => {
+    await open(page, 'header')
+    const button = page.locator('.glass-header nav button').first()
+    test.skip(!(await button.count()), 'The preview is narrow')
+    await button.tap()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await button.tap()
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+  })
+})

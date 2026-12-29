@@ -126,11 +126,12 @@ export function useGlide(options: Glide) {
         const { hand } = run
         if (hand?.id !== e.pointerId) return
         const { last, size } = latest.current
-        if (!hand.moved) {
-          if (Math.abs(e.clientX - hand.x) < 4) return
-          hand.moved = true
-          e.currentTarget.setPointerCapture(e.pointerId)
-        }
+        // It was let go outside, before it was held.
+        if (!e.buttons) return end(e)
+        const far = Math.abs(e.clientX - hand.x) >= 4
+        if (far && !e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId)
+        if (!hand.moved && !far) return
+        hand.moved = true
         const asked = hand.from - (e.clientX - hand.x) / size
         const over = asked < 0 ? asked : asked > last ? asked - last : 0
         const room = 56 / size

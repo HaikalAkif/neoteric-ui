@@ -37,7 +37,11 @@ export function GlassHover({ card, label, side = 'bottom', width = 300, delay = 
     keepOnScreen(pane.current!)
     follow(320)
     const away = (e: globalThis.PointerEvent) => !root.current!.contains(e.target as Node) && setOpen(false)
-    const escape = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && later(false, 0)
+    const escape = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (pane.current!.contains(document.activeElement)) (root.current!.firstElementChild as HTMLElement).focus()
+      later(false, 0)
+    }
     addEventListener('pointerdown', away)
     addEventListener('keydown', escape)
     return () => {
@@ -50,8 +54,8 @@ export function GlassHover({ card, label, side = 'bottom', width = 300, delay = 
       ref={root}
       className="glass-tooltip glass-hover"
       onPointerEnter={(e) => e.pointerType === 'mouse' && later(true, open ? 0 : delay)}
-      // Time to move onto the pane.
-      onPointerLeave={(e) => e.pointerType === 'mouse' && later(false, 180)}
+      // Time to move onto the pane. It stays for a keyboard that is on it.
+      onPointerLeave={(e) => e.pointerType === 'mouse' && !pane.current?.querySelector(':focus-visible') && later(false, 180)}
       onFocus={(e) => e.target.matches(':focus-visible') && later(true, 0)}
       onBlur={(e) => !root.current!.contains(e.relatedTarget) && later(false, 0)}
     >

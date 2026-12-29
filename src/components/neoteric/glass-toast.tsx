@@ -90,6 +90,10 @@ export function GlassToaster({ className = '', ...pane }: Pick<GlassPaneProps, '
       onFocus={(e) => {
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) from.current = e.relatedTarget as HTMLElement
       }}
+      onBlur={(e) => {
+        // It went elsewhere. When only the window was left, the focus is still here.
+        if (!e.currentTarget.contains(e.relatedTarget) && document.activeElement !== e.target) from.current = null
+      }}
     >
       {all.map((t) => (
         <Row key={t.id} {...t} {...pane} back={() => from.current?.focus({ preventScroll: true })} />

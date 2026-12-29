@@ -41,7 +41,14 @@ export default function Showcase() {
   const [name, id = ''] = hash.split('/')
   const view: View = isView(name) ? name : 'today'
   const work = workOf(id)
-  const go = useCallback((to: View, id?: string) => void move({ to: '.', hash: to === 'today' ? '' : id ? `${to}/${id}` : to, hashScrollIntoView: false, resetScroll: false }), [move])
+  const [asked, setAsked] = useState(0)
+  const go = useCallback(
+    (to: View, id?: string) => {
+      if (to === 'works') setAsked((n) => n + 1)
+      void move({ to: '.', hash: to === 'today' ? '' : id ? `${to}/${id}` : to, hashScrollIntoView: false, resetScroll: false })
+    },
+    [move],
+  )
 
   const [day, setDay] = useState(() => inDays(3))
   const [hour, setHour] = useState(12)
@@ -52,6 +59,7 @@ export default function Showcase() {
     () => ({
       work,
       go,
+      asked,
       day,
       setDay,
       hour,
@@ -64,7 +72,7 @@ export default function Showcase() {
       setRoute,
       keep: (one) => setRoute((now) => (now.includes(one) ? now.filter((w) => w !== one) : [...now, one])),
     }),
-    [work, go, day, hour, guests, booked, route],
+    [work, go, asked, day, hour, guests, booked, route],
   )
 
   const [news, setNews] = useState(NEWS)

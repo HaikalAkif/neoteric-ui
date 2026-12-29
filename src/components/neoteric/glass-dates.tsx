@@ -72,6 +72,12 @@ export function GlassDates({ label, value, onChange, min, max, taken, weekStart 
     root.current!.querySelector<HTMLElement>('[tabindex="0"][data-day]')?.focus()
   }, [at])
 
+  // Two months have become one: the day that the keyboard is on stays in sight.
+  useLayoutEffect(() => {
+    const month = monthOf(at)
+    if (month < view || month > shown.at(-1)!) setView(month)
+  }, [two])
+
   const take = (d: Date) => {
     if (!free(d)) return
     setAt(d)

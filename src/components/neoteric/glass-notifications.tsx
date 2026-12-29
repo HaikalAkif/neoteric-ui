@@ -112,17 +112,21 @@ export function GlassNotifications({ label, items, onDismiss, onClear, className
   useLayoutEffect(() => follow(450), [open, items])
   const list = useRef<HTMLUListElement>(null)
   useLayoutEffect(() => cutAtScreen(list.current!, false), [items])
-  /** Where the focus was when its card went away. */
-  const lost = useRef<number | null>(null)
+  /** The card that was asked to go while the focus was in the list. */
+  const lost = useRef<{ id: string; at: number } | null>(null)
   useLayoutEffect(() => {
     const was = lost.current
+    if (!was) return
+    const [now, all] = [document.activeElement, list.current!.parentElement!]
+    // The page may take its time, or keep the card. The focus is only looked after while it is here.
+    if (items.some((item) => item.id === was.id)) return void (all.contains(now) || (lost.current = null))
     lost.current = null
-    if (was === null) return
-    const next = list.current!.children[Math.min(was, items.length - 1)]
-    ;(next?.querySelector<HTMLElement>('.glass-icon-button') ?? list.current!.parentElement!).focus({ preventScroll: true })
+    if (now && now !== document.body) return
+    const next = list.current!.children[Math.min(was.at, items.length - 1)]
+    ;(next?.querySelector<HTMLElement>('.glass-icon-button') ?? all).focus({ preventScroll: true })
   }, [items])
   const dismiss = (item: GlassNotification, i: number) => {
-    if (list.current!.contains(document.activeElement)) lost.current = i
+    lost.current = list.current!.contains(document.activeElement) ? { id: item.id, at: i } : null
     onDismiss(item.id)
   }
   return (
@@ -137,7 +141,7 @@ export function GlassNotifications({ label, items, onDismiss, onClear, className
           </button>
           {onClear && (
             <button type="button" onClick={() => {
-                lost.current = 0
+                lost.current = { id: items[0].id, at: 0 }
                 onClear()
               }}
             >

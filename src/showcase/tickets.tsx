@@ -103,8 +103,10 @@ export default function Tickets() {
   ]
   const total = lines.reduce((sum, [, v]) => sum + v, 0)
   const to = (step: number) => {
+    // Some steps take a moment, and the visitor may have gone to another page.
+    if (!right.current) return
     setAt(step)
-    const top = right.current!.getBoundingClientRect().top + scrollY - 100
+    const top = right.current.getBoundingClientRect().top + scrollY - 100
     if (scrollY > top) scrollTo({ top, behavior: 'instant' })
   }
   const on = () => to(at + 1)
