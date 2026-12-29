@@ -29,7 +29,10 @@ export function GlassStepper({ label, value, onChange, min = 0, max = 99, step =
     let wait = 400
     const again = () => {
       done.current = true
-      to(latest.current + by)
+      const was = latest.current
+      to(was + by)
+      // At its end the button is off, and may never hear that it was let go.
+      if (latest.current === was) return
       wait = Math.max(50, wait * 0.7)
       timer.current = window.setTimeout(again, wait)
     }

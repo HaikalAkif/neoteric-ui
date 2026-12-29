@@ -49,13 +49,15 @@ export function GlassChecklist({ label, tasks, onChange, finished = 'All done', 
       </button>
       <div id={id} className="glass-checklist-body" inert={!open}>
         <ul role="list">
-          {tasks.map((t) => (
+          {tasks.map((t, i) => (
             <li key={t.id}>
               <label className="glass-check">
-                <input type="checkbox" checked={t.done} onChange={(e) => onChange(t.id, e.target.checked)} />
-                <span>{t.label}</span>
+                <input type="checkbox" checked={t.done} aria-describedby={t.detail ? `${id}-${i}` : undefined} onChange={(e) => onChange(t.id, e.target.checked)} />
+                <span>
+                  <span>{t.label}</span>
+                </span>
               </label>
-              {t.detail && <small>{t.detail}</small>}
+              {t.detail && <small id={`${id}-${i}`}>{t.detail}</small>}
             </li>
           ))}
         </ul>

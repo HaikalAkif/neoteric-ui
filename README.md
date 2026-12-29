@@ -236,6 +236,7 @@ cd neoteric-ui
 pnpm install
 pnpm dev      # the site, with /lab for trying your own picture
 pnpm build    # checks the types and writes the site to dist/client
+pnpm check    # types and lint
 pnpm test     # opens every component in three browsers, after a build
 ```
 

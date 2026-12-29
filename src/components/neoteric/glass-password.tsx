@@ -28,8 +28,14 @@ export function GlassPassword({ value, onChange, rules, hint, autoComplete = rul
       spellCheck={false}
       hint={caps ? 'Caps Lock is on' : hint}
       onChange={(e) => onChange(e.target.value)}
-      onKeyDown={watch}
-      onKeyUp={watch}
+      onKeyDown={(e) => {
+        watch(e)
+        rest.onKeyDown?.(e)
+      }}
+      onKeyUp={(e) => {
+        watch(e)
+        rest.onKeyUp?.(e)
+      }}
       onBlur={(e) => {
         setCaps(false)
         rest.onBlur?.(e)

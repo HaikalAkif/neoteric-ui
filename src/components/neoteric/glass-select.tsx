@@ -4,6 +4,7 @@ import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type K
 
 import { follow } from './engine/follow'
 import { keepOnScreen } from './engine/place'
+import { schedule } from './engine/renderer'
 import { GlassPane, InPane, type GlassPaneProps } from './glass-pane'
 
 export type GlassOption = { value: string; label: string; disabled?: boolean }
@@ -152,26 +153,28 @@ export function GlassSelect({ label, options, value, onChange, placeholder = 'Ch
       {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
       {open && (
         <GlassPane ref={list} id={`${id}-list`} role="listbox" aria-labelledby={`${id}-label`} radius={20} lensRadius={12} {...glass} className="glass-pop glass-list" lensOn={row}>
-          {options.map((option, i) => (
-            <div
-              key={option.value}
-              id={`${id}-${i}`}
-              role="option"
-              aria-selected={option.value === value}
-              aria-disabled={option.disabled || undefined}
-              data-lens-on={i === at ? '' : undefined}
-              onPointerDown={(e) => e.preventDefault()}
-              onPointerMove={() => !option.disabled && i !== at && setAt(i)}
-              onClick={() => take(i)}
-            >
-              <span>{option.label}</span>
-              {option.value === value && (
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m3 8.5 3.5 3.5L13 5" />
-                </svg>
-              )}
-            </div>
-          ))}
+          <div role="presentation" className="glass-list-scroll" data-tall="" onScroll={schedule}>
+            {options.map((option, i) => (
+              <div
+                key={option.value}
+                id={`${id}-${i}`}
+                role="option"
+                aria-selected={option.value === value}
+                aria-disabled={option.disabled || undefined}
+                data-lens-on={i === at ? '' : undefined}
+                onPointerDown={(e) => e.preventDefault()}
+                onPointerMove={() => !option.disabled && i !== at && setAt(i)}
+                onClick={() => take(i)}
+              >
+                <span>{option.label}</span>
+                {option.value === value && (
+                  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m3 8.5 3.5 3.5L13 5" />
+                  </svg>
+                )}
+              </div>
+            ))}
+          </div>
         </GlassPane>
       )}
     </div>

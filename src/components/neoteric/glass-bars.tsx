@@ -25,10 +25,12 @@ export function GlassBars({ label, points, format = (v) => v.toLocaleString(), s
   const quiet = useQuiet(glass.appearance)
   const plot = useRef<HTMLDivElement>(null)
   const width = useWidth(plot)
-  const [at, setAt] = useState<number | null>(null)
+  const [looked, setAt] = useState<number | null>(null)
   const [table, setTable] = useState(false)
   const [column, setColumn] = useState<HTMLElement | null>(null)
   const last = points.length - 1
+  // There may be fewer points than a moment ago.
+  const at = looked === null || last < 0 ? null : Math.min(last, Math.max(0, looked))
   const top = Math.max(...points.map((p) => p.value), 0) || 1
   const all = sum ?? { label: 'In all', value: points.reduce((total, p) => total + p.value, 0) }
   const seen = at === null ? all : points[at]

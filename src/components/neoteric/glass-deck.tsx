@@ -143,7 +143,13 @@ export function GlassDeck<Card extends GlassDeckCard>({ label, cards, children, 
             </GlassPane>
           </li>
         ))}
-        {!card && <li className="glass-deck-empty">{empty}</li>}
+        {!card && (
+          <li className="glass-deck-none">
+            <GlassPane radius={26} {...glass} className="glass-deck-card glass-deck-empty">
+              {empty}
+            </GlassPane>
+          </li>
+        )}
       </ul>
       <div className="glass-deck-row">
         <GlassButton {...glass} aria-disabled={!card || undefined} onClick={() => decide('left')}>

@@ -1,44 +1,31 @@
 import { createContext, useContext, type ReactNode } from 'react'
 
-import type { GlassDatesValue } from '@/components/neoteric/glass-dates'
+import type { Work } from './art'
 
-import { PLACES, type Place } from './data'
-import type { Beach } from './coast'
-
-export const VIEWS = {
-  home: 'Home',
-  stays: 'Stays',
-  book: 'Book',
-  trip: 'Trip',
-  room: 'Room',
-  crew: 'Crew',
-} as const
+export const VIEWS = { today: 'Today', works: 'Paintings', work: 'Painting', tickets: 'Tickets', visit: 'Your visit', desk: 'Staff desk' } as const
 export type View = keyof typeof VIEWS
 
-export const BOATS = [
-  { value: 'ferry', label: 'Ferry', detail: 'Two hours from Mersing, with room for a bicycle.', price: 35 },
-  { value: 'speed', label: 'Speedboat', detail: 'Under an hour, and straight to your beach.', price: 90 },
-  { value: 'plane', label: 'Small plane', detail: 'From Subang, on Fridays and Sundays.', price: 280 },
-]
+export const PRICES = { adult: 28, student: 14, child: 0 }
+export type Guests = Record<keyof typeof PRICES, number>
 
-/** What the visitor has chosen. It goes with them from page to page, as in a real shop. */
+/** What the visitor has chosen. It goes with them from page to page. */
 export type Site = {
-  view: View
-  go: (view: View) => void
-  beach: Beach
-  setBeach: (beach: Beach) => void
-  stay: GlassDatesValue
-  setStay: (stay: GlassDatesValue) => void
-  guests: { adults: number; children: number }
-  setGuests: (guests: { adults: number; children: number }) => void
-  place: Place
-  setPlace: (place: Place) => void
-  saved: string[]
-  toggleSaved: (id: string) => void
-  boat: string
-  setBoat: (boat: string) => void
+  /** The painting that is open. */
+  work: Work
+  go: (view: View, id?: string) => void
+  day: Date
+  setDay: (day: Date) => void
+  /** The hour they come in. */
+  hour: number
+  setHour: (hour: number) => void
+  guests: Guests
+  setGuests: (guests: Guests) => void
   booked: boolean
   setBooked: (booked: boolean) => void
+  /** The paintings they want to see, in their order. */
+  route: string[]
+  setRoute: (route: string[]) => void
+  keep: (id: string) => void
 }
 export const SiteContext = createContext<Site | null>(null)
 export const useSite = () => useContext(SiteContext)!
@@ -47,29 +34,14 @@ export const inDays = (n: number) => {
   const now = new Date()
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() + n)
 }
-export const FIRST_STAY = { from: inDays(12), to: inDays(16) }
-export const FIRST_PLACE = PLACES.find((p) => p.id === 'canopy')!
-
-const brief = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' })
-export const nightsOf = ({ from, to }: GlassDatesValue) => (from && to ? Math.round((+to - +from) / 864e5) : 1)
-export const datesOf = ({ from, to }: GlassDatesValue) => (from ? `${brief.format(from)}${to ? ` to ${brief.format(to)}` : ''}` : 'Any day')
+export const longDay = (day: Date) => day.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+export const closes = (day: Date) => (day.getDay() === 5 ? 23 : 21)
+export const rm = (v: number) => `RM ${Math.round(v).toLocaleString('en')}`
+export const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 
 /** Says which component something is, for “Look inside”. It takes no room of its own. */
 export const Part = ({ is, children }: { is: string; children: ReactNode }) => (
   <span data-part={is} style={{ display: 'contents' }}>
     {children}
   </span>
-)
-
-export const Section = ({ title, text, children, id, end }: { title: string; text?: ReactNode; children: ReactNode; id?: string; end?: ReactNode }) => (
-  <section className="sc-section" aria-labelledby={`${id ?? title}-title`} id={id}>
-    <div className="sc-head">
-      <div>
-        <h2 id={`${id ?? title}-title`}>{title}</h2>
-        {text && <p>{text}</p>}
-      </div>
-      {end}
-    </div>
-    {children}
-  </section>
 )

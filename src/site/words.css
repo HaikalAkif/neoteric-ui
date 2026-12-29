@@ -3,12 +3,12 @@
   max-width: 60ch;
   margin: 12vh auto;
   padding: 0 24px;
-  color: light-dark(#0c1b22, #f5f9fa);
+  color: light-dark(#121417, #f1f3f4);
   font: 500 17px/1.6 'Geologica Variable', sans-serif;
 }
 html:has(.showcase-words) {
   color-scheme: light dark;
-  background: light-dark(#cfe6ea, #0a2230);
+  background: light-dark(#e6e8ea, #121417);
 }
 html[data-theme='light']:has(.showcase-words) {
   color-scheme: light;

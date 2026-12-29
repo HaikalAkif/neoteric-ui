@@ -42,7 +42,7 @@ export default function TreeTableDemo() {
         { key: 'nights', title: 'Nights', align: 'end' },
         { key: 'price', title: 'Price', align: 'end', show: (cost) => `RM ${cost.price.toLocaleString('en')}` },
       ]}
-      open={['way']}
+      open={['stay']}
       style={{ maxWidth: 480 }}
     />
   )

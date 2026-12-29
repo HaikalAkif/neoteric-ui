@@ -3,6 +3,7 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 
 import { follow } from './engine/follow'
+import { cutAtScreen } from './engine/place'
 import { schedule } from './engine/renderer'
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 
@@ -18,7 +19,9 @@ function Card({ item, at, piled, glass, onDismiss, onOpen }: { item: GlassNotifi
   const under = piled && at > 0
 
   const place = (x: number, ms = 0) => {
-    const { style } = row.current!
+    const { style, parentElement: list } = row.current!
+    if (x > 0) cutAtScreen(list!, true)
+    else setTimeout(() => list?.isConnected && !from.current && cutAtScreen(list, false), ms)
     style.transition = ms ? `translate ${ms}ms, opacity ${ms}ms` : 'none'
     style.translate = x ? `${x}px` : ''
     style.opacity = x ? String(Math.max(0, 1 - Math.abs(x) / 360)) : ''
@@ -108,6 +111,7 @@ export function GlassNotifications({ label, items, onDismiss, onClear, className
   const piled = !open && items.length > 1
   useLayoutEffect(() => follow(450), [open, items])
   const list = useRef<HTMLUListElement>(null)
+  useLayoutEffect(() => cutAtScreen(list.current!, false), [items])
   /** Where the focus was when its card went away. */
   const lost = useRef<number | null>(null)
   useLayoutEffect(() => {

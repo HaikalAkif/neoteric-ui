@@ -392,15 +392,15 @@ test('steps go on, and back to one that is done', async ({ page }) => {
 
 test('confirm asks, waits, and gives a way back', async ({ page }) => {
   await open(page, 'confirm')
-  await page.getByRole('button', { name: 'Delete 3 of 12' }).focus()
+  await page.getByRole('button', { name: 'Delete 3 photos' }).focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('button', { name: 'Keep' })).toBeFocused()
   await page.keyboard.press('Escape')
-  await expect(page.getByRole('button', { name: 'Delete 3 of 12' })).toBeFocused()
-  await page.getByRole('button', { name: 'Delete 3 of 12' }).click()
+  await expect(page.getByRole('button', { name: 'Delete 3 photos' })).toBeFocused()
+  await page.getByRole('button', { name: 'Delete 3 photos' }).click()
   await page.getByRole('button', { name: 'Delete', exact: true }).click()
   await page.getByRole('button', { name: 'Undo' }).click()
-  await expect(page.getByRole('button', { name: 'Delete 3 of 12' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Delete 3 photos' })).toBeVisible()
 })
 
 test('a quantity grows out of a button, and goes back into it', async ({ page }) => {
@@ -605,6 +605,26 @@ test('covers are thrown, pressed, and moved with the keys', async ({ page }) => 
   await expect(plate).toHaveText('Genting')
 })
 
+test('quick presses along the covers add up', async ({ page }) => {
+  await open(page, 'coverflow')
+  const back = page.getByRole('button', { name: 'Previous' })
+  await back.click()
+  await back.click()
+  await expect(page.locator('.glass-coverflow-one').first()).toHaveAttribute('aria-current')
+  await expect(back).toHaveAttribute('aria-disabled')
+})
+
+test('a deck says on glass that it is empty, and gives the last card back', async ({ page }) => {
+  await open(page, 'deck')
+  for (const name of ['Juara', 'Salang', 'Nipah', 'Tekek', 'Mukut']) {
+    await expect(page.locator('.glass-deck li:not([inert]) strong')).toHaveText(name)
+    await page.getByRole('button', { name: 'Keep' }).click()
+  }
+  await expect(page.locator('.glass-pane.glass-deck-empty')).toBeVisible()
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.locator('.glass-deck li:not([inert]) strong')).toHaveText('Mukut')
+})
+
 test('the glass of an action is as wide as the action while its words change', async ({ page }) => {
   await open(page, 'action')
   const button = page.locator('.glass-action').first()
@@ -627,4 +647,44 @@ test('the glass of an action is as wide as the action while its words change', a
   await expect.poll(() => page.evaluate(() => (window as unknown as { widths: Set<number> }).widths.size)).toBeGreaterThan(3)
   await page.waitForTimeout(400)
   expect(Math.max(...(await page.evaluate(() => (window as unknown as { off: number[] }).off)))).toBeLessThan(3)
+})
+
+test('a press on the line of a range takes the nearer end along', async ({ page }) => {
+  await open(page, 'range')
+  const low = page.getByRole('slider', { name: 'Lowest price' })
+  const [line, before] = [(await page.locator('.glass-span > div').first().boundingBox())!, Number(await low.inputValue())]
+  await page.mouse.move(line.x + 8, line.y + line.height / 2)
+  await page.mouse.down()
+  const pressed = Number(await low.inputValue())
+  expect(pressed).toBeLessThan(before)
+  await page.mouse.move(line.x + line.width * 0.4, line.y + line.height / 2, { steps: 4 })
+  await page.mouse.up()
+  expect(Number(await low.inputValue())).toBeGreaterThan(pressed)
+})
+
+test('a press beside the text puts the cursor into the field', async ({ page }) => {
+  await open(page, 'money')
+  const field = page.locator('.glass-field').first()
+  const box = (await field.boundingBox())!
+  await page.mouse.click(box.x + box.width - 12, box.y + box.height - 6)
+  await expect(field.locator('input')).toBeFocused()
+})
+
+test('pagination says on a phone that pages are left out', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await open(page, 'pagination')
+  await expect(page.locator('.glass-pages > span:visible')).toHaveCount(2)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})
+
+test('what flies away does not make the page wider', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await open(page, 'notifications')
+  const box = (await page.getByText('The ferry leaves at 9:15').boundingBox())!
+  await page.mouse.move(box.x + 20, box.y + 8)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 180, box.y + 8, { steps: 5 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  await page.mouse.up()
+  await expect(page.getByText('The ferry leaves at 9:15')).toHaveCount(0)
 })

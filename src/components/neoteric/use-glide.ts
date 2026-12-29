@@ -23,7 +23,7 @@ const CALM = 24
 export function useGlide(options: Glide) {
   const latest = useRef(options)
   latest.current = options
-  const run = useRef({ x: options.at, v: 0, to: options.at, step: options.at, frame: 0, last: 0, hand: null as null | { id: number; from: number; x: number; t: number; px: number; moved: boolean } }).current
+  const run = useRef({ x: options.at, v: 0, to: options.at, step: options.at, frame: 0, last: 0, /** On its way to a value set from outside: nobody has to be told of the steps it passes. */ quiet: false, /** The steps it has told on this way. They come back as values, sometimes late. */ told: [] as number[], timer: 0, hand: null as null | { id: number; from: number; x: number; t: number; px: number; moved: boolean } }).current
   const keep = (step: number) => Math.min(latest.current.last, Math.max(0, step))
 
   const show = () => {
@@ -32,7 +32,19 @@ export function useGlide(options: Glide) {
     const step = keep(Math.round(run.x))
     if (step === run.step || latest.current.disabled) return
     run.step = step
+    if (run.quiet) return
+    run.told.push(step)
     latest.current.onStep(step)
+  }
+  /** It rests. If the page wants another value than the one it has told, it goes there. */
+  const settle = () => {
+    run.last = 0
+    clearTimeout(run.timer)
+    run.timer = window.setTimeout(() => {
+      if (run.frame || run.hand) return
+      run.told = []
+      if (latest.current.at !== run.step) go(latest.current.at, true)
+    }, 150)
   }
   const tick = (now: number) => {
     const dt = Math.min(0.032, run.last ? (now - run.last) / 1000 : 1 / 60)
@@ -48,14 +60,23 @@ export function useGlide(options: Glide) {
     }
     show()
     run.frame = rests ? 0 : requestAnimationFrame(tick)
-    if (rests) run.last = 0
+    if (rests) settle()
   }
-  const go = (to: number) => {
+  /** Taken over on its way to a value set from outside: it is already there, or the steps between would be told as chosen. */
+  const arrive = () => {
+    if (!run.quiet || !run.frame) return
+    run.x = run.step = run.to
+    run.v = 0
+  }
+  const go = (to: number, quiet = false) => {
+    if (!quiet) arrive()
+    run.quiet = quiet
     run.to = keep(to)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       run.x = run.to
       run.v = 0
-      return show()
+      show()
+      return settle()
     }
     if (!run.frame) run.frame = requestAnimationFrame(tick)
   }
@@ -66,13 +87,16 @@ export function useGlide(options: Glide) {
   }
   useLayoutEffect(() => latest.current.draw(run.x))
   useEffect(() => {
-    // Set from outside. While it is on its way there itself, there is nothing to do.
-    if (!run.hand && options.at !== run.step) {
-      run.step = options.at
-      go(options.at)
-    }
+    // Set from outside. A step that it has told itself is no reason to turn around.
+    if (!run.hand && options.at !== run.step && !run.told.includes(options.at)) go(options.at, true)
   }, [options.at, options.last])
-  useLayoutEffect(() => stop, [])
+  useLayoutEffect(
+    () => () => {
+      stop()
+      clearTimeout(run.timer)
+    },
+    [],
+  )
 
   const end = (e: PointerEvent<HTMLElement>) => {
     const { hand } = run
@@ -84,13 +108,17 @@ export function useGlide(options: Glide) {
   }
   return {
     go,
+    /** So many steps on from where it is heading, so that quick presses add up. */
+    by: (steps: number) => go(run.to + steps),
     /** Whether the press that just ended has pulled it along, so it is not also a click. */
     pulled: useRef(false),
     handlers: {
       onPointerDown(e: PointerEvent<HTMLElement>) {
         if (e.button !== 0 || latest.current.disabled || run.hand) return
+        arrive()
         stop()
         run.v = 0
+        run.quiet = false
         run.hand = { id: e.pointerId, from: run.x, x: e.clientX, t: e.timeStamp, px: e.clientX, moved: false }
         if (run.x !== run.to) run.hand.moved = true
       },

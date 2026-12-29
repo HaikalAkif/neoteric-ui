@@ -140,7 +140,7 @@ export function GlassTimeline<Event extends GlassTimelineEvent>({ label, events,
               .map((event) => {
                 const { column, columns } = place.get(event.id)!
                 // Beside others it is narrow: the times go on two lines, or only the start is shown.
-                const tall = ((event.end - event.start) / 60) * hour > 66
+                const tall = columns < 3 && ((event.end - event.start) / 60) * hour > 66
                 return (
                   <button
                     key={event.id}

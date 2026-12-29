@@ -22,7 +22,7 @@ export default function ConfirmDemo() {
         }
         disabled={photos < 3}
       >
-        Delete 3 of {photos}
+        Delete 3 photos
       </GlassConfirm>
     </div>
   )

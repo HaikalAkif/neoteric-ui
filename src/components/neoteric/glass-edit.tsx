@@ -71,7 +71,8 @@ export function GlassEdit({ label, value, onChange, placeholder = 'Write somethi
         </button>
       )}
       <span role="status" className="glass-unseen">
-        {saved ? 'Saved' : ''}
+        {/* A space more or less, so that it is read out each time. */}
+        {saved ? (saved % 2 ? 'Saved' : 'Saved\u00a0') : ''}
       </span>
     </span>
   )

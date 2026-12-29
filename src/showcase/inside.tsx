@@ -58,9 +58,9 @@ export function Inside({ onEnd }: { onEnd: () => void }) {
     }
   }, [])
   return createPortal(
-    <div className="sc-inside" role="status">
+    <div className="md-inside" role="status">
       {seen ? (
-        <div className="sc-frame" style={{ translate: `${seen.x - 6}px ${seen.y - 6}px`, width: seen.width + 12, height: seen.height + 12 }}>
+        <div className="md-frame" style={{ translate: `${seen.x - 6}px ${seen.y - 6}px`, width: seen.width + 12, height: seen.height + 12 }}>
           <span data-low={seen.y < 44 ? '' : undefined}>{titleOf(seen.name)}</span>
         </div>
       ) : (

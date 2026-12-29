@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useId, type ComponentProps, type ReactNode } from 'react'
+import { useContext, useId, type ComponentProps, type MouseEvent, type ReactNode } from 'react'
 
 import { GlassPane, InPane, type GlassPaneProps } from './glass-pane'
 
@@ -38,14 +38,18 @@ export function GlassInput({ label, hint, error, start, end, below, look, appear
     </>
   )
   const names = `glass-field ${className}`
+  // The whole field is a place to press, also the lines around the text.
+  const onClick = (e: MouseEvent<HTMLElement>) => {
+    if (!(e.target as Element).closest('input, button, a, label')) e.currentTarget.querySelector('input')!.focus()
+  }
   if (inside)
     return (
-      <div className={names} data-error={error ? '' : undefined} style={style}>
+      <div className={names} data-error={error ? '' : undefined} style={style} onClick={onClick}>
         {field}
       </div>
     )
   return (
-    <GlassPane radius={18} {...{ look, appearance, plain, style }} className={names} data-error={error ? '' : undefined}>
+    <GlassPane radius={18} {...{ look, appearance, plain, style }} className={names} data-error={error ? '' : undefined} onClick={onClick}>
       {field}
     </GlassPane>
   )

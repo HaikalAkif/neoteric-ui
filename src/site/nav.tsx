@@ -104,7 +104,7 @@ export function Nav() {
         className="find"
         onSubmit={(e) => {
           e.preventDefault()
-          const first = [...groups.flatMap(([, list]) => list)][0]
+          const first = groups.flatMap(([, list]) => list)[0]
           if (query.trim() && first) void go({ to: first.path })
         }}
       >

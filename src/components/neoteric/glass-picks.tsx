@@ -4,6 +4,7 @@ import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type K
 
 import { follow } from './engine/follow'
 import { keepOnScreen } from './engine/place'
+import { schedule } from './engine/renderer'
 import { GlassPane, InPane, type GlassPaneProps } from './glass-pane'
 import type { GlassOption } from './glass-select'
 
@@ -124,19 +125,21 @@ export function GlassPicks({ label, options, value, onChange, placeholder = 'Cho
       {name && value.map((v) => <input key={v} type="hidden" name={name} value={v} disabled={disabled} />)}
       {open && (
         <GlassPane ref={list} id={`${id}-list`} role="listbox" aria-multiselectable="true" aria-labelledby={`${id}-label`} radius={20} lensRadius={12} {...glass} className="glass-pop glass-list" lensOn={row}>
-          {options.map((o, i) => {
-            const on = value.includes(o.value)
-            return (
-              <div key={o.value} id={`${id}-${i}`} role="option" aria-selected={on} aria-disabled={shut(o) || undefined} data-lens-on={i === at ? '' : undefined} onPointerDown={(e) => e.preventDefault()} onPointerMove={() => i !== at && setAt(i)} onClick={() => flip(i)}>
-                <span>{o.label}</span>
-                <i className="glass-picks-box" data-on={on ? '' : undefined} aria-hidden="true">
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m3 8.500 3.500 3.500L13 5" pathLength="1" />
-                  </svg>
-                </i>
-              </div>
-            )
-          })}
+          <div role="presentation" className="glass-list-scroll" data-tall="" onScroll={schedule}>
+            {options.map((o, i) => {
+              const on = value.includes(o.value)
+              return (
+                <div key={o.value} id={`${id}-${i}`} role="option" aria-selected={on} aria-disabled={shut(o) || undefined} data-lens-on={i === at ? '' : undefined} onPointerDown={(e) => e.preventDefault()} onPointerMove={() => i !== at && setAt(i)} onClick={() => flip(i)}>
+                  <span>{o.label}</span>
+                  <i className="glass-picks-box" data-on={on ? '' : undefined} aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.500" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m3 8.500 3.500 3.500L13 5" pathLength="1" />
+                    </svg>
+                  </i>
+                </div>
+              )
+            })}
+          </div>
         </GlassPane>
       )}
     </div>

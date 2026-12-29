@@ -105,6 +105,31 @@ function Card({ page, backdrop }: { page: Page; backdrop: Backdrop | 'mix' }) {
   )
 }
 
+/** Brings a section to the top. Cards that start on the way can move it or stop the scroll, so it looks again on arrival. */
+function bring(section: HTMLElement) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const own = new AbortController()
+  // Whoever scrolls on their own is left alone.
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, () => own.abort(), { signal: own.signal, passive: true })
+  let [last, calm, tries] = [NaN, 0, 0]
+  const go = () => section.scrollIntoView({ behavior: still || tries ? 'auto' : 'smooth' })
+  const look = () => {
+    if (own.signal.aborted || !section.isConnected) return own.abort()
+    calm = scrollY === last ? calm + 1 : 0
+    last = scrollY
+    if (calm > 12) {
+      const off = section.getBoundingClientRect().top - parseFloat(getComputedStyle(section).scrollMarginTop)
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      if (Math.abs(off) < 3 || (off > 0 && atEnd) || tries++ > 4) return own.abort()
+      calm = 0
+      go()
+    }
+    requestAnimationFrame(look)
+  }
+  go()
+  requestAnimationFrame(look)
+}
+
 /** The kinds, with a slab under the one on the screen. */
 function Kinds({ all, query, onPick }: { all: [string, Page[]][]; query: string; onPick: () => void }) {
   const list = useRef<HTMLElement>(null)
@@ -139,7 +164,7 @@ function Kinds({ all, query, onPick }: { all: [string, Page[]][]; query: string;
     const section = document.getElementById(id)
     if (!section || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
-    section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    bring(section)
     section.tabIndex = -1
     section.focus({ preventScroll: true })
     void go({ to: '.', hash: id, hashScrollIntoView: false, resetScroll: false })

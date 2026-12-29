@@ -29,7 +29,7 @@ function scale(low: number, high: number) {
   if (low === high) high = low + (Math.abs(low) || 1)
   const rough = (high - low) / 4
   const ten = 10 ** Math.floor(Math.log10(rough))
-  const step = [1, 2, 2.5, 5, 10].find((n) => n * ten >= rough * 0.999)! * ten
+  const step = [1, 2, 2.5, 5, 10].find((n) => n * ten >= rough * 0.9)! * ten
   const out: number[] = []
   for (let i = Math.floor(low / step + 1e-9); i <= Math.ceil(high / step - 1e-9); i++) out.push(Number((i * step).toPrecision(12)))
   return out
@@ -40,11 +40,13 @@ export function GlassLine({ label, points, series: given, format = (v) => v.toLo
   const quiet = useQuiet(glass.appearance)
   const plot = useRef<HTMLDivElement>(null)
   const width = useWidth(plot)
-  const [at, setAt] = useState<number | null>(null)
+  const [looked, setAt] = useState<number | null>(null)
   const [table, setTable] = useState(false)
   const [column, setColumn] = useState<HTMLElement | null>(null)
   const series = given.slice(0, 6).map((s, i) => ({ ...s, color: colorOf(i, s.color) }))
   const last = points.length - 1
+  // There may be fewer points than a moment ago.
+  const at = looked === null || last < 0 ? null : Math.min(last, Math.max(0, looked))
 
   const ticks = useMemo(() => {
     const all = given.flatMap((s) => s.values).filter((v): v is number => v !== null && Number.isFinite(v))
@@ -66,7 +68,10 @@ export function GlassLine({ label, points, series: given, format = (v) => v.toLo
     return points
       .map((_, i) => {
         const v = values[i]
-        if (v == null) return (pen = false) || ''
+        if (v == null) {
+          pen = false
+          return ''
+        }
         const to = `${pen ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`
         pen = true
         return to

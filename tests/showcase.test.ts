@@ -7,10 +7,9 @@ import { SHELL, USES } from '../src/showcase/uses'
 import { expect, test } from './test'
 
 const VIEWS = Object.keys(USES) as (keyof typeof USES)[]
-const open = async (page: Page, view = 'home') => {
-  await page.goto(`/showcase${view === 'home' ? '' : `#${view}`}`)
-  // The first visit loads all of the shell, which holds ten components.
-  await expect(page.locator(`[data-view=${view}] .sc-page h1`)).toBeVisible({ timeout: 15_000 })
+const open = async (page: Page, view: keyof typeof USES = 'today') => {
+  await page.goto(`/showcase${view === 'today' ? '' : `#${view}`}`)
+  await expect(page.locator(`[data-view=${view}] .md-page h1`)).toBeVisible({ timeout: 15_000 })
 }
 
 test('the showcase uses every component, each on the page that says so', () => {
@@ -27,13 +26,18 @@ for (const theme of ['light', 'dark'] as const)
   for (const view of VIEWS)
     test(`the ${view} page of the showcase can be read by everyone, ${theme}`, async ({ page, browserName }) => {
       test.skip(browserName !== 'chromium', 'The names, roles and headings are the same in every browser.')
+      test.slow()
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await open(page, view)
-      await page.waitForTimeout(700)
-      const { violations } = await new AxeBuilder({ page }).analyze()
-      const found = violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target}`))
-      // It takes the hidden letters of the picture for part of the text.
-      expect(found.filter((f) => !/^label-content-name-mismatch: \.glass-(user|button)$/.test(f))).toEqual([])
+      const parts = view === 'desk' ? ['Today', 'Air and light', 'Loans', 'Money'] : view === 'works' ? ['Wall', 'Flip', 'Grid', 'List'] : ['']
+      for (const part of parts) {
+        if (part) await page.locator(view === 'desk' ? '.glass-sidebar' : '.md-tools').getByText(part, { exact: true }).click()
+        await page.waitForTimeout(700)
+        const { violations } = await new AxeBuilder({ page }).analyze()
+        const found = violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target}`))
+        // It takes the hidden letters of the picture for part of the text.
+        expect(found.filter((f) => !/^label-content-name-mismatch: \.glass-(user|button)$/.test(f)), part).toEqual([])
+      }
     })
 
 for (const width of [320, 375, 768, 1440])
@@ -44,84 +48,92 @@ for (const width of [320, 375, 768, 1440])
       await open(page, view)
       await page.waitForTimeout(500)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), view).toBeLessThanOrEqual(0)
-      const dock = (await page.locator('.sc-dock .glass-dock').boundingBox())!
-      expect(dock.x, view).toBeGreaterThanOrEqual(0)
-      expect(dock.x + dock.width, view).toBeLessThanOrEqual(width)
     }
   })
 
-test('a place is found, booked, signed and paid', async ({ page }) => {
+test('a ticket is chosen, paid with nothing, and given back', async ({ page }) => {
   test.slow()
-  await open(page)
-  await page.getByRole('button', { name: 'Find a place' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Places to stay')
-  await page.getByRole('button', { name: 'Forest' }).click()
-  await page.getByRole('button', { name: 'Book Room in the canopy' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Book Room in the canopy')
+  await open(page, 'tickets')
+  const bill = page.getByRole('region', { name: 'Your ticket so far' })
+  await expect(bill).toContainText('12:00')
+  await expect(bill).toContainText('RM 56')
+  await page.getByRole('spinbutton', { name: 'Hour' }).press('ArrowUp')
+  await expect(bill).toContainText('12:30')
 
-  const bill = page.getByRole('region', { name: 'What it costs' })
-  await expect(bill).toContainText('RM 1,640')
-  await page.getByRole('radio', { name: /Speedboat/ }).click()
-  await expect(bill).toContainText('Speedboat, there and back')
   const on = page.getByRole('button', { name: 'Go on' })
   await on.click()
-  await page.getByRole('textbox', { name: 'Name' }).fill('Aina')
-  await page.getByRole('textbox', { name: 'Email' }).fill('aina@example.com')
+  await page.getByRole('switch', { name: /Audio guides/ }).check()
+  await expect(bill).toContainText('RM 72')
   await on.click()
-  await expect(page.getByRole('slider', { name: /How tall/ })).toBeVisible()
-  await page.getByRole('button', { name: 'What does it cover?' }).click()
-  await page.getByRole('dialog').getByRole('button', { name: 'Go without' }).click()
-  await expect(bill).not.toContainText('If plans change')
+  await page.getByRole('textbox', { name: 'Name' }).fill('Mei')
+  await page.getByRole('textbox', { name: 'Email' }).fill('mei@example.com')
   await on.click()
-
   await page.getByLabel('A code from a friend').first().click()
   await page.keyboard.type('246810')
-  await expect(bill).toContainText('Friends of the reef')
+  await expect(bill).toContainText('RM 62')
+  await page.getByRole('button', { name: 'What if I cannot come?' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Good' }).click()
+
   const slide = page.locator('.glass-slide button')
-  await expect(slide).toBeDisabled()
-  await page.getByRole('button', { name: 'Type it' }).click()
-  await page.keyboard.type('Aina')
-  await expect(slide).toBeEnabled()
   await slide.focus()
   for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('You are coming!')
-  await expect(page.locator('.glass-ticket')).toContainText('Aina, by speedboat')
-  await expect(page.locator('.glass-toaster')).toContainText('Your boat is waiting')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('See you there')
+  await expect(page.locator('.glass-ticket')).toContainText('Mei')
 
   const file = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Save the dates' }).click()
+  await page.getByRole('button', { name: 'Save it to your calendar' }).click()
   expect((await file).suggestedFilename()).toMatch(/\.ics$/)
-  await page.getByRole('button', { name: 'Plan the days' }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your trip')
-  await expect(page.locator('.sc-page')).not.toContainText('Nothing is booked yet')
+  await page.getByRole('button', { name: 'Plan your visit' }).click()
+  await expect(page.locator('.md-route')).toContainText('Your ticket is ready')
 })
 
-test('the pages of the showcase are reached from the header, the dock and the keyboard', async ({ page }) => {
+test('a painting goes on the route and shows on the visit', async ({ page }) => {
+  await page.goto('/showcase#work/cloud')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The Pink Cloud', { timeout: 15_000 })
+  await page.getByRole('toolbar', { name: 'Tools' }).getByRole('button', { name: 'Closer' }).click()
+  await expect(page.locator('.md-loupe')).toBeVisible()
+  await page.getByRole('toolbar', { name: 'Tools' }).getByRole('button', { name: 'Route' }).click()
+  await page.locator('.md-head').getByRole('button', { name: /Nur Aina/ }).click()
+  await page.getByRole('menuitem', { name: /Your visit/ }).click()
+  await expect(page.locator('.md-route-list')).toContainText('The Pink Cloud')
+  await expect(page.locator('.md-slices button')).toHaveCount(6)
+})
+
+test('the pages of the showcase are reached from the header and the keyboard', async ({ page }) => {
   await open(page)
-  await page.getByRole('navigation', { name: 'Pages' }).getByRole('button', { name: 'Room' }).click()
-  await expect(page).toHaveURL(/#room$/)
-  await expect(page.locator('#sc-main')).toBeFocused()
+  await page.getByRole('button', { name: 'See the paintings' }).click()
+  await expect(page).toHaveURL(/#works$/)
+  await expect(page.locator('#md-main')).toBeFocused()
   await page.goBack()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Leave the')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Museum')
   await page.keyboard.press('Control+k')
-  await page.keyboard.type('hammock')
+  await page.keyboard.type('Vesuvius')
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Book Hammock house')
-  await page.getByRole('button', { name: 'Plan' }).click()
-  await page.getByRole('link', { name: /The sea today/ }).click()
-  await expect(page.locator('.glass-window')).toContainText('High water')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mount Vesuvius at Midnight')
   await page.getByRole('button', { name: /^News/ }).click()
-  await expect(page.locator('.sc-news')).toContainText('Turtles tonight')
+  await expect(page.locator('.md-news')).toContainText('This Friday the lamps go out')
+})
+
+test('the hour on the tape follows the page of the day', async ({ page }) => {
+  await open(page)
+  const tape = page.getByRole('slider', { name: 'The day' })
+  await expect(tape).toHaveAttribute('aria-valuetext', '05:45')
+  await page.evaluate(() => scrollTo({ top: 2 * innerHeight, behavior: 'instant' }))
+  await expect(tape).toHaveAttribute('aria-valuetext', '12:00')
+  await tape.focus()
+  for (let i = 0; i < 16; i++) await page.keyboard.press('ArrowRight')
+  await expect.poll(() => page.evaluate(() => Math.round((scrollY / innerHeight) * 10) / 10)).toBe(3)
 })
 
 test('looking inside names a component and opens its page', async ({ page, context }) => {
-  await open(page, 'room')
+  await open(page, 'desk')
+  await page.locator('.glass-sidebar').getByText('Air and light').click()
   await page.getByRole('button', { name: 'Look inside' }).click()
   await page.locator('.glass-dial').hover()
-  await expect(page.locator('.sc-frame')).toHaveText('Glass Dial')
+  await expect(page.locator('.md-frame')).toHaveText('Glass Dial')
   const docs = context.waitForEvent('page')
   await page.locator('.glass-dial').click()
   expect((await docs).url()).toContain('/docs/glass-dial')
   await page.keyboard.press('Escape')
-  await expect(page.locator('.sc-inside')).toHaveCount(0)
+  await expect(page.locator('.md-inside')).toHaveCount(0)
 })

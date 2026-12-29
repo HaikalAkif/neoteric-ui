@@ -15,17 +15,19 @@ export type GlassCoverflowProps = Pick<GlassPaneProps, 'look' | 'appearance' | '
   onChange: (index: number) => void
   /** Runs when the one in front is pressed. */
   onOpen?: (index: number) => void
+  /** The side of a cover, CSS px, where there is room for it. */
+  size?: number
 }
 
 /** Pictures standing one behind the other. Throw them along, and the one in front turns to you and says its name. */
-export function GlassCoverflow({ label, covers, value, onChange, onOpen, className = '', style, ...glass }: GlassCoverflowProps) {
+export function GlassCoverflow({ label, covers, value, onChange, onOpen, size: most = 240, className = '', style, ...glass }: GlassCoverflowProps) {
   const room = useRef<HTMLDivElement>(null)
   const width = useWidth(room)
-  const size = Math.min(240, Math.max(150, width * 0.42))
+  const size = Math.min(most, Math.max(150, width * 0.42))
   const [near, setNear] = useState<HTMLElement | null>(null)
   const dragged = useRef(false)
   const start = useRef(0)
-  const { handlers, onKeyDown, go } = useGlide({
+  const { handlers, onKeyDown, go, by } = useGlide({
     last: covers.length - 1,
     at: value,
     size: size * 0.52,
@@ -43,8 +45,8 @@ export function GlassCoverflow({ label, covers, value, onChange, onOpen, classNa
     },
   })
   const cover = covers[value]
-  const arrow = (name: string, to: number, path: string) => (
-    <button type="button" className="glass-icon-button" aria-label={name} aria-disabled={!covers[to] || undefined} onClick={() => covers[to] && go(to)} onPointerEnter={(e) => e.pointerType === 'mouse' && covers[to] && setNear(e.currentTarget)} onPointerLeave={() => setNear(null)}>
+  const arrow = (name: string, step: 1 | -1, path: string) => (
+    <button type="button" className="glass-icon-button" aria-label={name} aria-disabled={!covers[value + step] || undefined} onClick={() => by(step)} onPointerEnter={(e) => e.pointerType === 'mouse' && covers[value + step] && setNear(e.currentTarget)} onPointerLeave={() => setNear(null)}>
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={path} />
       </svg>
@@ -74,12 +76,12 @@ export function GlassCoverflow({ label, covers, value, onChange, onOpen, classNa
       </div>
       {cover && (
         <GlassPane radius={24} lensRadius={12} {...glass} className="glass-coverflow-plate" lensOn={near}>
-          {arrow('Previous', value - 1, 'm10 3-5 5 5 5')}
+          {arrow('Previous', -1, 'm10 3-5 5 5 5')}
           <p aria-live="polite">
             <strong key={cover.id}>{cover.title}</strong>
             {cover.detail && <small>{cover.detail}</small>}
           </p>
-          {arrow('Next', value + 1, 'm6 3 5 5-5 5')}
+          {arrow('Next', 1, 'm6 3 5 5-5 5')}
         </GlassPane>
       )}
     </div>

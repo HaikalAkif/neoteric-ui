@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 
+import { cutAtScreen } from './engine/place'
 import { schedule } from './engine/renderer'
 import { GlassPane, type GlassPaneProps } from './glass-pane'
 
@@ -70,13 +71,22 @@ export function GlassTicket({ label, children, stub, torn, onTear, action = 'Tea
       return draw()
     }
     let frame = 0
+    const el = root.current!
+    // The stub falls past the side. When it is down it goes back, unseen, so that it takes no room out there.
+    cutAtScreen(el, true)
     const until = performance.now() + 900
     const keep = () => {
       schedule()
-      if (performance.now() < until) frame = requestAnimationFrame(keep)
+      if (performance.now() < until) return void (frame = requestAnimationFrame(keep))
+      el.dataset.gone = ''
+      cutAtScreen(el, false)
     }
     keep()
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(frame)
+      delete el.dataset.gone
+      cutAtScreen(el, false)
+    }
   }, [torn])
   const tear = () => {
     run.hand = null

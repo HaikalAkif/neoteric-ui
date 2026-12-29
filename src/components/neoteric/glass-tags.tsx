@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useContext, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 
 import { GlassPane, InPane, type GlassPaneProps } from './glass-pane'
 
@@ -123,14 +123,16 @@ export function GlassTags({ label, value, onChange, placeholder = 'Add one', sug
     </>
   )
   const names = `glass-field glass-tags ${className}`
+  // A press beside the words goes on writing.
+  const onClick = (e: MouseEvent) => (e.target as Element).closest('button, input, label') || input.current?.focus()
   if (inside)
     return (
-      <div className={names} style={style} data-error={error ? '' : undefined}>
+      <div className={names} style={style} onClick={onClick} data-error={error ? '' : undefined}>
         {body}
       </div>
     )
   return (
-    <GlassPane radius={18} {...glass} className={names} style={style} data-error={error ? '' : undefined}>
+    <GlassPane radius={18} {...glass} className={names} style={style} onClick={onClick} data-error={error ? '' : undefined}>
       {body}
     </GlassPane>
   )

@@ -3414,16 +3414,17 @@ return (
       {
         title: 'Version 0.10.0',
         body: [
-          '29 December 2026. 28 new components, which makes 100, and a whole website built with them.',
+          '30 December 2026. 28 new components, which makes 100, and a whole website built with them.',
           {
             changes: [
-              ['New', 'The [showcase](/showcase): an island guest house with search, booking, a trip planner, a room and a dashboard. It uses all 100 components. Press *Look inside* and point at anything to see which component it is.'],
+              ['New', 'The [showcase](/showcase): a museum of daylight, with 26 real paintings from The Cleveland Museum of Art, tickets, a planned visit and a staff desk. It uses all 100 components. Press *Look inside* and point at anything to see which component it is.'],
               ['New', 'Charts and numbers: [Bars](/docs/glass-bars), [Rings](/docs/glass-rings), [Heatmap](/docs/glass-heatmap), [Histogram](/docs/glass-histogram) and [Metric](/docs/glass-metric).'],
               ['New', 'To choose and to fill in: [Picks](/docs/glass-picks), [Options](/docs/glass-options), [Dates](/docs/glass-dates), [Quantity](/docs/glass-quantity), [Ruler](/docs/glass-ruler), [Rating](/docs/glass-rating), [Edit](/docs/glass-edit) and [Signature](/docs/glass-signature).'],
               ['New', 'To act and to find the way: [Header](/docs/glass-header), [Toolbar](/docs/glass-toolbar), [Bloom](/docs/glass-bloom), [Context](/docs/glass-context), [Confirm](/docs/glass-confirm), [Swipe](/docs/glass-swipe), [Reactions](/docs/glass-reactions) and [Hover](/docs/glass-hover).'],
               ['New', 'To show: [Coverflow](/docs/glass-coverflow), [Tilt](/docs/glass-tilt), [Ticket](/docs/glass-ticket), [Avatars](/docs/glass-avatars), [Steps](/docs/glass-steps), [Checklist](/docs/glass-checklist) and [Skeleton](/docs/glass-skeleton).'],
               ['New', 'The border of [Glass Split](/docs/glass-split) has weight: flick it and it goes on, pull it past its limits and it gives way and springs back. `onChange` tells you the new share.'],
               ['New', '[Glass Button](/docs/glass-button) has a `tone`: `strong` for the main action, `danger` for what cannot be undone. [Glass Form](/docs/glass-form) uses it.'],
+              ['New', '[Coverflow](/docs/glass-coverflow) takes a `size`, for larger covers.'],
               ['New', 'Pinch the [loupe](/docs/glass-loupe), or press it twice, to see things larger.'],
               ['New', 'A [privacy policy](/privacy) and [terms](/terms).'],
               ['Improved', 'A [switch](/docs/glass-switch) that is on is filled, so on and off differ at a glance.'],
@@ -3441,6 +3442,11 @@ return (
               ['Fixed', '[Pagination](/docs/glass-pagination) left pages out on a phone, also when there were only three.'],
               ['Fixed', 'Marking text in a [dialog](/docs/glass-dialog), [drawer](/docs/glass-drawer) or [command palette](/docs/glass-command) past its edge closed it.'],
               ['Fixed', 'The keyboard lost its place at the ends of [pagination](/docs/glass-pagination), [calendar](/docs/glass-calendar) and [deck](/docs/glass-deck), and after closing a [notification](/docs/glass-notifications) or [toast](/docs/glass-toast).'],
+              ['Fixed', 'Quick presses in a [coverflow](/docs/glass-coverflow) were lost, and the words of an empty [deck](/docs/glass-deck) could not be seen.'],
+              ['Fixed', 'Long lists of a [select](/docs/glass-select) or of [picks](/docs/glass-picks) scroll, and [tags](/docs/glass-tags) that are too long are cut.'],
+              ['Fixed', 'A press on the line of a [range](/docs/glass-range) moves the nearer end, and now it stays in the hand.'],
+              ['Fixed', 'A [notification](/docs/glass-notifications) or a [ticket](/docs/glass-ticket) that flies away no longer makes the page wider.'],
+              ['Fixed', 'A press anywhere in a [text field](/docs/glass-input) puts the cursor into it.'],
               ['Fixed', 'The parts of a [donut](/docs/glass-donut) always add up to 100%.'],
             ],
           },

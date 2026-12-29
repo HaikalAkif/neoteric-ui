@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useContext, useRef, useState, type ComponentProps } from 'react'
+import { useCallback, useContext, useRef, useState, type ComponentProps, type FocusEvent, type PointerEvent } from 'react'
 
 import { GlassPane, InPane, type GlassPaneProps } from './glass-pane'
 import { useFit } from './use-fit'
@@ -43,10 +43,22 @@ export function GlassButton({ look, appearance, radius = 24, plain, tone, classN
       className={`glass-press ${className}`}
       lensOn={hot && !off ? face : null}
       lensRadius={radius - 4}
-      onPointerEnter={() => setHot(true)}
-      onPointerLeave={() => setHot(false)}
-      onFocus={() => setHot(true)}
-      onBlur={() => setHot(false)}
+      onPointerEnter={(e: PointerEvent<HTMLElement>) => {
+        setHot(true)
+        rest.onPointerEnter?.(e as PointerEvent<HTMLButtonElement>)
+      }}
+      onPointerLeave={(e: PointerEvent<HTMLElement>) => {
+        setHot(false)
+        rest.onPointerLeave?.(e as PointerEvent<HTMLButtonElement>)
+      }}
+      onFocus={(e: FocusEvent<HTMLElement>) => {
+        setHot(true)
+        rest.onFocus?.(e as FocusEvent<HTMLButtonElement>)
+      }}
+      onBlur={(e: FocusEvent<HTMLElement>) => {
+        setHot(false)
+        rest.onBlur?.(e as FocusEvent<HTMLButtonElement>)
+      }}
     >
       <span ref={setFace} className="glass-press-face" data-lens-on={hot && !off ? '' : undefined} style={{ borderRadius: `calc(${Math.max(0, radius - 4)}px * var(--glass-corners, 1))` }} />
       <span className="glass-press-text">{children}</span>

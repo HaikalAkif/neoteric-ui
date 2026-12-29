@@ -84,7 +84,7 @@ export function GlassDrop({ label, files, onChange, accept, multiple, maxSize, h
           type="file"
           className="glass-unseen"
           {...{ accept, multiple, disabled }}
-          aria-describedby={`${id}-hint ${id}-wrong`}
+          aria-describedby={hint ? `${id}-hint ${id}-wrong` : `${id}-wrong`}
           onChange={(e) => {
             add(e.target.files ?? [])
             // The same file can be chosen again after it was taken off.

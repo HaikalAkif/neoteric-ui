@@ -18,6 +18,10 @@ export function GlassPagination({ page, pages, onChange, label = 'Pages', classN
   const root = useRef<HTMLDivElement>(null)
   const [on, setOn] = useState<HTMLElement | null>(null)
   useLayoutEffect(() => setOn(root.current!.querySelector<HTMLElement>('[aria-current]')), [page, pages])
+  const shown = places(page, pages)
+  // On a phone only the first, the open and the last page are left, so what is left out there needs its dots too.
+  if (pages > 4 && page > 2 && !shown.includes('before')) shown.splice(1, 0, 'narrow before')
+  if (pages > 4 && page < pages - 1 && !shown.includes('after')) shown.splice(-1, 0, 'narrow after')
   const arrow = (name: string, to: number, path: string) => (
     <button type="button" aria-label={name} aria-disabled={to < 1 || to > pages || undefined} onClick={() => to >= 1 && to <= pages && onChange(to)}>
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -28,9 +32,9 @@ export function GlassPagination({ page, pages, onChange, label = 'Pages', classN
   return (
     <GlassPane radius={20} lensRadius={12} {...pane} ref={root} as="nav" aria-label={label} className={`glass-pages ${className}`} lensOn={on}>
       {arrow('Previous page', page - 1, 'm10 3-5 5 5 5')}
-      {places(page, pages).map((n) =>
+      {shown.map((n) =>
         typeof n === 'string' ? (
-          <span key={n} aria-hidden="true">
+          <span key={n} data-gap={n.startsWith('narrow') ? '' : undefined} aria-hidden="true">
             …
           </span>
         ) : (
