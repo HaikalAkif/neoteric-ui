@@ -36,7 +36,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: pnpm test --project ${{ matrix.browser }}
+      - run: pnpm exec playwright test --project ${{ matrix.browser }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

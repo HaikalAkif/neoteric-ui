@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { SITE } from '../src/docs/content.ts'
+import { REPO, SITE } from '../src/docs/content.ts'
 
 const BUILT = 'dist/client'
 /** The last releases as they were published, one folder each. Not in git. */
@@ -57,6 +57,10 @@ function publish(folder: string, from: string[]) {
 }
 
 if (ask('git', 'status', '--porcelain')) throw new Error('Commit first: the dates in the sitemap come from git.')
+// Only what the tests on GitHub have passed goes out.
+const commit = ask('git', 'rev-parse', 'HEAD')
+const checks: { status: string; conclusion: string }[] = JSON.parse(ask('gh', 'run', 'list', '-R', REPO, '--workflow', 'test.yml', '--commit', commit, '--json', 'status,conclusion'))
+if (checks[0]?.conclusion !== 'success') throw new Error(`The tests on GitHub have not passed for ${commit.slice(0, 7)}: ${checks[0]?.conclusion || checks[0]?.status || 'not run, push first'}.`)
 run('pnpm', 'build')
 
 mkdirSync(STORE, { recursive: true })

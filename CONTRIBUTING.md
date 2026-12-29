@@ -55,7 +55,7 @@ pnpm test
 
 The tests open every component, look for errors and accessibility problems, and try the important ones by keyboard in Chromium, Firefox and WebKit. The same tests run on every pull request. If your component does something new, add a test to `tests/behaviour.test.ts`.
 
-To run one test: `pnpm test behaviour --project chromium -g menu`.
+To run one test: `pnpm exec playwright test behaviour --project chromium -g menu`.
 
 ## Pull requests
 
