@@ -198,7 +198,7 @@ Add the skill to the coding agents you use:
 npx skills add HaikalAkif/neoteric-ui
 ```
 
-Or point an assistant at [llms.txt](https://neoteric-ui.haikalakif.com/llms.txt), or at [llms-full.txt](https://neoteric-ui.haikalakif.com/llms-full.txt) for all the docs in one file. Every docs page also has a Markdown copy at its own address plus `.md`.
+Or point an assistant at [llms.txt](https://neoteric-ui.haikalakif.com/llms.txt).
 
 ## Fork it and change it
 
@@ -222,14 +222,10 @@ You need Node 24 or newer and [pnpm](https://pnpm.io).
 | [tests](tests) | The tests |
 | [skills](skills) | The skill for coding agents |
 
-## Join in
-
-- Something looks wrong on your device? [Open an issue](https://github.com/HaikalAkif/neoteric-ui/issues/new/choose).
-- Want to add or fix something? [CONTRIBUTING.md](CONTRIBUTING.md) says how, and [ROADMAP.md](ROADMAP.md) says what comes next.
-- Do you like it? A star helps other people find it.
+Found a bug, or have an idea? [Open an issue](https://github.com/HaikalAkif/neoteric-ui/issues/new/choose).
 
 ## Licence and credits
 
 [MIT](LICENSE) © HaikalAkif
 
-The material is ported from HyperGlass in [rustyfiles](https://github.com/gelenmedya/rustyfiles), which builds on [amazing-glass](https://github.com/tomacco/amazing-glass). Their notices are in [THIRD-PARTY-NOTICES.md](src/components/neoteric/engine/THIRD-PARTY-NOTICES.md).
+The material is ported from HyperGlass in [rustyfiles](https://github.com/gelenmedya/rustyfiles), which builds on [amazing-glass](https://github.com/tomacco/amazing-glass). Their licences are [kept with the code](src/components/neoteric/engine/THIRD-PARTY-NOTICES.md).
