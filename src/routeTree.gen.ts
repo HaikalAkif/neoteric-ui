@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SiteRouteRouteImport } from './routes/_site/route'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LabRouteImport } from './routes/lab'
+import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as SiteChangelogRouteImport } from './routes/_site/changelog'
 import { Route as SitePrivacyRouteImport } from './routes/_site/privacy'
 import { Route as SiteTermsRouteImport } from './routes/_site/terms'
@@ -37,6 +38,11 @@ const GalleryRoute = GalleryRouteImport.update({
 const LabRoute = LabRouteImport.update({
   id: '/lab',
   path: '/lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShowcaseRoute = ShowcaseRouteImport.update({
+  id: '/showcase',
+  path: '/showcase',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SiteChangelogRoute = SiteChangelogRouteImport.update({
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
+  '/showcase': typeof ShowcaseRoute
   '/changelog': typeof SiteChangelogRoute
   '/privacy': typeof SitePrivacyRoute
   '/terms': typeof SiteTermsRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
+  '/showcase': typeof ShowcaseRoute
   '/changelog': typeof SiteChangelogRoute
   '/privacy': typeof SitePrivacyRoute
   '/terms': typeof SiteTermsRoute
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/_site': typeof SiteRouteRouteWithChildren
   '/gallery': typeof GalleryRoute
   '/lab': typeof LabRoute
+  '/showcase': typeof ShowcaseRoute
   '/_site/changelog': typeof SiteChangelogRoute
   '/_site/privacy': typeof SitePrivacyRoute
   '/_site/terms': typeof SiteTermsRoute
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/'
     | '/gallery'
     | '/lab'
+    | '/showcase'
     | '/changelog'
     | '/privacy'
     | '/terms'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/gallery'
     | '/lab'
+    | '/showcase'
     | '/changelog'
     | '/privacy'
     | '/terms'
@@ -134,6 +145,7 @@ export interface FileRouteTypes {
     | '/_site'
     | '/gallery'
     | '/lab'
+    | '/showcase'
     | '/_site/changelog'
     | '/_site/privacy'
     | '/_site/terms'
@@ -147,6 +159,7 @@ export interface RootRouteChildren {
   SiteRouteRoute: typeof SiteRouteRouteWithChildren
   GalleryRoute: typeof GalleryRoute
   LabRoute: typeof LabRoute
+  ShowcaseRoute: typeof ShowcaseRoute
   PreviewNameRoute: typeof PreviewNameRoute
 }
 
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       path: '/lab'
       fullPath: '/lab'
       preLoaderRoute: typeof LabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/showcase': {
+      id: '/showcase'
+      path: '/showcase'
+      fullPath: '/showcase'
+      preLoaderRoute: typeof ShowcaseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_site/changelog': {
@@ -250,6 +270,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteRouteRoute: SiteRouteRouteWithChildren,
   GalleryRoute: GalleryRoute,
   LabRoute: LabRoute,
+  ShowcaseRoute: ShowcaseRoute,
   PreviewNameRoute: PreviewNameRoute,
 }
 export const routeTree = rootRouteImport

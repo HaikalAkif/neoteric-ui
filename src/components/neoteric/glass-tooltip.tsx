@@ -51,7 +51,7 @@ export function GlassTooltip({ text, side = 'top', delay = 400, children, ...gla
     >
       {cloneElement(children, { 'aria-describedby': open ? id : undefined })}
       {open && (
-        <GlassPane ref={tip} id={id} role="tooltip" radius={12} {...glass} className="glass-pop glass-tooltip-pane" data-side={side} data-align="center">
+        <GlassPane as="span" ref={tip} id={id} role="tooltip" radius={12} {...glass} className="glass-pop glass-tooltip-pane" data-side={side} data-align="center">
           {text}
         </GlassPane>
       )}

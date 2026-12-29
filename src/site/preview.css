@@ -21,6 +21,8 @@ body:has(.preview) {
 }
 .preview {
   display: grid;
+  /* Not wider than the screen, whatever is in it. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   gap: 16px;
   min-height: 100dvh;
@@ -30,7 +32,7 @@ html[data-waiting] .preview > :not(.glass-scene-canvas) {
   opacity: 0;
 }
 /* Room for the open list. */
-.preview:has(.glass-menu, .glass-select, .glass-popover) {
+.preview:has(.glass-menu, .glass-select, .glass-popover, .glass-picks, .glass-header) {
   align-items: start;
   padding-top: 112px;
 }

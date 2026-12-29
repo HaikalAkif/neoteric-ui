@@ -252,7 +252,7 @@ body:has(.site) {
     rotate: -45deg;
     opacity: 0;
   }
-  @media (max-width: 599px) {
+  @media (max-width: 679px) {
     .wide {
       display: none !important;
     }
@@ -415,12 +415,14 @@ body:has(.site) {
     border-radius: 10px;
     background: color-mix(in oklab, var(--cool) 10%, transparent);
     pointer-events: none;
-    transition: translate 0.28s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.2s;
+    transition: opacity 0.16s;
+  }
+  .slab[data-follows] {
+    transition: translate 0.22s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.16s;
   }
   .slab[data-on] {
     background: color-mix(in oklab, var(--mark) 13%, transparent);
     overflow: clip;
-    transition: opacity 0.2s;
   }
   .slab[data-glides] {
     transition: translate 0.55s linear(0, 0.36 14%, 0.86 30%, 1.05 42%, 1.07 52%, 1.01 72%, 1), opacity 0.2s;

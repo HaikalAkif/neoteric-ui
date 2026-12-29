@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, type PointerEvent, type RefObject } from 'react'
+import { useLayoutEffect, useRef, type PointerEvent, type RefObject } from 'react'
 
 const REST = 260
 const EDGE = 44
@@ -63,7 +63,7 @@ export function useLift(box: RefObject<HTMLElement | null>, lift: Lift) {
     p.frame = requestAnimationFrame(scrollOn)
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = box.current!
     const hold = (e: Event) => press.current?.lifted && e.cancelable && e.preventDefault()
     const onKey = (e: KeyboardEvent) => {

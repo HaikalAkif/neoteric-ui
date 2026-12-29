@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useContext, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 
 import { GlassPane, InPane, type GlassPaneProps } from './glass-pane'
 
@@ -123,7 +123,7 @@ function Wheel({ label, options, value, onChange, loop: wanted }: GlassWheel) {
 
   const latest = useRef({ choose, settle })
   latest.current = { choose, settle }
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = element.current!
     // Only the wheel in use takes the scrolling, so that a page scrolls on past it.
     const onWheel = (e: WheelEvent) => {

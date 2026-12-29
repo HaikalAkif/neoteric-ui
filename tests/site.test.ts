@@ -219,7 +219,7 @@ test('privacy and terms are linked, and only what should be found is offered to 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Terms of service')
 
   const map = await (await request.get('/sitemap.xml')).text()
-  for (const path of ['/', '/docs', '/gallery', '/docs/glass-dock']) {
+  for (const path of ['/', '/docs', '/gallery', '/showcase', '/docs/glass-dock']) {
     expect(map).toContain(`<loc>https://neoteric-ui.haikalakif.com${path}</loc>`)
     expect(await (await request.get(path)).text()).not.toContain('noindex')
   }
@@ -232,4 +232,26 @@ test('privacy and terms are linked, and only what should be found is offered to 
 test('the old address of the installation page leads to the new one', async ({ page }) => {
   await page.goto('/docs/installation')
   expect(new URL(page.url()).pathname).toBe('/docs')
+})
+
+test('the mark under the pointer appears where the pointer is', async ({ page }) => {
+  await open(page, 'glass-dock')
+  const link = page.locator('aside .group[data-open] a:not([aria-current])').nth(4)
+  await link.scrollIntoViewIfNeeded()
+  const box = (await link.boundingBox())!
+  // Every frame in which it can be seen, from before the pointer comes.
+  await page.evaluate(() => {
+    const slab = document.querySelector('aside .slab:not([data-on])')!
+    const seen: number[] = []
+    Object.assign(window, { seen })
+    const look = () => {
+      if (Number(getComputedStyle(slab).opacity) > 0.02) seen.push(slab.getBoundingClientRect().y)
+      requestAnimationFrame(look)
+    }
+    look()
+  })
+  await page.mouse.move(box.x + 60, box.y + box.height / 2)
+  await expect.poll(() => page.evaluate(() => (window as unknown as { seen: number[] }).seen.length)).toBeGreaterThan(5)
+  const seen = await page.evaluate(() => (window as unknown as { seen: number[] }).seen)
+  for (const y of seen) expect(Math.abs(y - box.y)).toBeLessThan(6)
 })

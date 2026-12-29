@@ -34,7 +34,7 @@ export function GlassPagination({ page, pages, onChange, label = 'Pages', classN
             …
           </span>
         ) : (
-          <button key={n} type="button" aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined} data-lens-on={n === page ? '' : undefined} data-near={n !== page && n !== 1 && n !== pages ? '' : undefined} onClick={() => onChange(n)}>
+          <button key={n} type="button" aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined} data-lens-on={n === page ? '' : undefined} data-near={pages > 4 && n !== page && n !== 1 && n !== pages ? '' : undefined} onClick={() => onChange(n)}>
             {n}
           </button>
         ),

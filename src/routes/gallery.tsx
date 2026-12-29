@@ -25,10 +25,10 @@ const shown = pages.filter((page) => page.demo)
 const Lost = () => <GlassBadge>It did not load</GlassBadge>
 const parts = Object.fromEntries(shown.map((page) => [page.demo, lazy(() => demos[page.demo!]().catch(() => ({ default: Lost })))]))
 /** These need the room of two. */
-const WIDE = new Set(['glass-kanban', 'glass-timeline', 'glass-carousel', 'glass-button'])
+const WIDE = new Set(['glass-kanban', 'glass-timeline', 'glass-carousel', 'glass-button', 'glass-pagination', 'glass-header', 'glass-coverflow', 'glass-heatmap'])
 
 /** The room of those that are higher than the rest, kept before they start, so that nothing below them moves. */
-const TALL: Record<string, number> = { accordion: 416, sidebar: 348, form: 576, calendar: 412, color: 362, 'tree-table': 363, kanban: 344, timeline: 404, activity: 440, line: 394, donut: 509, gauge: 373, wallet: 428, chat: 440, controls: 400 }
+const TALL: Record<string, number> = { accordion: 416, sidebar: 348, form: 576, calendar: 412, color: 362, 'tree-table': 363, kanban: 344, timeline: 404, activity: 440, line: 394, donut: 509, gauge: 373, wallet: 428, chat: 440, controls: 400, header: 384, options: 472, dates: 456, rings: 560, bars: 364, checklist: 362 }
 
 /** Every component on a card: live above, its name and what it is for below. */
 export const Route = createFileRoute('/gallery')({
@@ -67,7 +67,7 @@ function Card({ page, backdrop }: { page: Page; backdrop: Backdrop | 'mix' }) {
   const theme = useTheme()
   const go = useNavigate()
   const stage = useRef<HTMLDivElement>(null)
-  // Seventy live components at once are a lot: each starts shortly before it comes into view.
+  // A hundred live components at once are a lot: each starts shortly before it comes into view.
   const [near, setNear] = useState(false)
   useEffect(() => {
     const seen = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '700px 0px' })

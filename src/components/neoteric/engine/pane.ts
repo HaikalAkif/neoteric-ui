@@ -40,6 +40,8 @@ export class PaneModel {
   private springMoving = false
   private lensOn?: HTMLElement
   private lensKey = ''
+  private lensAt?: HTMLElement
+  private size = ''
   private lensOpacity = 0
   /** 0 on dark glass, 1 on light. */
   protected day: number
@@ -95,8 +97,13 @@ export class PaneModel {
     const box = { x: at.x - pane.x, y: at.y - pane.y, w: at.width, h: at.height }
     // Rounded, so that a pane on the move does not wake a lens at rest.
     const key = [box.x, box.y, box.w, box.h].map((v) => v.toFixed(1)).join()
+    // A pane that changes its own size takes the lens with it. Only from one element to the next does it slide.
+    const size = `${pane.width.toFixed(1)} ${pane.height.toFixed(1)}`
+    const carried = size !== this.size && target === this.lensAt && !this.springMoving
+    this.size = size
+    this.lensAt = target
     if (!this.spring) this.spring = new BoxSpring(box)
-    else if (this.lensOpacity === 0 || still()) this.spring.snap(box)
+    else if (this.lensOpacity === 0 || carried || still()) this.spring.snap(box)
     else if (key !== this.lensKey) {
       this.spring.slideTo(box)
       this.springMoving = true

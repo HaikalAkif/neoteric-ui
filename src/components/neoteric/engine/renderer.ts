@@ -139,6 +139,14 @@ export function schedule() {
   })
 }
 
+/** Where a pane is. One that is turned a little is drawn as if it stood upright, and turned by the browser. */
+function placeOf(el: HTMLElement) {
+  const box = el.getBoundingClientRect()
+  if (el.dataset.turns === undefined || !box.width) return box
+  const { offsetWidth: w, offsetHeight: h } = el
+  return new DOMRect(box.x + (box.width - w) / 2, box.y + (box.height - h) / 2, w, h)
+}
+
 export class Scene {
   readonly panes = new Set<Pane>()
   private texture: WebGLTexture | null = null
@@ -194,7 +202,7 @@ export class Scene {
     const views: [Pane, DOMRect][] = []
     for (const pane of this.panes) {
       moving = pane.advance(dt) || moving
-      views.push([pane, pane.element.getBoundingClientRect()])
+      views.push([pane, placeOf(pane.element)])
     }
     for (const [pane, box] of views) pane.draw(this, sceneBox, box)
     return moving

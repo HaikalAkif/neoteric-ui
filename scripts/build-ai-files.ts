@@ -49,6 +49,7 @@ const urls = [
   url('/', changed('src/home', 'src/routes/index.tsx')),
   ...pages.filter((p) => !p.quiet).map((p) => url(p.path, p.item ? changed(`src/components/neoteric/${p.item}.tsx`, `src/docs/demos/${p.demo}.tsx`) : changed('src/docs/content.ts'))),
   url('/gallery', changed('src/docs/demos')),
+  url('/showcase', changed('src/showcase')),
 ]
 writeFileSync('public/sitemap.xml', ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', ...urls, '</urlset>'].join('\n') + '\n')
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)

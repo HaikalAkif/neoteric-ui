@@ -17,9 +17,9 @@ export type GlassActionProps = Omit<GlassButtonProps, 'onClick'> & {
   state?: GlassActionState
 }
 
-const MARKS: Record<Exclude<GlassActionState, 'idle'>, string> = { busy: 'M10 2.5a7.500 7.5 0 1 1-7.5 7.5', done: 'm5 10.5 3.5 3.5L15 6.5', failed: 'm6 6 8 8m0-8-8 8' }
+const MARKS: Record<Exclude<GlassActionState, 'idle'>, string> = { busy: 'M10 2.5a7.5 7.5 0 1 1-7.5 7.5', done: 'm5 10.5 3.5 3.5L15 6.5', failed: 'm6 6 8 8m0-8-8 8' }
 
-/** A button for work that takes a moment. It turns, then says whether it worked, and keeps its width. */
+/** A button for work that takes a moment. It turns, then says whether it worked, and is always as wide as its words. */
 export function GlassAction({ onPress, icon, busy = 'Working', done = 'Done', failed = 'Try again', state: given, children, className = '', ...button }: GlassActionProps) {
   const [own, setOwn] = useState<GlassActionState>('idle')
   const state = given ?? own

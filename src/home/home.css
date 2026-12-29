@@ -83,7 +83,12 @@ body:has(.home, .home-words) {
 .home .about p {
   margin: 0;
 }
-.home .about a {
+.home .about p a {
+  color: inherit;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+.home .about > a {
   order: 1;
   display: flex;
   align-items: center;
@@ -98,13 +103,13 @@ body:has(.home, .home-words) {
   white-space: nowrap;
   transition: scale 0.2s;
 }
-.home .about[data-glass='light'] a {
+.home .about[data-glass='light'] > a {
   color: #fff;
 }
-.home .about a:hover {
+.home .about > a:hover {
   scale: 1.04;
 }
-.home .about a:focus-visible {
+.home .about > a:focus-visible {
   outline: 2px solid var(--glass-ink);
   outline-offset: 3px;
 }
@@ -174,7 +179,7 @@ body:has(.home, .home-words) {
   .home .about p {
     flex-basis: 100%;
   }
-  .home .about a {
+  .home .about > a {
     order: 0;
   }
 }
@@ -302,7 +307,7 @@ body:has(.home, .home-words) {
   .home .about p {
     display: none;
   }
-  .home .about a {
+  .home .about > a {
     margin: 0;
   }
   .home .glass-window {

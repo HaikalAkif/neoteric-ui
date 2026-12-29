@@ -90,12 +90,12 @@ export function GlassLoupe({ src, alt, zoom: first = 2.5, size = 148, start = { 
     place()
     if (root.current!.clientHeight) moveBy(0, 0)
   }, [zoom, size, picture])
-  useEffect(() => {
+  useLayoutEffect(() => {
     const watch = new ResizeObserver(place)
     watch.observe(root.current!)
     return () => watch.disconnect()
   }, [zoom, size])
-  useEffect(
+  useLayoutEffect(
     () => () => {
       cancelAnimationFrame(m.frame)
       m.frame = 0

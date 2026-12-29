@@ -1,6 +1,6 @@
 'use client'
 
-import { Children, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { Children, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { schedule } from './engine/renderer'
 import { GlassButton } from './glass-button'
@@ -53,7 +53,7 @@ export function GlassCarousel({ label, children, names, onChange, className = ''
   useEffect(() => {
     latest.current = read
   })
-  useEffect(() => {
+  useLayoutEffect(() => {
     const size = new ResizeObserver(() => latest.current())
     size.observe(track.current!)
     return () => size.disconnect()

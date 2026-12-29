@@ -1,6 +1,6 @@
 'use client'
 
-import { useContext, useEffect, useId, useRef, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
+import { useContext, useId, useLayoutEffect, useRef, useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 
 import { GlassPane, InPane, type GlassPaneProps } from './glass-pane'
 
@@ -37,7 +37,7 @@ export function GlassHold({ onHold, seconds = 1.2, danger, done, hint = 'Keep ho
   const finish = useRef(onHold)
   finish.current = onHold
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const r = run.current
     return () => {
       cancelAnimationFrame(r.frame)

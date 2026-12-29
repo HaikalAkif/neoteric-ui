@@ -1,0 +1,36 @@
+import { ClientOnly, createFileRoute } from '@tanstack/react-router'
+import { lazy, Suspense } from 'react'
+
+import '../site/site.css'
+import '../site/words.css'
+import { crumbs, seo } from '../site/seo'
+import { READ_THEME } from '../site/theme'
+
+const Showcase = lazy(() => import('../showcase/showcase'))
+
+const DESCRIPTION = 'A whole demo website made with Neoteric UI: an island guest house with search, booking, a trip planner, room controls and a dashboard. It uses all 100 glass components.'
+
+/** For search engines, and until the page is ready, which needs a browser. */
+const Words = () => (
+  <main className="showcase-words">
+    <h1>A full website made with Neoteric UI</h1>
+    <p>{DESCRIPTION}</p>
+    <p>
+      <a href="/docs">Get started with Neoteric UI</a> or see <a href="/gallery">every component in the gallery</a>.
+    </p>
+  </main>
+)
+
+export const Route = createFileRoute('/showcase')({
+  head: () => {
+    const page = seo({ path: '/showcase', title: 'Showcase: a full website made with Neoteric UI', description: DESCRIPTION, data: [crumbs(['Neoteric UI', '/'], ['Showcase', '/showcase'])] })
+    return { ...page, meta: [...page.meta, { name: 'color-scheme', content: 'light dark' }], scripts: [...page.scripts, { children: READ_THEME }] }
+  },
+  component: () => (
+    <ClientOnly fallback={<Words />}>
+      <Suspense fallback={<Words />}>
+        <Showcase />
+      </Suspense>
+    </ClientOnly>
+  ),
+})

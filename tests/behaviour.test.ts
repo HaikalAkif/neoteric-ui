@@ -286,3 +286,342 @@ test('combobox opens from its arrow and ticks the chosen one', async ({ page }) 
   await page.locator('.glass-chevron').click()
   await expect(page.getByRole('listbox')).toHaveCount(0)
 })
+
+test('a hover card waits, stays under the pointer, and opens for the keyboard', async ({ page, browserName }) => {
+  await open(page, 'hover')
+  const card = page.getByRole('group', { name: 'About Salang' })
+  await page.getByRole('link', { name: 'Salang' }).hover()
+  await expect(card).toBeVisible()
+  await card.hover()
+  await page.waitForTimeout(400)
+  await expect(card).toBeVisible()
+  await page.mouse.move(2, 2)
+  await expect(card).toHaveCount(0)
+  // Safari goes to links only with the Option key.
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab')
+  await expect(card).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(card).toHaveCount(0)
+})
+
+test('a row is pulled aside for its actions, and all the way to run one', async ({ page }) => {
+  await open(page, 'swipe')
+  const row = page.locator('.glass-swipe').first()
+  const box = (await row.boundingBox())!
+  const pull = async (from: number, to: number) => {
+    await page.mouse.move(box.x + from, box.y + 30)
+    await page.mouse.down()
+    await page.mouse.move(box.x + (from + to) / 2, box.y + 30, { steps: 6 })
+    await page.mouse.move(box.x + to, box.y + 30, { steps: 6 })
+    await page.waitForTimeout(120)
+    await page.mouse.up()
+  }
+  await pull(250, 120)
+  await expect(row.getByRole('button', { name: 'Delete' })).toBeInViewport()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.glass-swipe')).toHaveCount(3)
+  await page.mouse.click(box.x + 40, box.y + 30)
+  await page.waitForTimeout(500)
+  await pull(box.width - 10, 20)
+  await expect(page.locator('.glass-swipe')).toHaveCount(2)
+})
+
+test('the menus of a header follow the pointer and the keyboard', async ({ page }) => {
+  await open(page, 'header')
+  await page.getByRole('button', { name: 'Beaches' }).hover()
+  await expect(page.getByRole('link', { name: 'Salang' })).toBeVisible()
+  await page.getByRole('button', { name: 'Plan' }).hover()
+  await expect(page.getByRole('link', { name: 'Getting there' })).toBeVisible()
+  await page.mouse.move(400, 540)
+  await expect(page.getByRole('link', { name: 'Getting there' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Beaches' }).focus()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('ArrowDown')
+  await expect(page.getByRole('link', { name: 'Juara' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Beaches' })).toBeFocused()
+})
+
+test('a toolbar is one stop, with arrows inside', async ({ page }) => {
+  await open(page, 'toolbar')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Undo' })).toBeFocused()
+  await page.keyboard.press('End')
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('a right click and Shift+F10 open the same actions', async ({ page }) => {
+  await open(page, 'context')
+  const area = page.getByRole('group', { name: 'Photo of Juara' })
+  await area.click({ button: 'right', position: { x: 60, y: 60 } })
+  await page.getByRole('menuitem', { name: 'Copy' }).click()
+  await expect(area).toContainText('Copied')
+  await expect(page.getByRole('menu')).toHaveCount(0)
+  await area.focus()
+  await page.keyboard.press('Shift+F10')
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await expect(area).toContainText('Opened')
+})
+
+test('a bloom is pressed, or held and slid over', async ({ page }) => {
+  await open(page, 'bloom')
+  const main = page.getByRole('button', { name: 'Add to the trip' })
+  await main.click()
+  await page.getByRole('button', { name: 'Note' }).click()
+  await expect(page.locator('.glass-badge')).toHaveText('Note added')
+  const box = (await main.boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.waitForTimeout(500)
+  const photo = (await page.locator('.glass-bloom-item').first().boundingBox())!
+  await page.mouse.move(photo.x + photo.width / 2, photo.y + photo.height / 2, { steps: 8 })
+  await page.mouse.up()
+  await expect(page.locator('.glass-badge')).toHaveText('Photo added')
+})
+
+test('steps go on, and back to one that is done', async ({ page }) => {
+  await open(page, 'steps')
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('[aria-current=step]')).toContainText('Guests')
+  await page.getByRole('button', { name: /Dates/ }).click()
+  await expect(page.locator('[aria-current=step]')).toContainText('Dates')
+})
+
+test('confirm asks, waits, and gives a way back', async ({ page }) => {
+  await open(page, 'confirm')
+  await page.getByRole('button', { name: 'Delete 3 of 12' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('button', { name: 'Keep' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Delete 3 of 12' })).toBeFocused()
+  await page.getByRole('button', { name: 'Delete 3 of 12' }).click()
+  await page.getByRole('button', { name: 'Delete', exact: true }).click()
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.getByRole('button', { name: 'Delete 3 of 12' })).toBeVisible()
+})
+
+test('a quantity grows out of a button, and goes back into it', async ({ page }) => {
+  await open(page, 'quantity')
+  await page.getByRole('button', { name: 'Add: masks' }).click()
+  await page.getByRole('button', { name: 'One more masks' }).click()
+  await expect(page.getByRole('status', { name: 'masks' })).toContainText('2')
+  await page.getByRole('button', { name: 'One less masks' }).click()
+  await page.getByRole('button', { name: 'Remove masks' }).click()
+  await expect(page.getByRole('button', { name: 'Add: masks' })).toBeFocused()
+})
+
+test('stars by pointer and by arrow', async ({ page }) => {
+  await open(page, 'rating')
+  await page.locator('.glass-rating label').nth(1).click()
+  await expect(page.getByRole('radio', { name: '2, Rough' })).toBeChecked()
+  // A press does not bring the focus in Safari.
+  await page.getByRole('radio', { name: '2, Rough' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('radio', { name: '3, Fine' })).toBeChecked()
+})
+
+test('text is changed in its place, and Escape leaves it', async ({ page }) => {
+  await open(page, 'edit')
+  const name = page.getByRole('button', { name: /^Name of the trip/ })
+  await name.click()
+  await page.keyboard.type('Two weeks on Tioman')
+  await page.keyboard.press('Enter')
+  await expect(name).toContainText('Two weeks on Tioman')
+  await expect(name).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('Nothing')
+  await page.keyboard.press('Escape')
+  await expect(name).toContainText('Two weeks on Tioman')
+  // All of it can be read.
+  expect(await name.locator('span').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0)
+})
+
+test('options are radio buttons, and one that is off is skipped', async ({ page }) => {
+  await open(page, 'options')
+  await page.getByRole('radio', { name: 'Ferry' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('radio', { name: 'Plane' })).toBeChecked()
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.getByRole('radio', { name: 'Plane' })).not.toBeChecked()
+})
+
+test('a histogram counts what is in the range', async ({ page }) => {
+  await open(page, 'histogram')
+  const count = page.locator('.glass-histogram small')
+  const before = await count.textContent()
+  await page.getByRole('slider').last().focus()
+  for (let i = 0; i < 8; i++) await page.keyboard.press('ArrowRight')
+  await expect(count).not.toHaveText(before!)
+})
+
+test('a ruler is pulled, and moves with the keys', async ({ page }) => {
+  await open(page, 'ruler')
+  const ruler = page.getByRole('slider')
+  await ruler.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(ruler).toHaveAttribute('aria-valuenow', '12.5')
+  await page.waitForTimeout(400)
+  const box = (await ruler.boundingBox())!
+  await page.mouse.move(box.x + 200, box.y + 20)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 145, box.y + 20, { steps: 10 })
+  await page.waitForTimeout(200)
+  await page.mouse.up()
+  await expect(ruler).toHaveAttribute('aria-valuenow', '15')
+})
+
+test('a stay is two days, and starts anew with a third', async ({ page }) => {
+  await open(page, 'dates')
+  const foot = page.locator('.glass-dates-foot p')
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await expect(foot).toHaveText('Choose the first day')
+  await page.getByRole('button', { name: 'Next month' }).click()
+  const month = page.getByRole('grid').first()
+  await month.getByRole('button', { name: /\b10\b/ }).click()
+  await month.getByRole('button', { name: /\b14\b/ }).click()
+  await expect(foot).toContainText('4 nights')
+  await month.getByRole('button', { name: /\b20\b/ }).click()
+  await expect(foot).toContainText('until when?')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('Enter')
+  await expect(foot).toContainText('1 night')
+})
+
+test('picks stay open while they are ticked', async ({ page }) => {
+  await open(page, 'picks')
+  const field = page.getByRole('combobox')
+  await field.click()
+  await page.getByRole('option', { name: 'Waves' }).click()
+  await page.getByRole('option', { name: 'Reefs' }).click()
+  await expect(page.getByRole('listbox')).toBeVisible()
+  await expect(field).toHaveAccessibleDescription('Walks in the forest, Waves')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('listbox')).toHaveCount(0)
+})
+
+test('a signature is drawn, taken back, or typed', async ({ page }) => {
+  await open(page, 'signature')
+  const board = page.locator('.glass-signature > svg')
+  const box = (await board.boundingBox())!
+  await page.mouse.move(box.x + 60, box.y + 80)
+  await page.mouse.down()
+  for (let i = 1; i < 14; i++) await page.mouse.move(box.x + 60 + i * 14, box.y + 80 + Math.sin(i) * 30)
+  await page.mouse.up()
+  await expect(board).toHaveAccessibleName('Signed')
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(board).toHaveAccessibleName(/^Empty/)
+  await page.getByRole('button', { name: 'Type it' }).click()
+  await page.keyboard.type('Aina')
+  await expect(page.getByRole('textbox', { name: 'Your name' })).toHaveValue('Aina')
+})
+
+test('bars and days are read with the keys', async ({ page }) => {
+  await open(page, 'bars')
+  const bars = page.getByRole('slider')
+  await bars.focus()
+  await page.keyboard.press('Home')
+  await expect(bars).toHaveAttribute('aria-valuetext', /^Mon/)
+  await page.getByRole('button', { name: 'Show as a table' }).click()
+  await expect(page.getByRole('row')).toHaveCount(7)
+  await open(page, 'heatmap')
+  const days = page.getByRole('slider')
+  const last = await days.getAttribute('aria-valuetext')
+  await days.focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(days).not.toHaveAttribute('aria-valuetext', last!)
+})
+
+test('a skeleton gives way to the real thing', async ({ page }) => {
+  await open(page, 'skeleton')
+  await expect(page.locator('.glass-skeleton')).toHaveAttribute('aria-busy', 'true')
+  await page.getByRole('button').first().click()
+  await expect(page.locator('.glass-skeleton-real')).toBeVisible()
+})
+
+test('a checklist folds, and says when it is done', async ({ page }) => {
+  await open(page, 'checklist')
+  await page.getByRole('checkbox', { name: /sunscreen/ }).check()
+  await page.getByRole('checkbox', { name: /cash/ }).check()
+  await expect(page.getByRole('status')).toHaveText('You are ready to go')
+  await page.getByRole('button', { name: /Before you go/ }).click()
+  await expect(page.locator('.glass-checklist-body')).toHaveAttribute('inert')
+  await expect.poll(() => page.locator('.glass-checklist-body').evaluate((el) => el.clientHeight)).toBe(0)
+})
+
+test('a reaction adds one, and takes it back', async ({ page }) => {
+  await open(page, 'reactions')
+  await page.getByRole('button', { name: 'Love it, 23' }).click()
+  await page.getByRole('button', { name: 'Love it, 24' }).click()
+  await expect(page.getByRole('button', { name: 'Love it, 23' })).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('a card turns over', async ({ page }) => {
+  await open(page, 'tilt')
+  await page.getByRole('button', { name: 'Turn the card over' }).click()
+  await expect(page.getByText('For the crew')).toBeVisible()
+  await page.getByRole('button', { name: 'Turn the card over' }).click()
+  await expect(page.getByText('Nur Aina')).toBeVisible()
+})
+
+test('a ticket settles back when it is let go too early, and tears', async ({ page }) => {
+  await open(page, 'ticket')
+  const ticket = page.locator('.glass-ticket')
+  const box = (await page.locator('.glass-ticket-stub').boundingBox())!
+  const pull = async (far: number) => {
+    await page.mouse.move(box.x + 60, box.y + 20)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 60 + far, box.y + 30, { steps: 12 })
+    await page.mouse.up()
+  }
+  await pull(60)
+  await expect(ticket).not.toHaveAttribute('data-torn')
+  await expect(ticket.locator('[data-broken]')).toHaveCount(0)
+  await pull(170)
+  await expect(ticket).toHaveAttribute('data-torn')
+  await page.getByRole('button', { name: 'Print another' }).click()
+  await expect(ticket).not.toHaveAttribute('data-torn')
+})
+
+test('covers are thrown, pressed, and moved with the keys', async ({ page }) => {
+  await open(page, 'coverflow')
+  const plate = page.locator('.glass-coverflow-plate strong')
+  await expect(plate).toHaveText('Nipah')
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(plate).toHaveText('Tekek')
+  await page.waitForTimeout(700)
+  const box = (await page.locator('.glass-coverflow-room').boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + 60)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width / 2 + 260, box.y + 60, { steps: 10 })
+  await page.waitForTimeout(150)
+  await page.mouse.up()
+  await expect(plate).not.toHaveText('Tekek')
+  await page.getByRole('button', { name: 'Previous' }).focus()
+  await page.keyboard.press('End')
+  await expect(plate).toHaveText('Genting')
+})
+
+test('the glass of an action is as wide as the action while its words change', async ({ page }) => {
+  await open(page, 'action')
+  const button = page.locator('.glass-action').first()
+  await button.evaluate((el) => {
+    const off: number[] = []
+    const widths = new Set<number>()
+    Object.assign(window, { off, widths })
+    const look = () => {
+      const pane = el.closest('.glass-pane') ?? el.querySelector('.glass-pane') ?? el
+      widths.add(Math.round((pane as HTMLElement).offsetWidth))
+      off.push(Math.abs(pane.getBoundingClientRect().width - pane.querySelector('.glass-pane-canvas')!.getBoundingClientRect().width))
+      requestAnimationFrame(look)
+    }
+    look()
+  })
+  await button.click()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { widths: Set<number> }).widths.size)).toBeGreaterThan(3)
+  await page.waitForTimeout(400)
+  expect(Math.max(...(await page.evaluate(() => (window as unknown as { off: number[] }).off)))).toBeLessThan(3)
+})

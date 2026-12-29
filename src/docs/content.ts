@@ -480,6 +480,37 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-hover',
+    title: 'Glass Hover',
+    badge: 'New',
+    summary: 'A closer look at a person, a place or a link, before anyone goes there.',
+    about: 'A hover card for React: a glass pane with a preview of a person, place or link, for the pointer and the keyboard. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-hover',
+    item: 'glass-hover',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A few facts about a person or a place that is named in a text.', 'A preview of where a link goes.'] }, 'Not for what everybody has to read: a finger cannot hover. For a few words about a control, use a [tooltip](/docs/glass-tooltip).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['children', 'ReactElement', 'One element that can take the focus, such as a link. Required.'],
+              ['card', 'ReactNode', 'What the pane shows. It may hold links and buttons. Inside a paragraph, use only `span`, `a` and the like. Required.'],
+              ['label', 'string', 'Names the pane for screen readers. Required.'],
+              ['side', '\'top\' | \'bottom\'', 'Where it opens. Below by default, and on the other side where there is no room.'],
+              ['width', 'number', 'In pixels. 300 by default.'],
+              ['delay', 'number', 'How long the pointer must rest first, in milliseconds. 320 by default.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Opens it at once when the focus comes to the element, and goes on into it.'], ['Escape', 'Closes it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-accordion',
     title: 'Glass Accordion',
     summary: 'Questions and their answers. One is open at a time.',
@@ -510,7 +541,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-expand',
     title: 'Glass Expand',
-    badge: 'New',
     summary: 'A card that grows into a window of its own, and goes back to its place.',
     about: 'An expandable card for React that grows into a native dialog from where it stands, with focus, Escape and scrolling done right. Live preview, code and props.',
     group: 'Surfaces',
@@ -539,7 +569,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-stack',
     title: 'Glass Stack',
-    badge: 'New',
     summary: 'Cards in a pile that opens into a list, and closes again.',
     about: 'An expandable card stack for React: a pile that spreads into a list, with cards of any height, one button and full keyboard support. Live preview, code and props.',
     group: 'Surfaces',
@@ -564,6 +593,33 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On the button: opens or closes it.'], ['Tab', 'Goes through the cards when it is open.'], ['Escape', 'Closes it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-swipe',
+    title: 'Glass Swipe',
+    badge: 'New',
+    summary: 'A row to pull aside for what can be done with it. Pull it all the way, and the outermost action runs.',
+    about: 'Swipe actions for React lists: pull a row aside for its actions, or all the way to run one. Works with touch, mouse and keyboard. Live preview, code and props.',
+    group: 'Surfaces',
+    demo: 'glass-swipe',
+    item: 'glass-swipe',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Messages, notes and other rows with one or two quick actions.'] }, 'Not as the only way to something rare. Nobody sees the actions until they pull.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['children', 'ReactNode', 'The row. Required.'],
+              ['start, end', 'GlassSwipeAction[]', 'What is behind each side: an `id`, a `label`, an `icon` and `onPress`, and `tone: \'danger\'` for red. The outermost one also runs when the row is pulled all the way.'],
+            ],
+          },
+          'It has no glass of its own. Put it in a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the actions, and opens the row to show the one with the focus.'], ['Enter or Space', 'Runs it.'], ['Escape', 'Closes the row.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -596,6 +652,37 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'How it moves', body: ['The border has weight. Let go of it while it moves and it goes on a little. Pulled past `min` or `max` it gives way less and less, the pressed pane bulges, and it springs back. With reduced motion it stops at once.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Move the border, or ↑ ↓ when stacked.'], ['Home, End', 'Go to the smallest or the largest.'], ['Enter', 'Puts it back where it started.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-header',
+    title: 'Glass Header',
+    badge: 'New',
+    summary: 'The head of a site. Its menus share one pane, which changes its size and place on the way from one to the next.',
+    about: 'A glass site header for React with a mega menu that morphs from one section to the next, and a full menu on phones. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-header',
+    item: 'glass-header',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['The top of a website, with a few menus.'] }, 'Not for the places of an app. Use a [dock](/docs/glass-dock) or a [sidebar](/docs/glass-sidebar).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['brand', 'ReactNode', 'The name or the mark, at the start. Required.'],
+              ['items', 'GlassHeaderItem[]', 'Each has an `id`, a `label` and either an `href` or `links`. A link has a `label` and an `href`, and may have a `detail` and an `icon`. Required.'],
+              ['end', 'ReactNode', 'At the end, such as a button.'],
+              ['here', 'string', 'The `href` of the open page.'],
+              ['onGo', '(href: string, event: MouseEvent) => void', 'For an app with its own router: go there, and call `preventDefault`.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`. Where it is narrower than 680 pixels, everything goes behind one button.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the menus and their links.'], ['Enter or Space', 'Opens a menu, or follows a link.'], ['↓', 'Goes from the bar into the open menu.'], ['Escape', 'Closes the menu, and gives the focus back.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -634,6 +721,33 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves to the next button. The lens follows.'], ['← →', 'Move along the dock and around its end.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Presses it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-toolbar',
+    title: 'Glass Toolbar',
+    badge: 'New',
+    summary: 'Small actions side by side. The lens follows the pointer and the keyboard, and what is on stays filled.',
+    about: 'A glass toolbar for React with icon buttons, toggles and groups, a lens that follows the pointer, and arrow keys. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-toolbar',
+    item: 'glass-toolbar',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Undo, bold and other actions on what is open.', 'A mix of actions and things that are on or off.'] }, 'Not for one choice out of a few. Use [Glass Segmented](/docs/glass-segmented).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['groups', 'GlassTool[][]', 'Tools in groups, with a line between the groups. Each has an `id`, a `label`, an `icon` and `onPress`. `on` makes it a toggle, `named` shows its label, and `disabled` turns it off. Required.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Enters and leaves the toolbar.'], ['← →', 'Move from one tool to the next, and around.'], ['Home, End', 'Go to the first and the last.'], ['Enter or Space', 'Presses it.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -725,9 +839,36 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-context',
+    title: 'Glass Context',
+    badge: 'New',
+    summary: 'Actions for something, at the place of a right click or a long press.',
+    about: 'A glass context menu for React: right click, long press or a key opens actions where you are. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-context',
+    item: 'glass-context',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Files, photos and cards with a few actions each.'] }, 'Not as the only way to an action. Offer the same ones in a [menu](/docs/glass-menu) or on the page.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'What the actions are for, such as the name of the photo. Required.'],
+              ['items', 'GlassMenuItem[]', 'The same as in [Glass Menu](/docs/glass-menu): `id`, `label` and `onSelect`, and maybe `hint`, `icon`, `line` and `disabled`. Required.'],
+              ['children', 'ReactNode', 'What it belongs to. Required.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Shift + F10, or the menu key', 'Opens it.'], ['Enter', 'Opens it when the whole thing has the focus, and runs an action.'], ['↑ ↓', 'Move through the actions.'], ['Escape', 'Closes it, and gives the focus back.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-user-menu',
     title: 'Glass User Menu',
-    badge: 'New',
     summary: 'Who is signed in, and what they can do.',
     about: 'A user menu for React with a picture or initials, the account at the top and a glass lens on the active row. Live preview, code and props.',
     group: 'Navigation',
@@ -798,7 +939,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-search',
     title: 'Glass Search',
-    badge: 'New',
     summary: 'A round button that opens into a search field, and closes when it is left empty.',
     about: 'An expandable search field for React: a glass button that grows into an input, with clear, Escape and form submit. Live preview, code and props.',
     group: 'Navigation',
@@ -881,9 +1021,66 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-bloom',
+    title: 'Glass Bloom',
+    badge: 'New',
+    summary: 'One round button whose actions bud off around it. Press and choose, or hold, slide to one and let go.',
+    about: 'A floating action button for React whose glass actions spring out in an arc. Press, or hold and slide to one. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-bloom',
+    item: 'glass-bloom',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Adding one of a few things, from a corner of a phone screen.'] }, 'Not for more than six actions. Use a [menu](/docs/glass-menu).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['items', 'GlassBloomItem[]', 'Three to six, each with an `id`, a `label`, an `icon` and `onSelect`. Required.'],
+              ['to', '\'top\' | \'top-left\' | \'top-right\'', 'Where they go: around the top, or into a corner. `top` by default.'],
+              ['icon', 'ReactNode', 'The sign on the button. A plus that turns if left out.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens it, and runs an action.'], ['Arrow keys', 'Move from one action to the next.'], ['Escape', 'Closes it, and gives the focus back.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-steps',
+    title: 'Glass Steps',
+    badge: 'New',
+    summary: 'Where someone is on the way through a few steps. The line fills, and the lens rests on the open one.',
+    about: 'A progress stepper for React that shows which step is open and which are done, and fits a phone. Live preview, code and props.',
+    group: 'Navigation',
+    demo: 'glass-steps',
+    item: 'glass-steps',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A booking, an order or a form in a few parts.'] }, 'Not for a small number to change. That is [Glass Stepper](/docs/glass-stepper).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['steps', 'GlassStep[]', 'Each has an `id` and a `label`, and may have a `detail`. Required.'],
+              ['at', 'number', 'Which one is open, from 0. The number of steps when all are done. Required.'],
+              ['onGo', '(step: number) => void', 'Lets people go back to a step that is done.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`. Where the names do not fit, only the open one is shown.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the steps that are done.'], ['Enter or Space', 'Goes back to one.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-form',
     title: 'Glass Form',
-    badge: 'New',
     summary: 'A form from a list of fields. It says what is wrong beside each one, and goes to the first.',
     about: 'A form component for React from a list of fields, with checks, errors beside each field, server errors and a send button that waits. Live preview, code and props.',
     group: 'Forms',
@@ -961,9 +1158,8 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-action',
     title: 'Glass Action',
-    badge: 'New',
     summary: 'A button for work that takes a moment. It turns, then says whether it worked.',
-    about: 'A loading button for React: give it a promise, and it shows an icon, a spinner, then success or an error, and keeps its width. Live preview, code and props.',
+    about: 'A loading button for React: give it a promise, and it shows an icon, a spinner, then success or an error. Live preview, code and props.',
     group: 'Forms',
     demo: 'glass-action',
     item: 'glass-action',
@@ -1018,6 +1214,38 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Without holding', body: ['Screen readers and voice control can press, but not hold. For them the first press asks for a second one, and the second one does it.'] },
       { title: 'Keyboard', body: [{ keys: [['Hold Space or Enter', 'Fills it, and does it at the end.'], ['Escape', 'Takes it back while it is held.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-confirm',
+    title: 'Glass Confirm',
+    badge: 'New',
+    summary: 'A button that grows into a question, and asks it in its own place instead of over the page.',
+    about: 'A confirm button for React that grows into “Are you sure?”, waits for the work, then offers to undo it. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-confirm',
+    item: 'glass-confirm',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Deleting or leaving, where a [dialog](/docs/glass-dialog) would be too much.'] }, 'Not for what cannot be brought back and costs a lot. Use [Glass Hold](/docs/glass-hold) or a dialog with the consequences.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['children', 'ReactNode', 'What the button says. Required.'],
+              ['ask', 'string', 'The question, such as “Delete 3 photos?”. Required.'],
+              ['onConfirm', '() => Promise', 'Does it. The button waits for the promise, and says so when it is rejected. Required.'],
+              ['onUndo', '() => void', 'Shows a way back for five seconds.'],
+              ['yes, no, done, failed', 'string', 'The words of each state. `Delete`, `Keep`, `Deleted` and `It did not work` by default.'],
+              ['icon', 'ReactNode', 'Before the text.'],
+              ['disabled', 'boolean', 'Turns it off.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`. Inside a pane it is an outline on that pane’s glass.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Asks. The focus goes to the answer that changes nothing.'], ['Tab', 'Goes to the other answer.'], ['Escape', 'Takes the question back.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -1082,6 +1310,37 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-edit',
+    title: 'Glass Edit',
+    badge: 'New',
+    summary: 'Text to change where it stands. It takes the size and the weight of the text around it.',
+    about: 'Inline editing for React: press a title, change it in place, Enter to keep it and Escape to leave it. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-edit',
+    item: 'glass-edit',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Names of trips, files and boards.'] }, 'Not for a form with many fields. Use [Glass Input](/docs/glass-input).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'What the text is, such as “Name of the trip”. Required.'],
+              ['value', 'string', 'The text. Required.'],
+              ['onChange', '(value: string) => void', 'Called when it is kept, and only if it is different. Required.'],
+              ['placeholder', 'string', 'Shown while there is no text.'],
+              ['empty', 'boolean', 'Lets an empty text be kept. Otherwise the old one comes back.'],
+              ['maxLength', 'number', 'The most characters.'],
+            ],
+          },
+          'It has no glass of its own. Put it in a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Starts to change it.'], ['Enter', 'Keeps it.'], ['Escape', 'Leaves it as it was.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-textarea',
     title: 'Glass Textarea',
     summary: 'Several lines of text. It grows with what is written.',
@@ -1113,7 +1372,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-money',
     title: 'Glass Money',
-    badge: 'New',
     summary: 'An amount of money. It is grouped while it is typed, and the cursor stays where it was.',
     about: 'A currency input for React that groups thousands while typing and keeps the cursor in place, for any currency and language. Live preview, code and props.',
     group: 'Forms',
@@ -1145,7 +1403,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-password',
     title: 'Glass Password',
-    badge: 'New',
     summary: 'A password that can be looked at, with its rules ticked off while it is typed.',
     about: 'A password field for React with show and hide, live rules, a strength bar and a Caps Lock warning. Live preview, code and props.',
     group: 'Forms',
@@ -1209,7 +1466,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-tags',
     title: 'Glass Tags',
-    badge: 'New',
     summary: 'Words to add one by one. Enter or a comma adds one, and Backspace takes the last away.',
     about: 'A tag input for React with suggestions, pasted lists, a limit and no doubles, announced to screen readers. Live preview, code and props.',
     group: 'Forms',
@@ -1270,6 +1526,39 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter, Space, ↑ or ↓', 'Opens the list.'], ['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Letters', 'Go to the option that starts with them.'], ['Enter, Space or Tab', 'Takes the option.'], ['Escape', 'Closes the list and changes nothing.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-picks',
+    title: 'Glass Picks',
+    badge: 'New',
+    summary: 'Several choices from a list. It stays open while they are ticked, and the field says what was taken.',
+    about: 'A multi select for React: tick several options in one glass list, with a count, a limit and form support. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-picks',
+    item: 'glass-picks',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Interests, languages and other lists where more than one may apply.'] }, 'For one choice, use [Glass Select](/docs/glass-select). For words of one’s own, use [Glass Tags](/docs/glass-tags).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['options', 'GlassOption[]', 'Each has a `value` and a `label`, and may be `disabled`. Required.'],
+              ['value', 'string[]', 'The chosen ones. Required.'],
+              ['onChange', '(value: string[]) => void', 'Called on each tick. Required.'],
+              ['max', 'number', 'The most that can be chosen.'],
+              ['placeholder', 'string', 'Shown while nothing is chosen.'],
+              ['name', 'string', 'Sends the values with a form, one after the other.'],
+              ['disabled', 'boolean', 'Turns it off.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['↓ or Enter', 'Opens the list.'], ['↑ ↓', 'Move through it.'], ['Enter or Space', 'Ticks an option. The list stays open.'], ['A letter', 'Goes to the next option that starts with it.'], ['Escape', 'Closes it.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -1369,9 +1658,71 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-options',
+    title: 'Glass Options',
+    badge: 'New',
+    summary: 'One choice out of a few that need a line of explanation. The lens moves from card to card.',
+    about: 'Radio cards for React: options with a title, a detail and a price, and a glass lens that moves to the chosen one. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-options',
+    item: 'glass-options',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Ways to travel, to pay or to send.', 'Plans with a price each.'] }, 'Not for one or two words each. Use [Glass Segmented](/docs/glass-segmented).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['options', 'GlassOptionCard[]', 'Each has a `value` and a `label`, and may have a `detail`, an `end` such as a price, an `icon` and `disabled`. Required.'],
+              ['value', 'string | null', 'The chosen one. Required.'],
+              ['onChange', '(value: string) => void', 'Called with the new one. Required.'],
+              ['width', 'number', 'The narrowest a card may be. More of them stand side by side where there is room. 220 by default.'],
+              ['name', 'string', 'Sends the value with a form.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the chosen card.'], ['Arrow keys', 'Choose the next one.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-rating',
+    title: 'Glass Rating',
+    badge: 'New',
+    summary: 'Stars to give. They rise one after the other on the way to the one that is meant.',
+    about: 'A star rating input for React with words for each star, half values for results, and full keyboard support. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-rating',
+    item: 'glass-rating',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Asking how something was.', 'Showing what others gave, with parts of a star.'] }] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['value', 'number', '0 while there is none. Required.'],
+              ['onChange', '(value: number) => void', 'Leave it out to only show a value, which may lie between two stars.'],
+              ['max', 'number', '5 by default.'],
+              ['words', 'string[]', 'What each star means, shown beside them.'],
+              ['name', 'string', 'Sends the value with a form.'],
+              ['disabled', 'boolean', 'Turns it off.'],
+            ],
+          },
+          'It has no glass of its own. Put it in a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['← →', 'Choose fewer or more stars.'], ['Tab', 'Enters and leaves it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-chips',
     title: 'Glass Chips',
-    badge: 'New',
     summary: 'Short words to turn on and off, for example to narrow a list.',
     about: 'A chip group for React to filter by one or several choices, with pressed states that screen readers understand. Live preview, code and props.',
     group: 'Forms',
@@ -1515,6 +1866,71 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-ruler',
+    title: 'Glass Ruler',
+    badge: 'New',
+    summary: 'A tape of lines to pull along under a lens. Throw it and it runs on, then lands on a line.',
+    about: 'A ruler slider for React: pull or throw a tape of ticks under a glass lens, with momentum and snapping. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-ruler',
+    item: 'glass-ruler',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A weight, a height or a depth, where the exact value matters.'] }, 'Not for a rough level. Use [Glass Slider](/docs/glass-slider).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['value', 'number', 'Required.'],
+              ['onChange', '(value: number) => void', 'Called for each line that passes under the lens. Required.'],
+              ['min, max, step', 'number', '0, 100 and 1 by default.'],
+              ['major', 'number', 'A long line and a number at every so many steps. 10 by default.'],
+              ['format', '(value: number) => string', 'The value as it is shown and read aloud.'],
+              ['mark', '(value: number) => string', 'The numbers on the tape.'],
+              ['disabled', 'boolean', 'Turns it off.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Arrow keys', 'Move by one line.'], ['Page Up, Page Down', 'Move by one long line.'], ['Home, End', 'Go to the ends.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-histogram',
+    title: 'Glass Histogram',
+    badge: 'New',
+    summary: 'A range over what there is to find in it. The bars inside light up, and those outside step back.',
+    about: 'A price range slider with a histogram for React: see how much there is before you filter. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-histogram',
+    item: 'glass-histogram',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A filter for prices, dates or sizes, where people want to know what they leave out.'] }] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'What the range is of. Required.'],
+              ['values', 'number[]', 'Every value there is, such as all the prices. Required.'],
+              ['value', '[number, number]', 'The lower and the upper end. Required.'],
+              ['onChange', '(value: [number, number]) => void', 'Called with both ends. Required.'],
+              ['min, max', 'number', 'The lowest and the highest value if left out.'],
+              ['bars', 'number', '24 by default.'],
+              ['count', '(n: number) => string', 'What is said about how many there are inside.'],
+            ],
+          },
+          'It also takes `step`, `gap`, `format`, `names` and `disabled`, as [Glass Range](/docs/glass-range) does. It has no glass of its own. Put it in a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes from one end to the other.'], ['← →', 'Move it by a step.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-dial',
     title: 'Glass Dial',
     summary: 'A knob to turn. The lens is its notch, and it stops at both ends.',
@@ -1576,6 +1992,37 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-quantity',
+    title: 'Glass Quantity',
+    badge: 'New',
+    summary: 'A button that adds one, and grows into less and more around the number. The plus stays under the finger.',
+    about: 'An add to cart button for React that turns into a quantity stepper with rolling digits. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-quantity',
+    item: 'glass-quantity',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A shop, a menu or a packing list, where most things are at nought.'] }, 'Not for a number that is always there. Use [Glass Stepper](/docs/glass-stepper).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'On the button while there is none, such as “Add”. Required.'],
+              ['name', 'string', 'What is counted, for screen readers. Required.'],
+              ['value', 'number', 'How many. Required.'],
+              ['onChange', '(value: number) => void', 'Called with the new number. Required.'],
+              ['max', 'number', '99 by default.'],
+              ['disabled', 'boolean', 'Turns it off.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`. Inside a pane it is an outline on that pane’s glass.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Adds or takes away one. The focus stays on the plus when the last one is removed.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-calendar',
     title: 'Glass Calendar',
     summary: 'One day from a month. The lens rests on the chosen day.',
@@ -1603,6 +2050,40 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Server rendering', body: ['The month, today and the language come from the visitor’s computer. On a page that is made on a server, give it a `value` and a `locale`, or show it only in the browser.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Go to the day before or after.'], ['↑ ↓', 'Go to the week before or after.'], ['Home, End', 'Go to the first or last day of the week.'], ['Page Up, Page Down', 'Go to the month before or after. With Shift, the year.'], ['Enter or Space', 'Chooses the day.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-dates',
+    title: 'Glass Dates',
+    badge: 'New',
+    summary: 'From one day to another. One month, or two where there is room, with the days between drawn as one band.',
+    about: 'A date range picker for React with one or two months, days that are taken, and the number of nights. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-dates',
+    item: 'glass-dates',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A stay, a trip or a report over some time.'] }, 'Not for a single day. Use [Glass Calendar](/docs/glass-calendar).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['value', '{ from: Date | null, to: Date | null }', 'Required.'],
+              ['onChange', '(value) => void', 'Called with the first day, and again with both. Required.'],
+              ['months', '1 | 2', 'Two stand side by side where there is room for them. 1 by default.'],
+              ['min, max', 'Date', 'The first and the last day that can be taken.'],
+              ['taken', '(day: Date) => boolean', 'Days that cannot be taken. A stay cannot run over them.'],
+              ['nights', '(n: number) => string', 'What the length is called.'],
+              ['weekStart', 'number', '0 is Sunday. 1 by default.'],
+              ['locale', 'string', 'Such as `ms-MY`. The visitor’s own by default.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Arrow keys', 'Move by a day or a week.'], ['Home, End', 'Go to the start and the end of the week.'], ['Page Up, Page Down', 'Go to another month.'], ['Enter or Space', 'Takes the day.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -1743,6 +2224,66 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-signature',
+    title: 'Glass Signature',
+    badge: 'New',
+    summary: 'A place to sign with a finger, a pen or a mouse. Whoever cannot draw can write their name instead.',
+    about: 'A signature pad for React with ink that thins as you go faster, undo, a typed alternative and SVG output. Live preview, code and props.',
+    group: 'Forms',
+    demo: 'glass-signature',
+    item: 'glass-signature',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['An agreement, a delivery or a rental.'] }, 'A drawing alone proves little. What makes a signature binding depends on your country and your process.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['onChange', '(svg: string | null) => void', 'Gets the signature as the text of an SVG picture after each stroke, or null when it is empty.'],
+              ['hint', 'string', 'Under the line while it is empty. `Sign here` by default.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to Undo, Clear and Type it.'], ['Enter or Space', 'Presses it. Type it opens a field for the name.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-metric',
+    title: 'Glass Metric',
+    badge: 'New',
+    summary: 'One number that matters. Its digits roll when it changes, and a small line says how it got there.',
+    about: 'A metric card for React with rolling digits, the change in percent and a sparkline. Live preview, code and props.',
+    group: 'Data',
+    demo: 'glass-metric',
+    item: 'glass-metric',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['The top of a dashboard, three or four side by side.'] }, 'Not for a whole history. Use [Glass Line](/docs/glass-line).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'What is counted. Required.'],
+              ['value', 'number', 'Required.'],
+              ['format', '(value: number) => string', 'The value as it is shown.'],
+              ['change', 'number', 'As a share: 0.12 is 12% more.'],
+              ['lessIsBetter', 'boolean', 'For a waiting time or a cost.'],
+              ['since', 'string', 'Such as “than last week”.'],
+              ['trend', 'number[]', 'The way it went, oldest first.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: ['There is nothing to press.'] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-table',
     title: 'Glass Table',
     summary: 'Rows and columns. A press on a heading puts the rows in order.',
@@ -1820,7 +2361,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-tree-table',
     title: 'Glass Tree Table',
-    badge: 'New',
     summary: 'A table whose rows hold more rows.',
     about: 'A tree table for React with nested rows, sorting within each level and full arrow key moves. Live preview, code and props.',
     group: 'Data',
@@ -1943,7 +2483,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-activity',
     title: 'Glass Activity',
-    badge: 'New',
     summary: 'What happened, one after the other, and what is still to come.',
     about: 'An activity timeline for React with done, current, failed and coming steps, and a glass lens on what goes on now. Live preview, code and props.',
     group: 'Data',
@@ -1968,9 +2507,40 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-heatmap',
+    title: 'Glass Heatmap',
+    badge: 'New',
+    summary: 'Many days at once, one square each. The lens goes to the day that is looked at.',
+    about: 'A calendar heatmap for React, like the one on a GitHub profile, with a glass lens, arrow keys and month names. Live preview, code and props.',
+    group: 'Data',
+    demo: 'glass-heatmap',
+    item: 'glass-heatmap',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Dives, visits or workouts over half a year or more.'] }, 'Not for exact numbers. They are only there one at a time.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['to', 'Date', 'The last day. Required.'],
+              ['values', 'number[]', 'One for each day up to `to`, oldest first. Required.'],
+              ['format', '(value: number) => string', 'A day in words, such as “3 dives”.'],
+              ['weekStart', 'number', '0 is Sunday. 1 by default.'],
+              ['locale', 'string', 'The visitor’s own by default.'],
+              ['color', 'string', 'Any CSS colour.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`. Where it is wider than its place, it scrolls, and starts with the newest days.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['↑ ↓', 'Go by a day.'], ['← →', 'Go by a week.'], ['Home, End', 'Go to the first and the last day.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-line',
     title: 'Glass Line',
-    badge: 'New',
     summary: 'A line chart. The lens stands on the place that is looked at.',
     about: 'A line chart for React without a chart library: a glass lens as crosshair, all values at once, arrow keys and a table view. Live preview, code and props.',
     group: 'Data',
@@ -2000,9 +2570,39 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-bars',
+    title: 'Glass Bars',
+    badge: 'New',
+    summary: 'One measure side by side. The lens stands on the bar that is looked at, and its number rolls to the top.',
+    about: 'A glass bar chart for React with a lens on the bar you look at, a rolling number, a table view and arrow keys. Live preview, code and props.',
+    group: 'Data',
+    demo: 'glass-bars',
+    item: 'glass-bars',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Days, places or products that are compared by one number.'] }, 'For how something changes over a long time, use [Glass Line](/docs/glass-line).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['points', '{ id, label, value }[]', 'One bar each, from nought up. Required.'],
+              ['format', '(value: number) => string', 'A value as it is shown.'],
+              ['sum', '{ label, value }', 'The number at the top while no bar is looked at. The sum by default.'],
+              ['height', 'number', 'Of the tallest bar, in pixels. 168 by default.'],
+              ['color', 'string', 'Any CSS colour.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the bars, and to the button for the table.'], ['← →', 'Go from bar to bar.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-donut',
     title: 'Glass Donut',
-    badge: 'New',
     summary: 'What a whole is made of, with every value beside its name.',
     about: 'A donut chart for React with a legend that shows every value, a glass lens on the part you look at, and safe colours. Live preview, code and props.',
     group: 'Data',
@@ -2033,7 +2633,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-gauge',
     title: 'Glass Gauge',
-    badge: 'New',
     summary: 'Where a value stands on its scale. The lens is the end of the line.',
     about: 'A gauge for React with zones that say in words what a value means, not only in colour. Live preview, code and props.',
     group: 'Data',
@@ -2061,9 +2660,36 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-rings',
+    title: 'Glass Rings',
+    badge: 'New',
+    summary: 'Goals as rings that close. One that is passed goes on over its own start.',
+    about: 'Activity rings for React: up to four goals that close as you reach them, and go on past 100%. Live preview, code and props.',
+    group: 'Data',
+    demo: 'glass-rings',
+    item: 'glass-rings',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Daily goals, up to four at once.'] }, 'For parts of a whole, use [Glass Donut](/docs/glass-donut).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['rings', 'GlassRing[]', 'The outermost first. Each has an `id`, a `label`, a `value` and a `goal`, and may have a `color`. Required.'],
+              ['format', '(value: number, goal: number) => string', 'A value and its goal in words.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: ['There is nothing to press. Every value is written beside the rings.'] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-usage',
     title: 'Glass Usage',
-    badge: 'New',
     summary: 'How much of a limit is used, and what for.',
     about: 'A usage meter for React with parts, a warning before the limit and room for an upgrade button. Live preview, code and props.',
     group: 'Data',
@@ -2091,6 +2717,36 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Colours', body: ['There are six, for dark and for light glass, and they are used in their order. They were checked for colour-blind eyes. To use your own, set `color`, or the variables `--glass-c1` to `--glass-c6` in your CSS.'] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-avatars',
+    title: 'Glass Avatars',
+    badge: 'New',
+    summary: 'Who is in on it. The faces overlap, and make room for the one that is looked at.',
+    about: 'An avatar group for React with initials or pictures, a status with a shape of its own, and names on hover. Live preview, code and props.',
+    group: 'Data',
+    demo: 'glass-avatars',
+    item: 'glass-avatars',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['The people on a trip, a document or a board.'] }] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['people', 'GlassPerson[]', 'Each has an `id` and a `name`, and may have a `picture`, a `color` and a `status`: `here`, `away` or `busy`. Required.'],
+              ['max', 'number', 'How many are shown before the rest becomes a number. 4 by default.'],
+              ['size', 'number', 'In pixels. 40 by default.'],
+              ['names', 'boolean', 'Says beside them who they are.'],
+            ],
+          },
+          'It has no glass of its own. Put it in a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: ['There is nothing to press. Screen readers hear every name that is shown, and the status.'] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -2179,9 +2835,68 @@ Do not write your own glass shader, and do not edit the files in components/neot
     ],
   },
   {
+    path: '/docs/glass-checklist',
+    title: 'Glass Checklist',
+    badge: 'New',
+    summary: 'A few things to do before something else can happen. The ring fills, and a line runs through what is done.',
+    about: 'An onboarding checklist for React with a progress ring, a fold that names the next step, and native checkboxes. Live preview, code and props.',
+    group: 'Feedback',
+    demo: 'glass-checklist',
+    item: 'glass-checklist',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Setting something up.', 'What to pack or to sign before a trip.'] }, 'For tasks that move between people, use [Glass Kanban](/docs/glass-kanban).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['tasks', 'GlassTask[]', 'Each has an `id`, a `label` and `done`, and may have a `detail`. Required.'],
+              ['onChange', '(id: string, done: boolean) => void', 'Required.'],
+              ['finished', 'string', 'Said when nothing is left. `All done` by default.'],
+              ['folded', 'boolean', 'Starts folded, and names the next task.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the tasks.'], ['Space', 'Ticks one.'], ['Enter or Space', 'On the heading, folds and unfolds it.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-skeleton',
+    title: 'Glass Skeleton',
+    badge: 'New',
+    summary: 'The shape of what is on its way. A band of light runs over it, and the real thing comes into focus in its place.',
+    about: 'A loading skeleton for React: lines, a face and a picture with a band of light, that give way to the real content. Live preview, code and props.',
+    group: 'Feedback',
+    demo: 'glass-skeleton',
+    item: 'glass-skeleton',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Text and pictures that take more than a moment.'] }, 'Not for work that someone started. Use [Glass Action](/docs/glass-action) or [Glass Progress](/docs/glass-progress).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['busy', 'boolean', 'Shows the shapes instead of what is inside. Required.'],
+              ['children', 'ReactNode', 'The real thing.'],
+              ['lines', 'number', 'Lines of text. 3 by default.'],
+              ['round', 'boolean', 'A round shape before the lines, for a face.'],
+              ['picture', 'number', 'A field above the lines, this many pixels high.'],
+            ],
+          },
+          'It has no glass of its own. Put it in a [pane](/docs/glass-pane).',
+        ],
+      },
+      { title: 'Keyboard', body: ['There is nothing to press. Screen readers hear that it is loading.'] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/docs/glass-countdown',
     title: 'Glass Countdown',
-    badge: 'New',
     summary: 'The time that is left until something. Only the numbers that change move.',
     about: 'A countdown timer for React in days, hours, minutes and seconds that stays exact in background tabs. Live preview, code and props.',
     group: 'Feedback',
@@ -2229,6 +2944,35 @@ Do not write your own glass shader, and do not edit the files in components/neot
           'It also takes `look` and `appearance`.',
         ],
       },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-reactions',
+    title: 'Glass Reactions',
+    badge: 'New',
+    summary: 'An answer in one press. The sign jumps, throws a few drops, and its number rolls on.',
+    about: 'Emoji reactions for React with a glass lens, a small burst and counts that roll. Live preview, code and props.',
+    group: 'Feedback',
+    demo: 'glass-reactions',
+    item: 'glass-reactions',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Photos, messages and posts.'] }] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['options', 'GlassReaction[]', 'Each has an `id`, a `label`, a `sign` such as an emoji, and the `count` from everybody else. Required.'],
+              ['value', 'string[]', 'The ids of the visitor’s own. They are added to the counts. Required.'],
+              ['onChange', '(value: string[]) => void', 'Required.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through them.'], ['Enter or Space', 'Gives one, or takes it back.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -2296,7 +3040,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-carousel',
     title: 'Glass Carousel',
-    badge: 'New',
     summary: 'Slides side by side. It scrolls like any page, and the lens glides over the dots.',
     about: 'A carousel for React on native scroll snap, so touch, wheel and trackpad work, with buttons, dots and arrow keys. Live preview, code and props.',
     group: 'Showpieces',
@@ -2326,7 +3069,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-wallet',
     title: 'Glass Wallet',
-    badge: 'New',
     summary: 'Cards that lie over each other with their titles in sight. A press takes one out.',
     about: 'A wallet style card stack for React: tinted glass cards that open one at a time while the others gather below. Live preview, code and props.',
     group: 'Showpieces',
@@ -2391,7 +3133,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
     summary: 'A conversation with an AI. The answer grows word by word, and the lens is where you write.',
     about: 'An AI chat for React in glass: answers that stream in, a stop button, code blocks, suggestions and copy. Bring your own AI. Live preview, code and props.',
     group: 'Showpieces',
-    badge: 'New',
     demo: 'glass-chat',
     item: 'glass-chat',
     sections: [
@@ -2571,6 +3312,98 @@ return (
     ],
   },
   {
+    path: '/docs/glass-tilt',
+    title: 'Glass Tilt',
+    badge: 'New',
+    summary: 'A card that leans towards the pointer while colours run over its foil, and turns over.',
+    about: 'A holographic 3D card for React that tilts towards the pointer, shines like foil and flips to its back. Live preview, code and props.',
+    group: 'Showpieces',
+    demo: 'glass-tilt',
+    item: 'glass-tilt',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['A member card, a pass or a prize.', 'One thing on a page that should be remembered.'] }, 'Not for a list of cards. Ten that move are nine too many.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['children', 'ReactNode', 'The front. Required.'],
+              ['back', 'ReactNode', 'The other side. With it the card gets a button to turn it over.'],
+              ['lean', 'number', 'The most it leans, in degrees. 11 by default.'],
+              ['foil', 'boolean', 'The colours that run over it. On by default.'],
+              ['radius', 'number', 'Corner radius in pixels. 26 by default.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`. With reduced motion it does not lean, and turns over at once.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On its button, turns the card over.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-ticket',
+    title: 'Glass Ticket',
+    badge: 'New',
+    summary: 'A ticket whose stub tears off along its holes, one after the other. Let go too early, and it settles back.',
+    about: 'A boarding pass for React whose stub tears off along the perforation, hole by hole. With a button for the keyboard. Live preview, code and props.',
+    group: 'Showpieces',
+    demo: 'glass-ticket',
+    item: 'glass-ticket',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Checking in, or using a voucher once.'] }, 'Make sure that it is used on your server as well. A torn picture is still a picture.'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['children', 'ReactNode', 'What is on the ticket. Required.'],
+              ['stub', 'ReactNode', 'What is on the part that comes off. Required.'],
+              ['torn', 'boolean', 'Whether it has come off. Required.'],
+              ['onTear', '() => void', 'Called when the last hole gives way. Required.'],
+              ['action', 'string', 'On the button for the keyboard. `Tear off` by default.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On the button of the stub, tears it off.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
+    path: '/docs/glass-coverflow',
+    title: 'Glass Coverflow',
+    badge: 'New',
+    summary: 'Pictures standing one behind the other. Throw them along, and the one in front turns to you and says its name.',
+    about: 'A cover flow for React: 3D pictures you can throw, with momentum, snapping and a glass plate for the title. Live preview, code and props.',
+    group: 'Showpieces',
+    demo: 'glass-coverflow',
+    item: 'glass-coverflow',
+    sections: [
+      { title: 'Use it for', body: [{ list: ['Albums, places and films, where the picture says it all.'] }, 'For slides with text, use [Glass Carousel](/docs/glass-carousel).'] },
+      {
+        title: 'Props',
+        body: [
+          {
+            props: [
+              ['label', 'string', 'Names it for screen readers. Required.'],
+              ['covers', 'GlassCover[]', 'Each has an `id`, a `title` and a `picture`, and may have a `detail`. Required.'],
+              ['value', 'number', 'Which one stands in front, from 0. Required.'],
+              ['onChange', '(index: number) => void', 'Required.'],
+              ['onOpen', '(index: number) => void', 'Runs when the one in front is pressed.'],
+            ],
+          },
+          'The glass itself is as everywhere: it also takes `look`, `appearance` and `plain`.',
+        ],
+      },
+      { title: 'Keyboard', body: [{ keys: [['← →', 'Go to the next one.'], ['Home, End', 'Go to the first and the last.'], ['Enter or Space', 'Opens the one in front.']] }] },
+      { title: 'Fallback', body: [FALLBACK] },
+    ],
+  },
+  {
     path: '/changelog',
     title: 'Changelog',
     summary: 'What is new, what got better and what was fixed.',
@@ -2581,9 +3414,14 @@ return (
       {
         title: 'Version 0.10.0',
         body: [
-          '29 December 2026. Every component looked at again, one by one.',
+          '29 December 2026. 28 new components, which makes 100, and a whole website built with them.',
           {
             changes: [
+              ['New', 'The [showcase](/showcase): an island guest house with search, booking, a trip planner, a room and a dashboard. It uses all 100 components. Press *Look inside* and point at anything to see which component it is.'],
+              ['New', 'Charts and numbers: [Bars](/docs/glass-bars), [Rings](/docs/glass-rings), [Heatmap](/docs/glass-heatmap), [Histogram](/docs/glass-histogram) and [Metric](/docs/glass-metric).'],
+              ['New', 'To choose and to fill in: [Picks](/docs/glass-picks), [Options](/docs/glass-options), [Dates](/docs/glass-dates), [Quantity](/docs/glass-quantity), [Ruler](/docs/glass-ruler), [Rating](/docs/glass-rating), [Edit](/docs/glass-edit) and [Signature](/docs/glass-signature).'],
+              ['New', 'To act and to find the way: [Header](/docs/glass-header), [Toolbar](/docs/glass-toolbar), [Bloom](/docs/glass-bloom), [Context](/docs/glass-context), [Confirm](/docs/glass-confirm), [Swipe](/docs/glass-swipe), [Reactions](/docs/glass-reactions) and [Hover](/docs/glass-hover).'],
+              ['New', 'To show: [Coverflow](/docs/glass-coverflow), [Tilt](/docs/glass-tilt), [Ticket](/docs/glass-ticket), [Avatars](/docs/glass-avatars), [Steps](/docs/glass-steps), [Checklist](/docs/glass-checklist) and [Skeleton](/docs/glass-skeleton).'],
               ['New', 'The border of [Glass Split](/docs/glass-split) has weight: flick it and it goes on, pull it past its limits and it gives way and springs back. `onChange` tells you the new share.'],
               ['New', '[Glass Button](/docs/glass-button) has a `tone`: `strong` for the main action, `danger` for what cannot be undone. [Glass Form](/docs/glass-form) uses it.'],
               ['New', 'Pinch the [loupe](/docs/glass-loupe), or press it twice, to see things larger.'],
@@ -2596,6 +3434,11 @@ return (
               ['Improved', 'Everything you need to begin is on one page: [Get started](/docs).'],
               ['Improved', 'The rail beside a page marks the section that you are reading, and lights up exactly what is on the screen.'],
               ['Improved', 'Larger places to touch in the [color picker](/docs/glass-color) and the [table](/docs/glass-table). A [stepper](/docs/glass-stepper) no longer changes when a finger only scrolls past.'],
+              ['Fixed', 'The words of a [button](/docs/glass-button) or an [action](/docs/glass-action) jumped when it became wider or narrower. Now the glass and the words change as one.'],
+              ['Fixed', 'In the list of components, the mark under the pointer flew in from the top.'],
+              ['Fixed', 'A closed [window](/docs/glass-window) in a scene left an empty pane, and a small [user menu](/docs/glass-user-menu) inside another pane lost its shape.'],
+              ['Fixed', 'Leaving a page while a [chat](/docs/glass-chat), a [carousel](/docs/glass-carousel) or something in motion was on it could report an error.'],
+              ['Fixed', '[Pagination](/docs/glass-pagination) left pages out on a phone, also when there were only three.'],
               ['Fixed', 'Marking text in a [dialog](/docs/glass-dialog), [drawer](/docs/glass-drawer) or [command palette](/docs/glass-command) past its edge closed it.'],
               ['Fixed', 'The keyboard lost its place at the ends of [pagination](/docs/glass-pagination), [calendar](/docs/glass-calendar) and [deck](/docs/glass-deck), and after closing a [notification](/docs/glass-notifications) or [toast](/docs/glass-toast).'],
               ['Fixed', 'The parts of a [donut](/docs/glass-donut) always add up to 100%.'],

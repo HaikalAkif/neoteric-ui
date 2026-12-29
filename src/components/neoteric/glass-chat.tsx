@@ -98,7 +98,7 @@ export function GlassChat({ label, messages, onSend, busy = false, onStop, onRet
     if (atEnd.current) toEnd()
   }
   useLayoutEffect(follow, [messages, busy])
-  useEffect(() => {
+  useLayoutEffect(() => {
     // The room for the messages changes with the window, and old messages get their true height only when they come into sight.
     const size = new ResizeObserver(follow)
     size.observe(log.current!)

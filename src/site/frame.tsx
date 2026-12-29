@@ -46,6 +46,7 @@ export const Foot = () => (
         <h2>Project</h2>
         <ul>
           <li><Link to="/gallery">Gallery</Link></li>
+          <li><a href="/showcase">Showcase</a></li>
           <li><Link to="/changelog">Changelog</Link></li>
           <li><a href="/lab">Glass lab</a></li>
           {RELEASED && <li><a href={REPO}>Neoteric UI on GitHub</a></li>}
@@ -73,6 +74,7 @@ export const Top = ({ on }: { on?: 'gallery' }) => (
     </a>
     <Link className={on ? undefined : 'wide'} to="/docs">Docs</Link>
     <Link className={on ? 'wide' : undefined} to="/gallery">Gallery</Link>
+    <a className="wide" href="/showcase">Showcase</a>
     <Link className="wide" to="/changelog">Changelog</Link>
     <a className="wide" href="/lab">Lab</a>
     {RELEASED && <a className="not-tiny" href={REPO}>GitHub</a>}

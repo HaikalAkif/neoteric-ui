@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 
 import { schedule } from './engine/renderer'
 import { GlassPane, type GlassPaneProps } from './glass-pane'
@@ -157,7 +157,7 @@ export function GlassSplit({ children, label = 'Resize', start = 50, min = 20, m
       },
     }
   }, [])
-  useEffect(() => border.stop, [border])
+  useLayoutEffect(() => border.stop, [border])
 
   const onKeyDown = (e: KeyboardEvent) => {
     const [less, more] = stacked ? ['ArrowUp', 'ArrowDown'] : ['ArrowLeft', 'ArrowRight']

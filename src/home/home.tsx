@@ -148,6 +148,7 @@ export default function Home() {
       { id: 'motion', label: playing ? 'Pause the motion' : 'Play the motion', group: 'Room', words: 'animation stop', run: () => setPlaying(!playing) },
       { id: 'sound', label: sound ? 'Turn sound off' : 'Turn sound on', group: 'Room', words: 'audio mute', run: () => setSoundOn(!sound) },
       { id: 'lab', label: 'Go to the glass lab', group: 'Page', words: 'prototype test wallpaper image', run: () => location.assign('/lab') },
+      { id: 'showcase', label: 'See a whole website made with it', group: 'Page', words: 'showcase demo example selat', run: () => location.assign('/showcase') },
       { id: 'docs', label: 'Read the docs', group: 'Page', words: 'install components help', run: () => location.assign('/docs') },
       ...(RELEASED ? [{ id: 'code', label: 'See the code on GitHub', group: 'Page', words: 'source repository', run: () => location.assign(REPO) }] : []),
     ],
@@ -171,7 +172,9 @@ export default function Home() {
         <GlassPane {...glass} radius={20} className="about" present={!searching} data-away={searching ? '' : undefined}>
           <strong>Neoteric UI</strong>
           <a href="/docs">Get started</a>
-          <p>Glass components for React, free and open source. Throw the disc, or touch the silk.</p>
+          <p>
+            Glass components for React, free and open source. Throw the disc, touch the silk, or see <a href="/showcase">a whole website</a> made with them.
+          </p>
         </GlassPane>
         <GlassDisc appearance={glass.appearance} />
         <GlassWindow {...glass} title={view === 'light' ? 'Light' : 'Glass'} open={open && !searching} onClose={() => setOpen(false)}>

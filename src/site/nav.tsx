@@ -28,7 +28,7 @@ const spotOf = (link: Element | null | undefined, list: HTMLElement): Spot | und
   const box = list.getBoundingClientRect()
   return { x: l.x - box.x, y: l.y - box.y, w: l.width, h: l.height }
 }
-const at = (spot?: Spot) => (spot ? ({ translate: `${spot.x}px ${spot.y}px`, width: spot.w, height: spot.h, opacity: 1 } as CSSProperties) : { opacity: 0 })
+const at = (spot?: Spot, shown = true) => (spot ? ({ translate: `${spot.x}px ${spot.y}px`, width: spot.w, height: spot.h, opacity: shown ? 1 : 0 } as CSSProperties) : { opacity: 0 })
 
 /** Every page by group, with a box to find one. `/` goes to the box. */
 export function Nav() {
@@ -44,7 +44,9 @@ export function Nav() {
   const id = useId()
   // Two slabs lie under the list. One rests on the open page, the other goes where the pointer is.
   const [on, setOn] = useState<Spot>()
-  const [over, setOver] = useState<Spot>()
+  // It appears under the pointer and fades where it was left. Only from one link to the next does it glide.
+  const [over, setOver] = useState<{ spot?: Spot; shown: boolean; glides: boolean }>({ shown: false, glides: false })
+  const leave = () => setOver((was) => (was.shown ? { spot: was.spot, shown: false, glides: false } : was))
   const [glides, setGlides] = useState(false)
 
   useEffect(() => {
@@ -65,7 +67,7 @@ export function Nav() {
     // While groups open and close the slab stays on its page, without gliding after it.
     const size = new ResizeObserver(() => {
       setGlides(false)
-      setOver(undefined)
+      leave()
       place()
     })
     size.observe(el)
@@ -85,7 +87,8 @@ export function Nav() {
   const onPointerOver = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return
     const link = (e.target as Element).closest('.group-list a')
-    if (link) setOver(spotOf(link, list.current!))
+    if (link) setOver((was) => ({ spot: spotOf(link, list.current!), shown: true, glides: was.shown }))
+    else leave()
   }
   const toggle = (name: Group) =>
     setOpen((was) => {
@@ -108,8 +111,8 @@ export function Nav() {
         <input ref={box} type="search" value={query} placeholder="Find a page" aria-label="Find a page" autoComplete="off" spellCheck={false} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setQuery('')} />
         <kbd aria-hidden="true">/</kbd>
       </form>
-      <div ref={list} className="groups" data-over={over ? '' : undefined} onPointerOver={onPointerOver} onPointerLeave={() => setOver(undefined)}>
-        <span className="slab" style={at(over)} aria-hidden="true" />
+      <div ref={list} className="groups" onPointerOver={onPointerOver} onPointerLeave={leave}>
+        <span className="slab" data-follows={over.glides ? '' : undefined} style={at(over.spot, over.shown)} aria-hidden="true" />
         <span className="slab" data-on="" data-glides={glides ? '' : undefined} style={at(on)} aria-hidden="true">
           <i key={pathname} />
         </span>
