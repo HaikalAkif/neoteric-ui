@@ -2569,6 +2569,17 @@ return (
     group: 'More',
     sections: [
       {
+        title: 'Version 0.9.0',
+        body: [
+          '29 December 2026. A place to talk to an AI.',
+          {
+            changes: [
+              ['New', '[Chat](/docs/glass-chat), a conversation whose answers grow word by word, with a stop button, code blocks, suggestions and copy. Bring your own AI.'],
+            ],
+          },
+        ],
+      },
+      {
         title: 'Version 0.8.0',
         body: [
           '29 December 2026. Glass that you can tune, and tests that watch over all of it.',

@@ -6,7 +6,7 @@ Glass components for React that bend what is behind them. Real refraction in Web
 
 [![A glass disc bending folds of silk behind the word Neoteric](public/og.jpg)](https://neoteric-ui.haikalakif.com)
 
-> Version 0.8. The components work, but names and props can still change.
+> Version 0.9. The components work, but names and props can still change.
 
 ## Install
 
