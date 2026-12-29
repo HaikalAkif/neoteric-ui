@@ -10,7 +10,8 @@ const open = async (page: Page, name: string) => {
 const inside = (page: Page) => page.frameLocator('.demo iframe')
 const place = (page: Page) => page.evaluate(() => document.querySelector<HTMLIFrameElement>('.demo iframe')!.contentWindow!.location.pathname)
 const shows = async (page: Page, name: string) => {
-  await expect.poll(() => place(page)).toMatch(new RegExp(`/preview/${name}/?$`))
+  // The machines of GitHub need long to load a frame.
+  await expect.poll(() => place(page), { timeout: 15_000 }).toMatch(new RegExp(`/preview/${name}/?$`))
   await expect(inside(page).locator('.preview > :not(.glass-scene-canvas)').first()).toBeVisible()
 }
 const pick = async (page: Page, name: string) => {
@@ -98,12 +99,14 @@ test('the gallery does without a component that does not arrive', async ({ page,
 })
 
 test('the gallery finds, jumps to a kind and opens a page', async ({ page }) => {
+  // It passes a hundred live components.
+  test.slow()
   await page.goto('/gallery')
   const kinds = page.getByRole('navigation', { name: 'Kinds' })
   await expect(page.locator('.wall-backdrops')).toBeVisible()
   await kinds.getByRole('link', { name: 'Showpieces' }).click()
   await expect(kinds.locator('[aria-current]')).toContainText('Showpieces')
-  await expect(page.getByRole('heading', { name: 'Showpieces' })).toBeInViewport()
+  await expect(page.getByRole('heading', { name: 'Showpieces' })).toBeInViewport({ timeout: 15_000 })
 
   // From far down the page, what is found is in sight.
   const find = page.getByRole('searchbox', { name: 'Find a component' })

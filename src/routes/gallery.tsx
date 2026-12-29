@@ -28,7 +28,7 @@ const parts = Object.fromEntries(shown.map((page) => [page.demo, lazy(() => demo
 const WIDE = new Set(['glass-kanban', 'glass-timeline', 'glass-carousel', 'glass-button', 'glass-pagination', 'glass-header', 'glass-coverflow', 'glass-heatmap'])
 
 /** The room of those that are higher than the rest, kept before they start, so that nothing below them moves. */
-const TALL: Record<string, number> = { accordion: 416, sidebar: 348, form: 576, calendar: 412, color: 362, 'tree-table': 363, kanban: 344, timeline: 404, activity: 440, line: 394, donut: 509, gauge: 373, wallet: 428, chat: 440, controls: 400, header: 384, options: 472, dates: 456, rings: 560, bars: 364, checklist: 362 }
+const TALL: Record<string, number> = { accordion: 416, sidebar: 348, form: 576, calendar: 412, color: 362, 'tree-table': 363, kanban: 344, timeline: 404, activity: 440, line: 394, donut: 509, gauge: 373, wallet: 428, chat: 440, controls: 400, header: 384, options: 492, dates: 456, rings: 560, bars: 364, checklist: 362, coverflow: 364 }
 
 /** Every component on a card: live above, its name and what it is for below. */
 export const Route = createFileRoute('/gallery')({
