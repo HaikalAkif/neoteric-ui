@@ -153,6 +153,7 @@ visual identity, not a copy of theirs.
 | **0.5 The hard ones** (built) | Hold, Reel, Date Reel, Kanban |
 | **0.6 Glass that magnifies, and data** (built) | Loupe, Compare, Deck; Table, Tree, Sortable, Timeline; Slide, Code, Range, Dial, Color, Drop; Split |
 | **0.7 Charts and forms** (built) | Line, Donut, Gauge, Usage, Tree Table, Activity; Form, Action, Money, Password, Tags, Chips; Expand, Search, User Menu; Countdown, Carousel, Wallet; elastic sliders; Stack in 0.7.1 |
+| **0.8 Your own glass** (built) | Tune the glass under every preview, `corners` on a scene, tests on GitHub, a guide for contributors, releases in two steps (`pnpm release`) |
 
 The components come in six kinds: Surfaces, Navigation, Forms, Data, Feedback and Showpieces. `KINDS` in
 `src/docs/content.ts` names them, and the sidebar, the gallery, llms.txt and the registry follow it.

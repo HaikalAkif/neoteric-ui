@@ -1,11 +1,16 @@
 import { useLayoutEffect, useRef } from 'react'
 
 import type { Paint } from '@/components/neoteric/engine/renderer'
+import { GlassButton } from '@/components/neoteric/glass-button'
+import { GlassPane } from '@/components/neoteric/glass-pane'
 import { GlassScene } from '@/components/neoteric/glass-scene'
 import { GlassSegmented } from '@/components/neoteric/glass-segmented'
+import { GlassSlider } from '@/components/neoteric/glass-slider'
 
 import { BACKDROPS, type Backdrop } from './backdrops'
+import { Code } from './code'
 import './demo-bar.css'
+import { GLASSES, KNOBS, nameOf, sceneCode, setGlass, STANDARD, useGlass } from './glass'
 import { useTheme } from './theme'
 
 // The controls around a preview are parts of the library too.
@@ -97,12 +102,44 @@ export function BackdropPicker({ value, onChange }: Choice) {
   )
 }
 
-export function BackdropBar(choice: Choice) {
+export function BackdropBar({ tuning, onTune, ...choice }: Choice & { tuning: boolean; onTune: (open: boolean) => void }) {
   const theme = useTheme()
+  const own = nameOf(useGlass()) !== 'Standard'
   return (
     <GlassScene paint={PAPER[theme]} appearance={theme} className="demo-glass">
       <BackdropPicker {...choice} />
       <span className="demo-said">{BACKDROPS[choice.value].title}</span>
+      <GlassButton radius={18} className="demo-tune-open" aria-expanded={tuning} onClick={() => onTune(!tuning)}>
+        <Icon d="M3 6h7.5M14.500 6H17M3 14h2.500M9.500 14H17M12.500 4v4M7.500 12v4" />
+        Tune the glass
+        {own && <i title="This is not the standard glass" />}
+      </GlassButton>
     </GlassScene>
+  )
+}
+
+/** Changes the glass of every preview, and says how to have the same. */
+export function Tune({ part }: { part: string }) {
+  const theme = useTheme()
+  const glass = useGlass()
+  return (
+    <>
+      <GlassScene paint={PAPER[theme]} appearance={theme} className="demo-tune">
+        <GlassSegmented
+          label="Start from"
+          className="demo-glasses"
+          value={nameOf(glass) ?? ''}
+          onChange={(name) => setGlass(GLASSES[name])}
+          options={Object.keys(GLASSES).map((name) => ({ value: name, label: name }))}
+        />
+        <GlassPane radius={24} className="demo-knobs" role="group" aria-label="The glass">
+          {KNOBS.map(({ key, label, max }) => (
+            <GlassSlider key={key} label={label} max={max} value={glass[key]} format={key === 'corners' ? (v) => `${v}%` : String} onChange={(v) => setGlass({ ...glass, [key]: v })} />
+          ))}
+        </GlassPane>
+        <p>{glass === STANDARD || nameOf(glass) === 'Standard' ? 'Every preview wears the glass that you make here.' : 'Every preview wears this glass now. Choose Standard to go back.'}</p>
+      </GlassScene>
+      <Code file="page.tsx">{sceneCode(glass, theme, part)}</Code>
+    </>
   )
 }

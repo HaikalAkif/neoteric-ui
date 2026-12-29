@@ -101,7 +101,7 @@ export function GlassDial({ label, value, onChange, min = 0, max = 100, step = 1
   const at = (deg: number, r: number) => [50 + Math.sin((deg * Math.PI) / 180) * r, 50 - Math.cos((deg * Math.PI) / 180) * r]
   const [x, y] = at(angle, 31)
   return (
-    <GlassPane radius={size / 2} lensRadius={18} {...glass} ref={element} role="slider" tabIndex={disabled ? -1 : 0} aria-label={label} aria-disabled={disabled || undefined} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={format(value)} className={`glass-dial ${className}`} style={{ width: size, height: size, ...style }} lensOn={notch} onKeyDown={onKeyDown} {...pointer}>
+    <GlassPane radius={999} lensRadius={999} {...glass} ref={element} role="slider" tabIndex={disabled ? -1 : 0} aria-label={label} aria-disabled={disabled || undefined} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={format(value)} className={`glass-dial ${className}`} style={{ width: size, height: size, ...style }} lensOn={notch} onKeyDown={onKeyDown} {...pointer}>
       <svg viewBox="0 0 100 100" aria-hidden="true">
         {Array.from({ length: TICKS }, (_, i) => {
           const share = i / (TICKS - 1)

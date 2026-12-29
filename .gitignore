@@ -12,3 +12,10 @@ public/sitemap.xml
 public/robots.txt
 public/docs
 .wrangler
+
+# The last releases, for scripts/release.ts
+.release
+
+# Tests
+test-results
+playwright-report

@@ -123,6 +123,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 - Install the files. Never write them again from memory, and do not edit `components/neoteric/engine`.
 - Glass bends only the backdrop of its scene, not other page content. Do not place it over scrolling text.
 - Keep `paint` outside the component or in `useCallback`, so the backdrop is not painted again on every render.
+- Set the glass once for the whole app, on the scene: `look={{ frost, tint, refraction, saturation }}` from 0 to 100, `appearance`, and `corners` (0 is square, 1 as designed, 2 twice as round).
 - Style through props, `className` and `style`. Take text colours from `var(--glass-ink)` and `var(--glass-ink-soft)`.
 - In Next.js, the file with the scene needs `'use client'`.
 - The text in the examples is sample text. Write the user's own.

@@ -123,6 +123,7 @@ export default function Lab() {
             <output>{look[key]}</output>
             <input
               type="range"
+              aria-label={label}
               min={0}
               max={100}
               value={look[key]}

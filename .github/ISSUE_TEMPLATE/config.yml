@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Docs
+    url: https://neoteric-ui.haikalakif.com/docs
+    about: How to install and use the components.

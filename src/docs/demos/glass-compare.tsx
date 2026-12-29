@@ -6,7 +6,7 @@ export default function CompareDemo() {
       label="The island by day and by night"
       before={{ src: '/pictures/island-day.svg', alt: 'A sketch map of Pulau Tioman in daylight', label: 'Day' }}
       after={{ src: '/pictures/island-night.svg', alt: 'The same map at night, with the villages lit', label: 'Night' }}
-      style={{ maxWidth: 560, borderRadius: 20 }}
+      style={{ maxWidth: 560 }}
     />
   )
 }

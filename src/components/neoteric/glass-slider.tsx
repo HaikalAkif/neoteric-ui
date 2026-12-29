@@ -1,6 +1,6 @@
 'use client'
 
-import type { CSSProperties } from 'react'
+import { useId, type CSSProperties } from 'react'
 
 import { useElastic } from './use-elastic'
 
@@ -9,11 +9,13 @@ export type GlassSliderProps = { label: string; value: number; onChange: (value:
 /** A value on a line, for use inside a pane. Pulled past its end, the line stretches and springs back. */
 export function GlassSlider({ label, value, onChange, min = 0, max = 100, step = 1, format = String, className = '', disabled }: GlassSliderProps) {
   const elastic = useElastic()
+  const id = useId()
   return (
-    <label className={`glass-range ${className}`} {...elastic}>
+    // Without `htmlFor` the label would belong to the output, which comes first.
+    <label htmlFor={id} className={`glass-range ${className}`} {...elastic}>
       <span>{label}</span>
       <output>{format(value)}</output>
-      <input type="range" {...{ min, max, step, value, disabled }} aria-valuetext={format(value)} style={{ '--at': (value - min) / (max - min || 1) } as CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
+      <input id={id} type="range" aria-label={label} {...{ min, max, step, value, disabled }} aria-valuetext={format(value)} style={{ '--at': (value - min) / (max - min || 1) } as CSSProperties} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   )
 }

@@ -133,7 +133,7 @@ export function GlassLoupe({ src, alt, zoom: first = 2.5, size = 148, start = { 
       <img src={src} alt={alt} crossOrigin="anonymous" draggable={false} />
       {picture && (
         <GlassScene paint={picture} detail={Math.min(4, first * 1.2)} className="glass-loupe-scene">
-          <GlassPane ref={loupe} radius={size / 2} optics={optics} readable={false} role="slider" tabIndex={0} aria-label={label} aria-describedby={help} aria-valuemin={LEAST} aria-valuemax={MOST} aria-valuenow={zoom} aria-valuetext={`${zoom} times larger`} onKeyDown={onKeyDown} className="glass-loupe-lens" style={{ width: size, height: size }}>
+          <GlassPane ref={loupe} radius={999} optics={optics} readable={false} role="slider" tabIndex={0} aria-label={label} aria-describedby={help} aria-valuemin={LEAST} aria-valuemax={MOST} aria-valuenow={zoom} aria-valuetext={`${zoom} times larger`} onKeyDown={onKeyDown} className="glass-loupe-lens" style={{ width: size, height: size }}>
             <i aria-hidden="true" style={{ backgroundImage: `url("${src}")` }} />
           </GlassPane>
         </GlassScene>

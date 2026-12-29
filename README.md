@@ -6,7 +6,7 @@ Glass components for React that bend what is behind them. Real refraction in Web
 
 [![A glass disc bending folds of silk behind the word Neoteric](public/og.jpg)](https://neoteric-ui.haikalakif.com)
 
-> Version 0.7. The components work, but names and props can still change.
+> Version 0.8. The components work, but names and props can still change.
 
 ## Install
 
@@ -176,6 +176,7 @@ Or point an assistant at [llms.txt](https://neoteric-ui.haikalakif.com/llms.txt)
 pnpm install
 pnpm dev      # the site, with /lab for trying your own picture
 pnpm build    # checks the types and writes the site to dist/client
+pnpm test     # opens every component in three browsers
 ```
 
 | Folder | Holds |
@@ -184,7 +185,7 @@ pnpm build    # checks the types and writes the site to dist/client
 | [src/docs](src/docs) | Everything the docs say, and the demos they show |
 | [skills](skills) | The skill for coding agents |
 
-Issues and pull requests are welcome. Run `pnpm build` before you open one. [PLAN.md](PLAN.md) has the roadmap and the reasons behind the main decisions.
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to start, and how to add a component. [PLAN.md](PLAN.md) has the roadmap and the reasons behind the main decisions.
 
 ## Licence and credits
 

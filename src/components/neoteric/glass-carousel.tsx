@@ -18,7 +18,7 @@ export type GlassCarouselProps = Pick<GlassPaneProps, 'look' | 'appearance' | 'p
 
 /** Slides side by side. It scrolls like any page, so a finger, a wheel and a trackpad all work. */
 export function GlassCarousel({ label, children, names, onChange, className = '', style, ...glass }: GlassCarouselProps) {
-  const track = useRef<HTMLUListElement>(null)
+  const track = useRef<HTMLDivElement>(null)
   const slides = Children.toArray(children)
   const [at, setAt] = useState(0)
   const [ends, setEnds] = useState({ first: true, last: slides.length < 2 })
@@ -71,15 +71,15 @@ export function GlassCarousel({ label, children, names, onChange, className = ''
   }
   return (
     <div role="group" aria-roledescription="carousel" aria-label={label} className={`glass-carousel ${className}`} style={style}>
-      <ul ref={track} role="list" tabIndex={0} aria-label={`${label}, slides`} onScroll={read} onKeyDown={onKeyDown}>
+      <div ref={track} role="group" className="glass-carousel-track" tabIndex={0} aria-label={`${label}, slides`} onScroll={read} onKeyDown={onKeyDown}>
         {slides.map((slide, i) => (
-          <li key={i} role="group" aria-roledescription="slide" aria-label={`${names?.[i] ? `${names[i]}, ` : ''}${i + 1} of ${slides.length}`}>
+          <div key={i} role="group" aria-roledescription="slide" aria-label={`${names?.[i] ? `${names[i]}, ` : ''}${i + 1} of ${slides.length}`}>
             <GlassPane radius={26} {...glass} className="glass-carousel-slide">
               {slide}
             </GlassPane>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
       <div className="glass-carousel-row">
         <GlassButton {...glass} aria-label="Back" aria-disabled={ends.first || undefined} onClick={() => go(front() - 1)}>
           <Arrow d="M12 4.5 6.5 10l5.500 5.5" />

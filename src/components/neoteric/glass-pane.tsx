@@ -19,7 +19,7 @@ export type GlassPaneProps = ComponentProps<'div'> & {
   as?: ElementType
   look?: Look
   appearance?: Appearance
-  /** Corner radius, CSS px. */
+  /** Corner radius, CSS px. The scene's `corners` scale it; from 999 on it is round whatever they are. */
   radius?: number
   /** The element inside the pane that the lens sits on. */
   lensOn?: HTMLElement | null
@@ -40,9 +40,9 @@ export function GlassPane({
   as: Tag = 'div',
   look: ownLook,
   appearance: ownAppearance,
-  radius = 20,
+  radius: ownRadius = 20,
   lensOn = null,
-  lensRadius = 10,
+  lensRadius: ownLensRadius = 10,
   readable = true,
   plain = false,
   optics,
@@ -57,6 +57,10 @@ export function GlassPane({
   const defaults = useContext(GlassDefaults)
   const look = ownLook ?? defaults.look ?? DEFAULT_LOOK
   const appearance = ownAppearance ?? defaults.appearance ?? 'dark'
+  const { corners = 1 } = defaults
+  const scaled = (r: number) => (r >= 999 ? r : r * corners)
+  const radius = scaled(ownRadius)
+  const lensRadius = scaled(ownLensRadius)
   const scene = useScene()
   const stage = useStage()
   const element = useRef<HTMLDivElement>(null)

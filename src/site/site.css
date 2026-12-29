@@ -566,6 +566,34 @@ body:has(.site) {
     color: var(--ink);
     font-weight: 550;
   }
+  .demo-tune-open {
+    margin-left: auto;
+    height: 44px;
+  }
+  .demo-tune-open i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: light-dark(#b5402c, #f4a882);
+  }
+  .demo-tune {
+    display: grid;
+    gap: 12px;
+    padding: 0 12px 16px;
+    font-size: 15px;
+  }
+  .demo-tune p {
+    position: relative;
+    margin: 0;
+    padding: 0 4px;
+    color: var(--ink);
+  }
+  .demo-knobs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px 20px;
+    padding: 16px 20px 12px;
+  }
   .demo-stage {
     background: var(--sheet);
   }
@@ -698,6 +726,30 @@ body:has(.site) {
       display: none !important;
     }
     .demo-said {
+      display: none;
+    }
+    .demo-foot {
+      height: 128px;
+    }
+    .demo-foot .demo-glass {
+      flex-wrap: wrap;
+      align-content: center;
+    }
+    .demo-tune-open {
+      margin-left: 0;
+    }
+    .demo-knobs {
+      grid-template-columns: 1fr 1fr;
+      padding-inline: 16px;
+    }
+    .demo-glasses.demo-glasses label {
+      padding: 0 4px;
+      font-size: 14px;
+    }
+  }
+  /* Too narrow for five: the corners have a slider of their own. */
+  @media (max-width: 359px) {
+    .demo-glasses.demo-glasses label:last-child {
       display: none;
     }
   }

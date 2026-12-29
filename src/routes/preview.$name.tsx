@@ -1,10 +1,12 @@
 import { ClientOnly, createFileRoute, notFound, useNavigate } from '@tanstack/react-router'
-import { useEffect, useReducer, useSyncExternalStore } from 'react'
+import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
 
+import { GlassButton } from '@/components/neoteric/glass-button'
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
 import { demos } from '../docs/demos'
 import { BACKDROPS, backdropOf, isBackdrop } from '../site/backdrops'
+import { useGlass } from '../site/glass'
 import { loadPart, parts } from '../site/part'
 import '../site/preview.css'
 import { READ_THEME, useTheme } from '../site/theme'
@@ -58,18 +60,21 @@ function useShow() {
 function Preview() {
   const { name } = Route.useParams()
   const [, arrived] = useReducer((n: number) => n + 1, 0)
+  const [lost, setLost] = useState('')
   const Demo = parts[name]
   // The page around the frame names another backdrop after the `#`.
   const asked = useSyncExternalStore(onHash, () => location.hash.slice(1), () => '')
   const theme = useTheme()
+  const glass = useGlass()
   useShow()
   useEffect(() => {
-    if (!parts[name]) void loadPart(name).then(arrived)
+    if (!parts[name]) loadPart(name).then(arrived, () => setLost(name))
   }, [name])
   return (
     <ClientOnly>
-      <GlassScene paint={BACKDROPS[isBackdrop(asked) ? asked : backdropOf(name)][theme]} appearance={theme} className="preview">
+      <GlassScene paint={BACKDROPS[isBackdrop(asked) ? asked : backdropOf(name)][theme]} appearance={theme} look={glass} corners={glass.corners / 100} className="preview">
         {Demo && <Demo key={name} />}
+        {!Demo && lost === name && <GlassButton onClick={() => location.reload()}>It did not load. Try again</GlassButton>}
       </GlassScene>
     </ClientOnly>
   )

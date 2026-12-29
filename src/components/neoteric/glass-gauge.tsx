@@ -36,7 +36,7 @@ export function GlassGauge({ label, value, min = 0, max = 100, format = (v) => v
   const arc = (a: number, b: number, r: number) => `M${point(a, r)}A${r} ${r} 0 ${(b - a) * TURN > 180 ? 1 : 0} 1 ${point(b, r)}`
   useLayoutEffect(() => follow(560), [at])
   return (
-    <GlassPane radius={28} lensRadius={13} optics={quiet} {...glass} className={`glass-chart glass-gauge ${className}`} style={{ '--size': `${size}px`, ...style } as CSSProperties} lensOn={tip}>
+    <GlassPane radius={28} lensRadius={999} optics={quiet} {...glass} className={`glass-chart glass-gauge ${className}`} style={{ '--size': `${size}px`, ...style } as CSSProperties} lensOn={tip}>
       <div role="meter" aria-labelledby={id} aria-valuemin={min} aria-valuemax={max} aria-valuenow={Math.min(max, Math.max(min, value))} aria-valuetext={`${format(value)}${zone ? `, ${zone.label}` : ''}`} style={{ '--at': at } as CSSProperties}>
         <svg viewBox="0 0 200 168" aria-hidden="true">
           <path className="glass-gauge-track" d={arc(0, 1, R)} />

@@ -204,6 +204,30 @@ export const pages: Page[] = [
           },
         ],
       },
+      {
+        title: 'Your own glass',
+        body: [
+          'A scene decides what all the glass inside it is like. Press Tune the glass under any preview, such as that of [Glass Dock](/docs/glass-dock), move the sliders, and copy the scene that comes out.',
+          {
+            props: [
+              ['look', 'Look', 'The [four knobs](/docs/material): frost, tint, refraction and saturation, each from 0 to 100.'],
+              ['appearance', `'dark' | 'light'`, 'Dark by default.'],
+              ['corners', 'number', 'How round everything is: 0 is square, 1 is as designed, 2 is twice as round.'],
+            ],
+          },
+          {
+            code: `<GlassScene
+  paint={paint}
+  look={{ frost: 34, tint: 14, refraction: 78, saturation: 100 }}
+  corners={0.5}
+>
+  <App />
+</GlassScene>`,
+            file: 'page.tsx',
+          },
+          'A pane or a component that has a `look` or an `appearance` of its own keeps it.',
+        ],
+      },
       { title: 'Scene', body: ['`paint` draws the backdrop. It gets a 2D context and the size in CSS pixels, and runs again when the size changes or when you pass a new function. Keep the function outside the component, or in `useCallback`.', { code: SCENE, file: 'page.tsx' }] },
       {
         title: 'A picture',
@@ -298,7 +322,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
               ['as', 'ElementType', 'The element it is. A `div` by default.'],
               ['look', 'Look', 'The [four knobs](/docs/material). Taken from the scene if left out.'],
               ['appearance', `'dark' | 'light'`, 'Taken from the scene if left out, and dark if that has none.'],
-              ['radius', 'number', 'Corner radius in pixels. 20 by default.'],
+              ['radius', 'number', 'Corner radius in pixels. 20 by default. The `corners` of the [scene](/docs/scenes) scale it, and from 999 on it is always round.'],
               ['lensOn', 'HTMLElement | null', 'The element inside the pane that the lens sits on. It glides when this changes.'],
               ['lensRadius', 'number', 'Corner radius of the lens. 10 by default.'],
               ['readable', 'boolean', 'Keeps text readable. On by default.'],
@@ -2510,6 +2534,22 @@ return (
     about: 'Every version of Neoteric UI: new glass components for React, improvements and fixes, with dates.',
     group: 'More',
     sections: [
+      {
+        title: 'Version 0.8.0',
+        body: [
+          '29 December 2026. Glass that you can tune, and tests that watch over all of it.',
+          {
+            changes: [
+              ['New', 'Tune the glass under every preview: frost, tint, bend, colour and corners. All previews wear what you make, and the code is ready to copy.'],
+              ['New', '`corners` on a [scene](/docs/scenes) makes everything inside square, softer or rounder.'],
+              ['New', `A [guide for contributors](${REPO}/blob/main/CONTRIBUTING.md), and tests that open every component on each change.`],
+              ['Fixed', 'Screen readers now say the name of a [Slider](/docs/glass-slider). They only heard its number before.'],
+              ['Fixed', '[Carousel](/docs/glass-carousel) and [Window](/docs/glass-window) are described correctly to screen readers.'],
+              ['Fixed', 'The site no longer has missing files for a minute or two after a release.'],
+            ],
+          },
+        ],
+      },
       {
         title: 'Version 0.7.2',
         body: [

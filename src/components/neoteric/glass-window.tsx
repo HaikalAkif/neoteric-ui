@@ -26,7 +26,7 @@ export function GlassWindow({ title, open, onClose, children, className = '', ..
       <GlassPane radius={24} {...pane} present={open} role="region" aria-label={title}>
         <div ref={outer} className="glass-window-size">
           <div ref={inner} className="glass-window-body">
-            <header>
+            <div className="glass-window-top">
               <h2>{title}</h2>
               <button type="button" className="glass-icon-button" data-grip="" aria-label="Move the window with the arrow keys" {...handle}>
                 <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -38,7 +38,7 @@ export function GlassWindow({ title, open, onClose, children, className = '', ..
                   <path d="m4 4 8 8m0-8-8 8" />
                 </svg>
               </button>
-            </header>
+            </div>
             {children}
           </div>
         </div>

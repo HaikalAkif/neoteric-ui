@@ -6,6 +6,7 @@ import { sources } from '../docs/demos'
 import { backdropOf, type Backdrop } from './backdrops'
 import { Code, Run } from './code'
 import type { Size, View } from './demo-bar'
+import { tellGlass, useGlass } from './glass'
 import { Rail } from './rail'
 
 /** `code` and [links](/docs) in a line of text. */
@@ -64,13 +65,17 @@ function Part({ block }: { block: Block }) {
 }
 
 const DemoBar = lazy(() => import('./demo-bar').then((all) => ({ default: all.DemoBar })))
+const Tune = lazy(() => import('./demo-bar').then((all) => ({ default: all.Tune })))
 const BackdropBar = lazy(() => import('./demo-bar').then((all) => ({ default: all.BackdropBar })))
 
 function Demo({ name, title }: { name: string; title: string }) {
   const [view, setView] = useState<View>('preview')
   const [size, setSize] = useState<Size>('desktop')
   const [backdrop, setBackdrop] = useState<Backdrop>(() => backdropOf(name))
+  const [tuning, setTuning] = useState(false)
   const frame = useRef<HTMLIFrameElement>(null)
+  const glass = useGlass()
+  useEffect(() => void tellGlass(frame.current?.contentWindow, glass), [glass])
   // From page to page the frame stays, and only the component in it changes: a new frame would load a whole page each time.
   const [first] = useState(name)
   const [shown, setShown] = useState(name)
@@ -118,13 +123,18 @@ function Demo({ name, title }: { name: string; title: string }) {
       </div>
       {view === 'code' && <Code file="app.tsx">{sources[name]}</Code>}
       {view === 'preview' && (
-        <div className="demo-bar">
+        <div className="demo-bar demo-foot">
           <ClientOnly>
             <Suspense>
-              <BackdropBar value={backdrop} onChange={place} />
+              <BackdropBar value={backdrop} onChange={place} tuning={tuning} onTune={setTuning} />
             </Suspense>
           </ClientOnly>
         </div>
+      )}
+      {view === 'preview' && tuning && (
+        <Suspense>
+          <Tune part={/export default function (\w+)/.exec(sources[name])?.[1] ?? 'App'} />
+        </Suspense>
       )}
     </section>
   )

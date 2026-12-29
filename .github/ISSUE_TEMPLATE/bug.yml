@@ -1,0 +1,32 @@
+name: Something is wrong
+description: A component looks wrong, does not work, or cannot be used.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Which component?
+      placeholder: Glass Dock
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what should happen?
+      description: A picture or a short recording helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: Steps, a link to a project, or the code around the component. Does it also happen in the preview on the website?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone 17
+    validations:
+      required: true

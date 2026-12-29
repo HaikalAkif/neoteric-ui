@@ -16,7 +16,9 @@ import { crumbs, seo } from '../site/seo'
 import { READ_THEME, useTheme } from '../site/theme'
 
 const shown = pages.filter((page) => page.demo)
-const parts = Object.fromEntries(shown.map((page) => [page.demo, lazy(demos[page.demo!])]))
+/** In place of a component whose file does not arrive, so that the others still show. */
+const Lost = () => <GlassBadge>It did not load</GlassBadge>
+const parts = Object.fromEntries(shown.map((page) => [page.demo, lazy(() => demos[page.demo!]().catch(() => ({ default: Lost })))]))
 
 /** Every component on one backdrop that stands still, so the glass bends it as the page scrolls. */
 export const Route = createFileRoute('/gallery')({

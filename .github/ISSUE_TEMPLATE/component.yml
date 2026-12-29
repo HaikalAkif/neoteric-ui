@@ -1,0 +1,21 @@
+name: An idea for a component
+description: Something that is missing, or that a component should be able to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to build with it?
+    validations:
+      required: true
+  - type: textarea
+    id: like
+    attributes:
+      label: How should it work?
+      description: Links to something like it are welcome.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to make it?
+      options:
+        - label: Yes, I would open a pull request.
