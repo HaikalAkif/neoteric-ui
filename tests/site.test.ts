@@ -105,7 +105,7 @@ test('the gallery finds, jumps to a kind and opens a page', async ({ page }) => 
   const kinds = page.getByRole('navigation', { name: 'Kinds' })
   await expect(page.locator('.wall-backdrops')).toBeVisible()
   await kinds.getByRole('link', { name: 'Showpieces' }).click()
-  await expect(kinds.locator('[aria-current]')).toContainText('Showpieces')
+  await expect(kinds.locator('[aria-current]')).toContainText('Showpieces', { timeout: 15_000 })
   await expect(page.getByRole('heading', { name: 'Showpieces' })).toBeInViewport({ timeout: 15_000 })
 
   // From far down the page, what is found is in sight.

@@ -333,9 +333,9 @@ function Scrub() {
   const own = useRef<HTMLDivElement>(null)
   const [hour, setHour] = useState(HOURS[0])
   const [past, setPast] = useState(false)
-  /** Until when the hand on the tape leads. After that the page leads, and the tape only follows it. */
-  const led = useRef(0)
-  const lead = () => void (led.current = performance.now() + 1600)
+  /** Where the tape has put the page. It leads until something else scrolls: then the page leads, and the tape only follows it. */
+  const led = useRef<number | null>(null)
+  const lead = () => void (led.current = scrollY)
   const tone = useToneAt(-60, 'dark')
   const stops = () => {
     // A sheet that stands still does not say where it began, but all of them are equally high.
@@ -351,36 +351,40 @@ function Scrub() {
       const at = stops()
       const y = scrollY
       setPast(y > at.at(-1)! - innerHeight * 0.25)
-      if (performance.now() < led.current) return
+      if (led.current !== null && Math.abs(y - led.current) < 2) return
+      led.current = null
       const i = Math.max(0, at.filter((top) => top <= y + 1).length - 1)
       const share = i < at.length - 1 ? (y - at[i]) / (at[i + 1] - at[i]) : 0
       setHour(Math.round((HOURS[i] + share * ((HOURS[i + 1] ?? HOURS[i]) - HOURS[i])) * 4) / 4)
     }
     const later = () => (frame ||= requestAnimationFrame(read))
-    const letGo = () => void (led.current = 0)
+    const letGo = () => void (led.current = null)
+    const resized = () => {
+      letGo()
+      later()
+    }
     read()
     addEventListener('scroll', later, { passive: true })
     addEventListener('wheel', letGo, { passive: true })
-    addEventListener('resize', later)
+    addEventListener('resize', resized)
     return () => {
       cancelAnimationFrame(frame)
       removeEventListener('scroll', later)
       removeEventListener('wheel', letGo)
-      removeEventListener('resize', later)
+      removeEventListener('resize', resized)
     }
   }, [])
   const pull = (to: number) => {
-    if (performance.now() > led.current) return
-    // It leads for as long as it glides, which takes longer on a slow machine.
-    lead()
+    if (led.current === null) return
     setHour(to)
     const at = stops()
     const i = Math.min(HOURS.length - 2, Math.max(0, HOURS.filter((h) => h <= to).length - 1))
     const share = Math.min(1, Math.max(0, (to - HOURS[i]) / (HOURS[i + 1] - HOURS[i])))
     scrollTo({ top: at[i] + share * (at[i + 1] - at[i]), behavior: 'instant' })
+    lead()
   }
   return (
-    <div ref={own} className="md-scrub" data-past={past ? '' : undefined} inert={past} onPointerDown={lead} onPointerMove={(e) => e.buttons && lead()} onPointerUp={lead} onKeyDown={lead}>
+    <div ref={own} className="md-scrub" data-past={past ? '' : undefined} inert={past} onPointerDownCapture={lead} onPointerMoveCapture={(e) => e.buttons && lead()} onKeyDownCapture={lead}>
       <Part is="glass-ruler">
         <GlassRuler label="The day" value={hour} onChange={pull} min={5} max={23} step={0.25} major={4} format={clock} mark={(v) => String(Math.round(v))} appearance={tone} />
       </Part>

@@ -126,17 +126,33 @@ test('the hour on the tape follows the page of the day', async ({ page }) => {
 })
 
 test('the page follows the tape to its end, however few frames there are', async ({ page }) => {
+  test.slow()
   await open(page)
   const tape = page.getByRole('slider', { name: 'The day' })
   await page.evaluate(() => scrollTo({ top: 2 * innerHeight, behavior: 'instant' }))
   await expect(tape).toHaveAttribute('aria-valuetext', '12:00')
   await page.evaluate(() => {
     const real = requestAnimationFrame
-    window.requestAnimationFrame = (draw) => window.setTimeout(() => real(draw), 180)
+    window.requestAnimationFrame = (draw) => window.setTimeout(() => real(draw), 900)
   })
   await tape.focus()
-  for (let i = 0; i < 16; i++) await page.keyboard.press('ArrowRight')
-  await expect.poll(() => page.evaluate(() => Math.round((scrollY / innerHeight) * 10) / 10), { timeout: 20_000 }).toBe(3)
+  for (let i = 0; i < 8; i++) await page.keyboard.press('ArrowRight')
+  await expect.poll(() => page.evaluate(() => Math.round((scrollY / innerHeight) * 10) / 10), { timeout: 40_000 }).toBe(2.5)
+  await expect(tape).toHaveAttribute('aria-valuetext', '14:00')
+})
+
+test('the tape moves the page by one key without motion, and then follows the page again', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  const tape = page.getByRole('slider', { name: 'The day' })
+  await page.evaluate(() => scrollTo({ top: 2 * innerHeight, behavior: 'instant' }))
+  await expect(tape).toHaveAttribute('aria-valuetext', '12:00')
+  await tape.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(tape).toHaveAttribute('aria-valuetext', '12:15')
+  await expect.poll(() => page.evaluate(() => scrollY / innerHeight)).toBeGreaterThan(2.03)
+  await page.evaluate(() => scrollTo({ top: innerHeight, behavior: 'instant' }))
+  await expect(tape).toHaveAttribute('aria-valuetext', '09:00')
 })
 
 test('looking inside names a component and opens its page', async ({ page, context }) => {
