@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
 import { expect, test } from './test'
@@ -12,7 +13,11 @@ const shows = async (page: Page, name: string) => {
   await expect.poll(() => place(page)).toMatch(new RegExp(`/preview/${name}/?$`))
   await expect(inside(page).locator('.preview > :not(.glass-scene-canvas)').first()).toBeVisible()
 }
-const pick = (page: Page, name: string) => page.locator(`aside a[href="/docs/${name}"]`).click()
+const pick = async (page: Page, name: string) => {
+  const group = page.locator('aside .group', { has: page.locator(`a[href="/docs/${name}"]`) })
+  if ((await group.getAttribute('data-open')) === null) await group.getByRole('button').click()
+  await group.locator(`a[href="/docs/${name}"]`).click()
+}
 
 test('the preview changes without a new page', async ({ page }) => {
   await open(page, 'glass-dock')
@@ -85,10 +90,99 @@ test('a component that does not arrive says so', async ({ page, errors }) => {
 test('the gallery does without a component that does not arrive', async ({ page, errors }) => {
   await page.route(/assets\/glass-player-.*\.js/, (route) => route.abort())
   await page.goto('/gallery')
+  await page.locator('[data-demo=glass-player]').scrollIntoViewIfNeeded()
   await expect(page.locator('[data-demo=glass-player]')).toContainText('It did not load')
+  await page.locator('[data-demo=glass-dock]').scrollIntoViewIfNeeded()
   await expect(page.locator('[data-demo=glass-dock] .glass-dock')).toBeVisible()
   errors.length = 0
 })
+
+test('the gallery finds, jumps to a kind and opens a page', async ({ page }) => {
+  await page.goto('/gallery')
+  const kinds = page.getByRole('navigation', { name: 'Kinds' })
+  await expect(page.locator('.wall-backdrops')).toBeVisible()
+  await kinds.getByRole('link', { name: 'Showpieces' }).click()
+  await expect(kinds.locator('[aria-current]')).toContainText('Showpieces')
+  await expect(page.getByRole('heading', { name: 'Showpieces' })).toBeInViewport()
+
+  // From far down the page, what is found is in sight.
+  const find = page.getByRole('searchbox', { name: 'Find a component' })
+  await find.fill('trello')
+  await expect(page.locator('.card')).toHaveCount(1)
+  await expect(page.locator('[data-demo=glass-kanban] .card-stage')).toBeInViewport()
+  await find.fill('nothing like this')
+  await expect(page.getByRole('heading', { name: 'No component has that in it' })).toBeInViewport()
+  await kinds.getByRole('link', { name: 'Navigation' }).click()
+  await expect(find).toHaveValue('')
+  await page.locator('[data-demo=glass-dock]').getByRole('link', { name: 'Glass Dock' }).click()
+  await expect(page).toHaveURL(/\/docs\/glass-dock$/)
+  await expect(page.locator('.demo iframe')).toBeVisible()
+  await shows(page, 'glass-dock')
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('the groups of the sidebar open and close', async ({ page }) => {
+  await page.goto('/docs/glass-dock')
+  const group = page.locator('aside .group', { hasText: 'Feedback' })
+  const link = group.locator('a').first()
+  await expect(page.locator('aside [aria-current=page]')).toHaveText(/^Dock/)
+  await expect(link).not.toBeInViewport()
+  await group.getByRole('button').click()
+  await expect(group.getByRole('button')).toHaveAttribute('aria-expanded', 'true')
+  await link.focus()
+  await expect(link).toBeFocused()
+  await group.getByRole('button').click()
+  await expect(link).not.toBeFocused()
+})
+
+test('“On this page” says what is on the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/docs/glass-dock')
+  const rail = page.locator('.on-page')
+  const now = rail.locator('[aria-current]')
+  await expect(now).toHaveText('Preview')
+  const all = await rail.locator('li a').allTextContents()
+  expect(all.slice(0, 3)).toEqual(['Preview', 'Install', 'Use it for'])
+  const end = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+  let last = 0
+  for (let step = 0; step <= 8; step++) {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), (end * step) / 8)
+    // Marked are the sections with something in sight, and the one being read is one of them.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const links = [...document.querySelectorAll<HTMLAnchorElement>('.on-page li a')]
+          const tops = links.map((a) => document.getElementById(a.hash.slice(1))!.getBoundingClientRect().top)
+          return links.every((a, i) => {
+            const [from, to] = [Math.max(80, tops[i]), Math.min(innerHeight, tops[i + 1] ?? document.getElementById('content')!.getBoundingClientRect().bottom)]
+            const marked = a.dataset.seen === ''
+            return marked ? to > from : to - from < 120
+          })
+        }),
+      )
+      .toBe(true)
+    const at = all.indexOf((await now.textContent())!)
+    expect(at).toBeGreaterThanOrEqual(last)
+    last = at
+  }
+  expect(last).toBe(all.length - 1)
+  await rail.getByRole('link', { name: 'Props' }).click()
+  await expect(now).toHaveText('Props')
+  await expect(page.locator('#props')).toBeInViewport()
+})
+
+for (const theme of ['light', 'dark'] as const)
+  test(`the pages can be read by everyone, ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    for (const path of ['/gallery', '/docs/glass-dock']) {
+      await page.goto(path)
+      await page.waitForLoadState('load')
+      await expect(page.locator(path === '/gallery' ? '.wall-backdrops' : '.demo-foot .backdrops')).toBeVisible()
+      // The live components have checks of their own.
+      const { violations } = await new AxeBuilder({ page }).exclude('.card-stage').exclude('.demo-stage').exclude('.own').analyze()
+      expect(violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([])
+    }
+  })
 
 test('the theme reaches the preview', async ({ page }) => {
   await open(page, 'glass-player')
@@ -100,10 +194,13 @@ test('the theme reaches the preview', async ({ page }) => {
 
 for (const width of [320, 375, 768, 1440])
   test(`nothing sticks out at ${width}`, async ({ page }) => {
+    // Six pages, one after the other.
+    test.slow()
     await page.setViewportSize({ width, height: 800 })
     for (const path of ['/', '/docs/glass-dock', '/docs/glass-table', '/changelog', '/gallery', '/lab']) {
       await page.goto(path)
-      await page.waitForLoadState('load')
+      // A page that is left while its last parts arrive reports them as errors.
+      for (const part of path === '/' || path === '/lab' ? ['.glass-pane'] : path === '/gallery' ? ['.wall-backdrops', '.card .glass-pane'] : ['.thread', '.own .glass-pane']) await page.locator(part).first().waitFor({ state: 'attached' })
       if (path === '/docs/glass-dock') {
         await page.getByRole('button', { name: 'Tune the glass' }).click()
         await expect(page.locator('.demo-knobs')).toBeVisible()

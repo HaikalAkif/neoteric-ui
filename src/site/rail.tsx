@@ -21,11 +21,25 @@ function stopsOf(titles: string[]) {
   return stops
 }
 
+/** What is on the screen, counted in sections: from 1.5 to 3 is the second half of the second one and all of the third. */
+function seenOf(titles: string[]): [number, number] {
+  const tops = titles.map((title) => document.getElementById(slug(title))?.getBoundingClientRect().top ?? 0)
+  const bottom = document.getElementById('content')?.getBoundingClientRect().bottom ?? innerHeight
+  const count = (y: number) => {
+    if (y <= tops[0]) return 0
+    const i = tops.filter((top) => top <= y).length - 1
+    return i + Math.min(1, (y - tops[i]) / Math.max(1, (tops[i + 1] ?? bottom) - tops[i]))
+  }
+  // The header covers the top.
+  return [count(80), count(innerHeight)]
+}
+
 /** The sections of a page on a thread. A glass bead glides along it with the reader. */
 export function Rail({ titles }: { titles: string[] }) {
   const list = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(0)
-  const place = useRef<Place>({ at: 0 }).current
+  const place = useRef<Place>({ at: 0, seen: [0, 0] }).current
+  const [seen, setSeen] = useState('')
   /** A pressed section stays marked on the way there, and until someone scrolls. */
   const held = useRef(false)
   const go = (at: number) => {
@@ -36,13 +50,18 @@ export function Rail({ titles }: { titles: string[] }) {
 
   useEffect(() => {
     const look = () => {
-      if (held.current || !titles.length) return
+      if (!titles.length) return
+      place.seen = seenOf(titles)
+      place.moved?.()
+      // A sliver at the edge of the screen does not count.
+      setSeen(titles.filter((_, i) => Math.min(place.seen[1], i + 1) - Math.max(place.seen[0], i) > 0.08).join('|'))
+      if (held.current) return
       const stops = stopsOf(titles)
       if (document.documentElement.scrollHeight - innerHeight < 8) return go(0)
       const i = Math.max(0, stops.filter((stop) => stop <= scrollY).length - 1)
       const gap = stops[i + 1] - stops[i]
       // The bead waits at a section, and sets off shortly before the next one.
-      const way = Math.min(140, gap * 0.6)
+      const way = Math.min(90, gap * 0.5)
       const t = i + 1 < stops.length && gap > 0 ? Math.max(0, (scrollY - stops[i + 1] + way) / way) : 0
       go(i + t * t * (3 - 2 * t))
     }
@@ -86,6 +105,7 @@ export function Rail({ titles }: { titles: string[] }) {
             <a
               href={`#${slug(title)}`}
               aria-current={i === active ? 'location' : undefined}
+              data-seen={seen.split('|').includes(title) ? '' : undefined}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
                 held.current = true

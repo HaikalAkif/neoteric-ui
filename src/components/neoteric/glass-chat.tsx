@@ -83,17 +83,8 @@ export function GlassChat({ label, messages, onSend, busy = false, onStop, onRet
   const toEnd = () => {
     atEnd.current = true
     log.current!.scrollTop = log.current!.scrollHeight
+    top.current = log.current!.scrollTop
   }
-  useLayoutEffect(() => {
-    if (atEnd.current) toEnd()
-  }, [messages, busy])
-  useEffect(() => {
-    // The room for the messages changes with the window, and old messages get their true height only when they come into sight.
-    const size = new ResizeObserver(() => atEnd.current && toEnd())
-    size.observe(log.current!)
-    size.observe(list.current!)
-    return () => size.disconnect()
-  }, [])
   const onScroll = () => {
     const { scrollHeight, scrollTop, clientHeight } = log.current!
     // Only going up leaves the end. When the messages grow, the end moves away by itself.
@@ -101,6 +92,19 @@ export function GlassChat({ label, messages, onSend, busy = false, onStop, onRet
     top.current = scrollTop
     setAway(!atEnd.current)
   }
+  /** Goes along with new words. The page tells of a scroll only later, so it first looks whether someone has just gone up. */
+  const follow = () => {
+    onScroll()
+    if (atEnd.current) toEnd()
+  }
+  useLayoutEffect(follow, [messages, busy])
+  useEffect(() => {
+    // The room for the messages changes with the window, and old messages get their true height only when they come into sight.
+    const size = new ResizeObserver(follow)
+    size.observe(log.current!)
+    size.observe(list.current!)
+    return () => size.disconnect()
+  }, [])
 
   const send = (text: string) => {
     if (busy || !text.trim()) return

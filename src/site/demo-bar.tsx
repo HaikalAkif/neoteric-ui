@@ -89,6 +89,24 @@ function Swatch({ name, theme }: { name: Backdrop; theme: 'light' | 'dark' }) {
 }
 
 type Choice = { value: Backdrop; onChange: (name: Backdrop) => void }
+const Mix = () => <span className="swatch swatch-mix" aria-hidden="true" />
+
+/** For a whole wall of previews: one backdrop for all, or `mix` for each its own. */
+export function BackdropsForAll({ value, onChange }: { value: Backdrop | 'mix'; onChange: (name: Backdrop | 'mix') => void }) {
+  const theme = useTheme()
+  return (
+    <GlassScene paint={PAPER[theme]} appearance={theme} className="wall-backdrops">
+      <GlassSegmented
+        label="Backdrop"
+        className="backdrops"
+        value={value}
+        onChange={(v) => onChange(v as Backdrop | 'mix')}
+        options={[{ value: 'mix', name: 'Each its own', label: <Mix /> }, ...(Object.keys(BACKDROPS) as Backdrop[]).map((name) => ({ value: name, name: BACKDROPS[name].title, label: <Swatch name={name} theme={theme} /> }))]}
+      />
+    </GlassScene>
+  )
+}
+
 export function BackdropPicker({ value, onChange }: Choice) {
   const theme = useTheme()
   return (

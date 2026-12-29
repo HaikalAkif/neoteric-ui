@@ -2569,6 +2569,22 @@ return (
     group: 'More',
     sections: [
       {
+        title: 'Version 0.9.1',
+        body: [
+          '29 December 2026. A site that is easier to read, and more fun to use.',
+          {
+            changes: [
+              ['Improved', 'The [gallery](/gallery) is new. Every component has a card of its own, with its name and what it is for on plain paper. The kinds stay in reach at the top.'],
+              ['Improved', 'The list of pages has groups that open and close, and marks that glide to where you point.'],
+              ['New', 'A card of the gallery grows into its page, and a new backdrop sweeps over all the cards.'],
+              ['Fixed', '[Chat](/docs/glass-chat) no longer pulls you back down when you scroll up just as a new word arrives.'],
+              ['Fixed', '“On this page” starts with the preview, and shows every section that is on the screen.'],
+              ['Fixed', 'The lines behind the page stay quiet where there are words.'],
+            ],
+          },
+        ],
+      },
+      {
         title: 'Version 0.9.0',
         body: [
           '29 December 2026. A place to talk to an AI.',

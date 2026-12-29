@@ -15,7 +15,7 @@ function Text({ children }: { children: string }) {
     if (part.startsWith('`')) return <code key={i}>{part.slice(1, -1)}</code>
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
     if (!link) return <Fragment key={i}>{part}</Fragment>
-    return /^\/(docs|changelog)(?!.*\.md$)/.test(link[2]) ? (
+    return /^\/(docs|changelog|gallery)(?!.*\.md$)/.test(link[2]) ? (
       <Link key={i} to={link[2]}>
         {link[1]}
       </Link>
@@ -104,7 +104,7 @@ function Demo({ name, title }: { name: string; title: string }) {
     frame.current?.contentWindow?.location.replace(`/preview/${name}#${next}`)
   }
   return (
-    <section className="demo" aria-label={`${title} example`} data-view={view}>
+    <section id="preview" className="demo" aria-label={`${title} example`} data-view={view}>
       <div className="demo-bar">
         <ClientOnly>
           <Suspense>
@@ -142,7 +142,7 @@ function Demo({ name, title }: { name: string; title: string }) {
 
 export function DocsPage({ path }: { path: string }) {
   const page = pages.find((p) => p.path === path)
-  const titles = useMemo(() => [...(page?.item && RELEASED ? ['Install'] : []), ...(page?.sections.map((s) => s.title) ?? [])], [page])
+  const titles = useMemo(() => [...(page?.demo ? ['Preview'] : []), ...(page?.item && RELEASED ? ['Install'] : []), ...(page?.sections.map((s) => s.title) ?? [])], [page])
   if (!page) return null
   const order = pages.filter((p) => p.group !== 'More')
   const at = order.indexOf(page)

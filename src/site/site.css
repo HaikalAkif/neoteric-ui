@@ -58,6 +58,70 @@ html[data-sweep]::view-transition-new(root) {
     clip-path: polygon(-60% 0, 130% 0, 100% 100%, -90% 100%);
   }
 }
+/* From a card of the gallery to its page: the card grows into the preview. */
+html[data-morph]::view-transition-group(part) {
+  border-radius: 20px;
+  overflow: clip;
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+}
+html[data-morph]::view-transition-old(part),
+html[data-morph]::view-transition-new(part) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+/* The picture of the card stays until the preview has had time to load. */
+html[data-morph]::view-transition-old(part) {
+  animation: none;
+}
+html[data-morph]::view-transition-new(part) {
+  animation: part-in 0.9s both;
+}
+html[data-morph] .demo-stage {
+  view-transition-name: part;
+}
+
+/* A new page: its words come up one after the other, and silk runs through its name. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-went] main > :is(.summary, section:not(.demo), .as-text, .steps) {
+    animation: words-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  html[data-went] main > section:not(.demo) {
+    animation-delay: 0.06s;
+  }
+  html[data-went] main > section:not(.demo) ~ section {
+    animation-delay: 0.12s;
+  }
+  :is(.site main, .wall-head) h1 {
+    background: linear-gradient(105deg, var(--ink) 42%, #e07a45 47%, #f0b98a 50%, #1f7f95 54%, var(--ink) 59%) 0 0 / 400% 100% no-repeat;
+    background-clip: text;
+    animation: name-in 1.1s cubic-bezier(0.4, 0, 0.3, 1);
+  }
+}
+@keyframes part-in {
+  0%,
+  60% {
+    opacity: 0;
+  }
+}
+@keyframes words-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes name-in {
+  from {
+    background-position: 100% 0;
+    -webkit-text-fill-color: transparent;
+  }
+  to {
+    background-position: 0 0;
+    -webkit-text-fill-color: transparent;
+  }
+}
 html:has(.site) {
   scroll-padding-top: 80px;
   -webkit-text-size-adjust: 100%;
@@ -96,8 +160,10 @@ body:has(.site) {
     inset: 0;
     z-index: -1;
     background: linear-gradient(115deg, var(--cool), var(--mark) 55%, var(--cool));
-    mask: url('/lines.svg') center / cover no-repeat;
-    opacity: 0.1;
+    /* Quiet behind the words, and clear at the edges and below. */
+    mask: url('/lines.svg') center / cover no-repeat, radial-gradient(76% 88% at 50% 32%, rgb(0 0 0 / 0.22) 62%, #000);
+    mask-composite: intersect;
+    opacity: 0.12;
     pointer-events: none;
   }
   .frame {
@@ -149,10 +215,22 @@ body:has(.site) {
     font-weight: 550;
     text-decoration: none;
   }
-  .site-top a[data-status='active'] {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 8px;
+  .site-top a:not(.brand) {
+    position: relative;
+  }
+  /* The line grows out from the middle, and stays under the open one. */
+  .site-top a:not(.brand)::after {
+    content: '';
+    position: absolute;
+    inset: auto 8px 5px;
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, var(--cool), light-dark(#e0a050, #f3cf9b), var(--mark));
+    scale: 0 1;
+    transition: scale 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  .site-top a:not(.brand):is(:hover, [data-status='active'])::after {
+    scale: 1;
   }
   .theme {
     justify-content: center;
@@ -176,6 +254,11 @@ body:has(.site) {
   }
   @media (max-width: 599px) {
     .wide {
+      display: none !important;
+    }
+  }
+  @media (max-width: 359px) {
+    .not-tiny {
       display: none !important;
     }
   }
@@ -230,6 +313,135 @@ body:has(.site) {
   aside,
   .on-page {
     display: none;
+  }
+  /* The list of pages: groups that open and close, over two slabs. One rests on the open page, one follows the pointer. */
+  .groups {
+    position: relative;
+    display: grid;
+    gap: 2px;
+  }
+  .group h2 {
+    margin: 0;
+  }
+  .group h2 button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 44px;
+    padding: 0 10px 0 8px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--ink);
+    font: 600 15px 'Geologica Variable', sans-serif;
+    text-align: start;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .group h2 svg:first-child {
+    color: var(--soft);
+    transition: color 0.2s, rotate 0.5s cubic-bezier(0.3, 1.8, 0.4, 1);
+  }
+  .group h2 button:hover svg:first-child,
+  .group[data-open] h2 svg:first-child {
+    color: var(--mark);
+  }
+  .group h2 button:hover svg:first-child {
+    rotate: -8deg;
+  }
+  .group h2 small {
+    margin-left: auto;
+    color: var(--soft);
+    font-size: 13px;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+  }
+  .chevron {
+    color: var(--soft);
+    transition: rotate 0.3s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  .group[data-open] .chevron {
+    rotate: 90deg;
+  }
+  .group-list {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  .group[data-open] .group-list {
+    grid-template-rows: 1fr;
+  }
+  .group-list ul {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .group-list li:last-child {
+    padding-bottom: 12px;
+  }
+  .groups .group-list a {
+    position: relative;
+    min-height: 36px;
+    margin-left: 17px;
+    padding: 0 10px 0 21px;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+  .groups .group-list a > span {
+    transition: translate 0.35s cubic-bezier(0.3, 1.6, 0.4, 1);
+  }
+  .groups .group-list a:hover {
+    color: var(--ink);
+  }
+  .groups .group-list a:hover > span {
+    translate: 4px 0;
+  }
+  .groups .group-list a:active > span {
+    translate: 4px 0;
+    scale: 0.96;
+  }
+  .groups .group-list a:focus-visible {
+    outline-offset: -2px;
+    border-radius: 10px;
+  }
+  .slab {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin-left: 8px;
+    max-width: calc(100% - 25px);
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--cool) 10%, transparent);
+    pointer-events: none;
+    transition: translate 0.28s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.2s;
+  }
+  .slab[data-on] {
+    background: color-mix(in oklab, var(--mark) 13%, transparent);
+    overflow: clip;
+    transition: opacity 0.2s;
+  }
+  .slab[data-glides] {
+    transition: translate 0.55s linear(0, 0.36 14%, 0.86 30%, 1.05 42%, 1.07 52%, 1.01 72%, 1), opacity 0.2s;
+  }
+  /* When it lands, a band of silk runs through it. */
+  .slab i {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, #14586a 36%, #e07a45 48%, #f0b98a 54%, #b5402c 62%, transparent 78%) 0 0 / 300% 100% no-repeat;
+    opacity: 0.7;
+    animation: slab-lands 0.9s cubic-bezier(0.3, 0.5, 0.3, 1) both;
+  }
+  .slab::before {
+    content: '';
+    position: absolute;
+    inset: 8px auto 8px 0;
+    width: 3px;
+    border-radius: 2px;
+  }
+  .slab[data-on]::before {
+    background: linear-gradient(var(--mark), light-dark(#e0a050, #f3cf9b));
   }
   .find {
     display: grid;
@@ -312,15 +524,7 @@ body:has(.site) {
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .menu .groups {
-    columns: 2;
-    column-gap: 12px;
-  }
-  .menu .groups > div {
-    margin-bottom: 16px;
-    break-inside: avoid;
-  }
-  .menu nav a {
+  .menu .groups .group-list a {
     min-height: 44px;
   }
   main {
@@ -802,13 +1006,6 @@ body:has(.site) {
       display: block;
       grid-area: side;
     }
-    aside .groups {
-      display: grid;
-      gap: 24px;
-    }
-    aside .groups a {
-      min-height: 32px;
-    }
     aside {
       padding: 0 0 32px !important;
       scrollbar-width: none;
@@ -859,7 +1056,11 @@ body:has(.site) {
     box-shadow: 0 1px 6px rgb(0 0 0 / 0.2) !important;
   }
   /* Only the colour changes: another weight would move the words. */
+  .on-page a[data-seen] {
+    color: var(--ink);
+  }
   .on-page a[aria-current] {
+    color: var(--mark);
     font-weight: inherit;
   }
   .on-page li a {
@@ -876,6 +1077,9 @@ body:has(.site) {
     *,
     *::before {
       transition: none !important;
+    }
+    .slab i {
+      display: none;
     }
   }
 }
@@ -901,5 +1105,14 @@ html[data-theme='dark'] .site .disc {
   }
   html:not([data-theme]) .site .disc {
     r: 5px;
+  }
+}
+@keyframes slab-lands {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+    opacity: 0;
   }
 }

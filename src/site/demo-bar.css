@@ -9,6 +9,9 @@
   border-radius: 50%;
   box-shadow: 0 0 0 1px light-dark(rgb(12 27 34 / 0.2), rgb(255 255 255 / 0.3));
 }
+.swatch-mix {
+  background: conic-gradient(from 20deg, #14586a, #8fc6cf, #fbe0c6, #e07a45, #b5402c, #2b0f1a, #14586a);
+}
 /* As large as the choice, until it is there. */
 .backdrops-room {
   width: 316px;

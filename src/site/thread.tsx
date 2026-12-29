@@ -7,7 +7,7 @@ import { GlassScene, useScene } from '@/components/neoteric/glass-scene'
 import { useTheme } from './theme'
 
 /** Where the reader is: 2.5 is halfway from the third section to the fourth. */
-export type Place = { at: number; moved?: () => void }
+export type Place = { at: number; /** What is on the screen, from and to. */ seen: [number, number]; moved?: () => void }
 
 const BEAD = 32
 const MIDDLE = 29
@@ -19,12 +19,12 @@ const TONES = {
 const OPTICS = { blur: 0, zoom: 1.35, saturate: 1.1, brightness: 1, contrast: 1, tintAlpha: 0.04, depth: 1.5, bezel: 0.42, dispersion: 0.12, gloss: 0.8 }
 
 /** What moves: the bead's place, its pace, and the time, which carries the ripple along. */
-type Motion = { place: number; pace: number; time: number }
+type Motion = { place: number; pace: number; time: number; seen: [number, number] }
 
 const middles = (list: HTMLElement | null) => [...(list?.children ?? [])].map((row) => (row as HTMLElement).offsetTop + (row as HTMLElement).offsetHeight / 2)
 const heightAt = (rows: number[], place: number) => {
   const i = Math.min(rows.length - 1, Math.max(0, Math.floor(place)))
-  return rows[i] + ((rows[i + 1] ?? rows[i]) - rows[i]) * (place - i)
+  return rows[i] + ((rows[i + 1] ?? rows[i] + 18) - rows[i]) * Math.min(1, place - i)
 }
 const acrossAt = (place: number) => MIDDLE + SWING * Math.cos(Math.PI * place)
 
@@ -50,7 +50,10 @@ function Bead({ list, place, motion }: { list: RefObject<HTMLElement | null>; pl
       motion.pace += ((place.at - motion.place) * 120 - motion.pace * 17) * dt
       motion.place += motion.pace * dt
       motion.time += dt
-      if (Math.abs(motion.pace) < 0.01 && Math.abs(place.at - motion.place) < 0.002) {
+      const ease = 1 - Math.exp(-dt * 18)
+      motion.seen = motion.seen.map((from, i) => from + (place.seen[i] - from) * ease) as [number, number]
+      const follows = motion.seen.every((v, i) => Math.abs(v - place.seen[i]) < 0.004)
+      if (follows && Math.abs(motion.pace) < 0.01 && Math.abs(place.at - motion.place) < 0.002) {
         motion.pace = 0
         motion.place = place.at
         frame = last = 0
@@ -60,10 +63,12 @@ function Bead({ list, place, motion }: { list: RefObject<HTMLElement | null>; pl
     place.moved = () => {
       if (still.matches) {
         motion.place = place.at
+        motion.seen = place.seen
         put()
       } else frame ||= requestAnimationFrame(step)
     }
     motion.place = place.at
+    motion.seen = place.seen
     put()
     const size = new ResizeObserver(put)
     if (list.current) size.observe(list.current)
@@ -79,7 +84,7 @@ function Bead({ list, place, motion }: { list: RefObject<HTMLElement | null>; pl
 /** A thread that winds past the sections, with a glass bead on it that magnifies it. */
 export default function Thread({ list, place }: { list: RefObject<HTMLElement | null>; place: Place }) {
   const theme = useTheme()
-  const motion = useRef<Motion>({ place: place.at, pace: 0, time: 0 }).current
+  const motion = useRef<Motion>({ place: place.at, pace: 0, time: 0, seen: place.seen }).current
   const paint = useMemo<Paint>(() => {
     const tones = TONES[theme]
     return (ctx, w, h) => {
@@ -98,27 +103,29 @@ export default function Thread({ list, place }: { list: RefObject<HTMLElement | 
         const ripple = sway * Math.sin(off * 0.1 - motion.time * 22) * Math.exp(-off / 70) * Math.min(1, off / 16)
         points.push([acrossAt(row + (y - rows[row]) / gap) + ripple, y])
       }
-      const trace = (until: number) => {
+      const trace = (from: number, to: number) => {
         ctx.beginPath()
-        for (const [x, y] of points) if (y <= until) ctx.lineTo(x, y)
+        for (const [x, y] of points) if (y >= from && y <= to) ctx.lineTo(x, y)
         ctx.stroke()
       }
       ctx.lineCap = ctx.lineJoin = 'round'
       ctx.lineWidth = 1.5
       ctx.strokeStyle = tones.rest
-      trace(h)
-      const lit = ctx.createLinearGradient(0, Math.min(rows[0], bead - 60), 0, bead)
+      trace(0, h)
+      // The bright part is what is on the screen.
+      const [from, to] = motion.seen.map((v) => heightAt(rows, v))
+      const lit = ctx.createLinearGradient(0, from, 0, Math.max(to, from + 1))
       lit.addColorStop(0, tones.from)
       lit.addColorStop(0.55, tones.mid)
       lit.addColorStop(1, tones.to)
       ctx.lineWidth = 3
       ctx.strokeStyle = lit
-      trace(bead)
+      trace(from, to)
       rows.forEach((y, i) => {
         // The bead stands in for the knot it is on.
         const near = Math.abs(y - bead)
         if (near < 5) return
-        const passed = y <= bead + 1
+        const passed = y >= from - 1 && y <= to + 1
         ctx.beginPath()
         ctx.arc(acrossAt(i), y, passed ? 4 : 3, 0, Math.PI * 2)
         ctx.fillStyle = passed ? lit : tones.dot

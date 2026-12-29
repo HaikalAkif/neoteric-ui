@@ -1,22 +1,35 @@
 # Neoteric UI
 
-Glass components for React that bend what is behind them. Real refraction in WebGL2, text that stays readable, and no dependencies beyond React.
+**Glass components for React that really bend what is behind them.** Drawn in WebGL2, readable on any backdrop, and with no dependencies beyond React.
 
-**[Website](https://neoteric-ui.haikalakif.com)** · **[Gallery](https://neoteric-ui.haikalakif.com/gallery)** · **[Docs](https://neoteric-ui.haikalakif.com/docs)** · **[For AI agents](https://neoteric-ui.haikalakif.com/docs/ai)** · **[Changelog](https://neoteric-ui.haikalakif.com/changelog)**
+[![Tests](https://github.com/HaikalAkif/neoteric-ui/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/HaikalAkif/neoteric-ui/actions/workflows/test.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-14586a)](LICENSE)
+[![React 19](https://img.shields.io/badge/react-19-14586a)](https://react.dev)
+[![72 components](https://img.shields.io/badge/components-72-b5402c)](https://neoteric-ui.haikalakif.com/gallery)
 
-[![A glass disc bending folds of silk behind the word Neoteric](public/og.jpg)](https://neoteric-ui.haikalakif.com)
+[![The gallery: a lens glides over a dock, the theme changes from dark to light, and a card grows into its page](.github/pictures/tour.webp)](https://neoteric-ui.haikalakif.com/gallery)
 
-> Version 0.9. The components work, but names and props can still change.
+**[Website](https://neoteric-ui.haikalakif.com)** · **[Gallery](https://neoteric-ui.haikalakif.com/gallery)** · **[Docs](https://neoteric-ui.haikalakif.com/docs)** · **[Lab](https://neoteric-ui.haikalakif.com/lab)** · **[Changelog](https://neoteric-ui.haikalakif.com/changelog)**
 
-## Install
+## Why this one
 
-In a project that uses shadcn, add a component by name. The files land in your project and are yours to change:
+- **Real refraction.** The glass is clear in the middle and bends the backdrop at its rim, with a lens that glides to what is selected. It is not a blur with a border.
+- **Text stays readable.** Each pane measures the colours behind it and adds just enough dark or light. It aims above 4.5:1.
+- **The code is yours.** You copy the source into your project. There is no package to wait for, and nothing to install beyond React.
+- **For everyone.** Every component works from the keyboard and respects the reduced motion setting. Without WebGL2 it falls back to CSS glass.
+- **Quiet.** Nothing is drawn while nothing moves.
+
+> Version 0.9. The components work and are tested in Chromium, Firefox and WebKit, but names and props can still change.
+
+## Start in two minutes
+
+You need React 19.
+
+**1. Add a component.** In a project that uses [shadcn](https://ui.shadcn.com), by name:
 
 ```sh
 npx shadcn@latest add HaikalAkif/neoteric-ui/glass-dock
 ```
-
-`pnpm dlx`, `yarn dlx` and `bunx --bun` work in place of `npx`.
 
 In any other React project, copy the whole set. It does not need Tailwind:
 
@@ -24,9 +37,7 @@ In any other React project, copy the whole set. It does not need Tailwind:
 npx degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric
 ```
 
-## Use
-
-A scene paints the backdrop, and every pane inside bends it:
+**2. Put it in a scene.** A scene paints the backdrop, and every pane inside bends it:
 
 ```tsx
 'use client'
@@ -51,13 +62,16 @@ export default function Page() {
 }
 ```
 
-A web page cannot read the pixels behind an element, so the glass bends the backdrop that its scene owns, not other page content.
+A web page cannot read the pixels behind an element, so the glass bends the backdrop that its scene owns, not other page content. [Scenes and stages](https://neoteric-ui.haikalakif.com/docs/scenes) shows pictures, video and moving backdrops.
 
-## The set
+**3. Make the glass your own.** Every preview in the [docs](https://neoteric-ui.haikalakif.com/docs/glass-dock) has a *Tune the glass* button: frost, tint, bend, colour and corners, with the code to copy.
 
-72 components, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
+## The components
 
-### Surfaces
+72 of them, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery).
+
+<details>
+<summary><b>Surfaces</b> (10)</summary>
 
 | Component | What it is |
 |---|---|
@@ -72,7 +86,10 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Stack](https://neoteric-ui.haikalakif.com/docs/glass-stack) | Cards in a pile that opens into a list, and closes again. |
 | [Glass Split](https://neoteric-ui.haikalakif.com/docs/glass-split) | Two panes that share their room, with a handle to move the border. |
 
-### Navigation
+</details>
+
+<details>
+<summary><b>Navigation</b> (9)</summary>
 
 | Component | What it is |
 |---|---|
@@ -86,7 +103,10 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Breadcrumbs](https://neoteric-ui.haikalakif.com/docs/glass-breadcrumbs) | The way back up from a page. |
 | [Glass Pagination](https://neoteric-ui.haikalakif.com/docs/glass-pagination) | Pages of a long list. The lens glides to the open one. |
 
-### Forms
+</details>
+
+<details>
+<summary><b>Forms</b> (27)</summary>
 
 | Component | What it is |
 |---|---|
@@ -118,7 +138,10 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Color](https://neoteric-ui.haikalakif.com/docs/glass-color) | A colour from an area, a line of hues, or its own code. |
 | [Glass Drop](https://neoteric-ui.haikalakif.com/docs/glass-drop) | A place to drop files on, or to press and choose them. |
 
-### Data
+</details>
+
+<details>
+<summary><b>Data</b> (11)</summary>
 
 | Component | What it is |
 |---|---|
@@ -134,7 +157,10 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Gauge](https://neoteric-ui.haikalakif.com/docs/glass-gauge) | Where a value stands on its scale. The lens is the end of the line. |
 | [Glass Usage](https://neoteric-ui.haikalakif.com/docs/glass-usage) | How much of a limit is used, and what for. |
 
-### Feedback
+</details>
+
+<details>
+<summary><b>Feedback</b> (5)</summary>
 
 | Component | What it is |
 |---|---|
@@ -144,7 +170,10 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Countdown](https://neoteric-ui.haikalakif.com/docs/glass-countdown) | The time that is left until something. Only the numbers that change move. |
 | [Glass Badge](https://neoteric-ui.haikalakif.com/docs/glass-badge) | A word or a number about the thing beside it. |
 
-### Showpieces
+</details>
+
+<details>
+<summary><b>Showpieces</b> (10)</summary>
 
 | Component | What it is |
 |---|---|
@@ -159,7 +188,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Notifications](https://neoteric-ui.haikalakif.com/docs/glass-notifications) | A pile that opens into a list. Drag one aside to dismiss it. |
 | [Glass Switcher](https://neoteric-ui.haikalakif.com/docs/glass-switcher) | The open apps in a row over the page. The lens moves along until one is taken. |
 
-They all share one [material](https://neoteric-ui.haikalakif.com/docs/material) with four knobs, support the keyboard and reduced motion, and fall back to CSS glass without WebGL2.
+</details>
 
 ## AI assistants
 
@@ -171,22 +200,33 @@ npx skills add HaikalAkif/neoteric-ui
 
 Or point an assistant at [llms.txt](https://neoteric-ui.haikalakif.com/llms.txt), or at [llms-full.txt](https://neoteric-ui.haikalakif.com/llms-full.txt) for all the docs in one file. Every docs page also has a Markdown copy at its own address plus `.md`.
 
-## Develop
+## Fork it and change it
 
 ```sh
+git clone https://github.com/HaikalAkif/neoteric-ui   # or your fork
+cd neoteric-ui
 pnpm install
 pnpm dev      # the site, with /lab for trying your own picture
 pnpm build    # checks the types and writes the site to dist/client
-pnpm test     # opens every component in three browsers
+pnpm test     # opens every component in three browsers, after a build
 ```
+
+You need Node 24 or newer and [pnpm](https://pnpm.io).
 
 | Folder | Holds |
 |---|---|
-| [src/components/neoteric](src/components/neoteric) | The components, and the engine that draws the glass |
+| [src/components/neoteric](src/components/neoteric) | The components. This is what people install. |
+| [src/components/neoteric/engine](src/components/neoteric/engine) | What draws the glass: shaders, springs and contrast |
 | [src/docs](src/docs) | Everything the docs say, and the demos they show |
+| [src/site](src/site), [src/home](src/home), [src/lab](src/lab) | The website |
+| [tests](tests) | The tests |
 | [skills](skills) | The skill for coding agents |
 
-Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to start, and how to add a component. [PLAN.md](PLAN.md) has the roadmap and the reasons behind the main decisions.
+## Join in
+
+- Something looks wrong on your device? [Open an issue](https://github.com/HaikalAkif/neoteric-ui/issues/new/choose).
+- Want to add or fix something? [CONTRIBUTING.md](CONTRIBUTING.md) says how, and [ROADMAP.md](ROADMAP.md) says what comes next.
+- Do you like it? A star helps other people find it.
 
 ## Licence and credits
 

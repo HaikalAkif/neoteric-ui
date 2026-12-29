@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
+import { sweep } from './morph'
+
 /** Runs before the first paint, so that a chosen theme never flashes. Without a choice the system decides. */
 export const READ_THEME = `try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}`
 
@@ -21,11 +23,7 @@ function set(theme: string) {
 /** A band of silk crosses the page: the old theme ahead of it, the new one behind. */
 export function switchTheme() {
   const theme = now() === 'dark' ? 'light' : 'dark'
-  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(theme)
-  const root = document.documentElement
-  root.dataset.sweep = theme
-  const sweep = document.startViewTransition(() => set(theme))
-  sweep.finished.finally(() => delete root.dataset.sweep)
+  sweep(theme, () => set(theme))
 }
 
 function listen(changed: () => void) {
