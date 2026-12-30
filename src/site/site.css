@@ -200,6 +200,9 @@ body:has(.site) {
   }
   .site-top {
     grid-area: top;
+    /* Its menu lies over the page. */
+    position: relative;
+    z-index: 7;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -257,11 +260,6 @@ body:has(.site) {
       display: none !important;
     }
   }
-  @media (max-width: 359px) {
-    .not-tiny {
-      display: none !important;
-    }
-  }
   .pill {
     flex: none;
     padding: 2px 8px;
@@ -283,8 +281,146 @@ body:has(.site) {
   }
   .site-top .brand {
     margin: 0 auto 0 -8px;
-    font-size: 18px;
-    font-weight: 700;
+  }
+  .brand .name {
+    height: 18px;
+  }
+  .brand:hover {
+    color: var(--mark);
+  }
+  /* One menu for everything there is to see. */
+  .explore {
+    position: relative;
+    z-index: 6;
+  }
+  .explore > button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .explore > button:hover,
+  .explore[data-open] > button {
+    color: var(--mark);
+  }
+  .explore > button svg {
+    transition: rotate 0.35s cubic-bezier(0.3, 1.6, 0.4, 1);
+  }
+  .explore[data-open] > button svg {
+    rotate: 180deg;
+  }
+  .explore-room {
+    position: absolute;
+    top: 100%;
+    right: -40px;
+    width: min(340px, 100vw - 2 * var(--page));
+    padding-top: 4px;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity 0.18s, translate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0.18s;
+  }
+  @media (min-width: 680px) {
+    .explore-room {
+      right: -72px;
+    }
+  }
+  /* The smallest phones have no room for the arrow and the whole width of the name. */
+  @media (max-width: 359px) {
+    .site-top .explore > button svg {
+      display: none;
+    }
+    .site-top .brand .name {
+      width: 100px;
+      height: auto;
+    }
+  }
+  .explore[data-open] .explore-room {
+    visibility: visible;
+    opacity: 1;
+    translate: 0;
+  }
+  .explore-room ul {
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--code);
+    box-shadow: 0 18px 48px rgb(0 0 0 / 0.18);
+    list-style: none;
+  }
+  .explore-room li a {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 12px;
+    height: auto;
+    padding: 10px;
+    border-radius: 14px;
+    line-height: 1.4;
+  }
+  .explore-room li a::after {
+    display: none;
+  }
+  .explore-room li a:is(:hover, [aria-current]) {
+    background: color-mix(in oklab, var(--cool) 10%, transparent);
+  }
+  .explore-room li a > svg {
+    grid-row: span 2;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--sheet);
+    color: var(--mark);
+  }
+  .explore-room small {
+    color: var(--soft);
+    font-size: 14px;
+    font-weight: 450;
+  }
+  /* The way here. */
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 0 4px;
+    padding: 0;
+    color: var(--soft);
+    font-size: 14px;
+    list-style: none;
+  }
+  .crumbs li {
+    display: flex;
+    align-items: center;
+  }
+  .crumbs li + li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin: 0 10px 0 8px;
+    border: solid currentColor;
+    border-width: 1.5px 1.5px 0 0;
+    rotate: 45deg;
+    opacity: 0.6;
+  }
+  .crumbs a {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--mark);
+    text-decoration: underline;
+  }
+  .crumbs [aria-current] {
+    color: var(--ink);
+    font-weight: 550;
   }
   nav h2 {
     margin: 0 0 8px;
@@ -905,9 +1041,6 @@ body:has(.site) {
     align-items: center;
     min-height: 44px;
     color: var(--ink);
-    font-size: 18px;
-    font-weight: 700;
-    text-decoration: none;
   }
   .site-foot nav {
     display: grid;
@@ -999,7 +1132,13 @@ body:has(.site) {
     .site-top {
       position: sticky;
       top: 0;
-      z-index: 3;
+    }
+    /* Paper from edge to edge. It is a layer of its own, so that the menu can hang out below. */
+    .site-top::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
       background: var(--paper);
       box-shadow: 0 0 0 100vmax var(--paper);
       clip-path: inset(0 -100vmax);

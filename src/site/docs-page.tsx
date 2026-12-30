@@ -152,6 +152,15 @@ export function DocsPage({ path }: { path: string }) {
     <>
       <main id="content">
         <Fragment key={`top ${path}`}>
+          {path !== '/docs' && path.startsWith('/docs') && (
+            <nav className="crumbs" aria-label="Breadcrumbs">
+              <ol>
+                <li><Link to="/docs" activeOptions={{ exact: true }}>Docs</Link></li>
+                {page.demo && <li><Link to="/gallery" hash={page.group.toLowerCase()}>{page.group}</Link></li>}
+                <li><span aria-current="page">{page.title}</span></li>
+              </ol>
+            </nav>
+          )}
           <h1>
             {page.heading ?? page.title}
             {page.badge && <small className="pill" data-kind={page.badge}>{page.badge}</small>}

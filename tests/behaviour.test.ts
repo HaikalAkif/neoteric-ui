@@ -670,6 +670,18 @@ test('a press beside the text puts the cursor into the field', async ({ page }) 
   await expect(field.locator('input')).toBeFocused()
 })
 
+test('a long way of breadcrumbs folds, and comes out by the keyboard', async ({ page }) => {
+  await open(page, 'breadcrumbs')
+  const way = page.getByRole('navigation', { name: 'Breadcrumbs' })
+  await expect(way.getByRole('listitem')).toHaveText(['Library', '', 'Kedah', 'Langkawi'])
+  await way.getByRole('button', { name: 'Show 2 more' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(way.getByRole('listitem')).toHaveCount(5)
+  await expect(way.getByRole('button', { name: 'Trips' })).toBeFocused()
+  await way.getByRole('button', { name: 'Malaysia' }).click()
+  await expect(way.locator('[aria-current=page]')).toHaveText('Malaysia')
+})
+
 test('pagination says on a phone that pages are left out', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 })
   await open(page, 'pagination')

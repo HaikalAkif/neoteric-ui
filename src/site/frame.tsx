@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 
 import { RELEASED, REPO } from '../docs/content'
+import { Brand } from './brand'
+import { Explore } from './explore'
 import { switchTheme } from './theme'
 
 export const ThemeButton = () => (
@@ -19,9 +21,7 @@ export const ThemeButton = () => (
 export const Foot = () => (
   <footer className="site-foot">
     <div>
-      <a className="brand" href="/">
-        Neoteric UI
-      </a>
+      <Brand />
       <p>Glass for React that bends what is behind it.</p>
     </div>
     <nav aria-label="Footer">
@@ -69,15 +69,11 @@ export const Foot = () => (
 export const Top = ({ on }: { on?: 'gallery' }) => (
   <header className="site-top">
     {/* Plain links: the landing page and the lab bring their own styles. */}
-    <a className="brand" href="/">
-      Neoteric UI
-    </a>
-    <Link className={on ? undefined : 'wide'} to="/docs">Docs</Link>
-    <Link className={on ? 'wide' : undefined} to="/gallery">Gallery</Link>
-    <a className="wide" href="/showcase">Showcase</a>
+    <Brand />
+    <Link to="/docs">Docs</Link>
+    <Explore on={on} />
     <Link className="wide" to="/changelog">Changelog</Link>
-    <a className="wide" href="/lab">Lab</a>
-    {RELEASED && <a className="not-tiny" href={REPO}>GitHub</a>}
+    {RELEASED && <a className="wide" href={REPO}>GitHub</a>}
     <ThemeButton />
   </header>
 )

@@ -969,9 +969,10 @@ Do not write your own glass shader, and do not edit the files in components/neot
   {
     path: '/docs/glass-breadcrumbs',
     title: 'Glass Breadcrumbs',
-    summary: 'The way back up from a page.',
-    about: 'Glass breadcrumbs for React with links or buttons, the current page marked for screen readers, and scrolling when space is short. Live preview, code and props.',
+    summary: 'The way back up from a page. A lens follows the pointer, and a long way folds in the middle.',
+    about: 'Glass breadcrumbs for React that fold long paths in the middle, with icons, links or buttons, and the current page marked for screen readers. Live preview, code and props.',
     group: 'Navigation',
+    badge: 'Updated',
     demo: 'glass-breadcrumbs',
     item: 'glass-breadcrumbs',
     sections: [
@@ -981,14 +982,15 @@ Do not write your own glass shader, and do not edit the files in components/neot
         body: [
           {
             props: [
-              ['items', 'GlassCrumb[]', 'Each has a `label` with an `href` or an `onPress`. The last one is the page itself. Required.'],
+              ['items', 'GlassCrumb[]', 'Each has a `label` with an `href` or an `onPress`, and may have an `icon`. The last one is the page itself. Required.'],
+              ['max', 'number', 'With more levels than this, those in the middle fold into one button that brings them out. All of them show by default.'],
               ['label', 'string', 'Names it for screen readers. `Breadcrumbs` by default.'],
             ],
           },
           PANE_PROPS,
         ],
       },
-      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the levels.'], ['Enter', 'Goes to one.']] }] },
+      { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the levels.'], ['Enter', 'Goes to one, or brings out those that are folded.']] }] },
       { title: 'Fallback', body: [FALLBACK] },
     ],
   },
@@ -3424,9 +3426,12 @@ return (
               ['New', 'To show: [Coverflow](/docs/glass-coverflow), [Tilt](/docs/glass-tilt), [Ticket](/docs/glass-ticket), [Avatars](/docs/glass-avatars), [Steps](/docs/glass-steps), [Checklist](/docs/glass-checklist) and [Skeleton](/docs/glass-skeleton).'],
               ['New', 'The border of [Glass Split](/docs/glass-split) has weight: flick it and it goes on, pull it past its limits and it gives way and springs back. `onChange` tells you the new share.'],
               ['New', '[Glass Button](/docs/glass-button) has a `tone`: `strong` for the main action, `danger` for what cannot be undone. [Glass Form](/docs/glass-form) uses it.'],
+              ['New', '[Breadcrumbs](/docs/glass-breadcrumbs) fold a long way in the middle with `max`, may have icons, and a lens follows the pointer.'],
               ['New', '[Coverflow](/docs/glass-coverflow) takes a `size`, for larger covers.'],
               ['New', 'Pinch the [loupe](/docs/glass-loupe), or press it twice, to see things larger.'],
               ['New', 'A [privacy policy](/privacy) and [terms](/terms).'],
+              ['Improved', 'The [gallery](/gallery) opens with a wall of working components over one landscape, from edge to edge.'],
+              ['Improved', 'Gallery, showcase and lab are together under *Explore* in the header, also on a phone.'],
               ['Improved', 'A [switch](/docs/glass-switch) that is on is filled, so on and off differ at a glance.'],
               ['Improved', 'The cards of a [wallet](/docs/glass-wallet) keep their colours in the light theme, with words that suit each colour.'],
               ['Improved', 'A [combobox](/docs/glass-combobox) shows that it opens, ticks the chosen option, and can say what is wrong with `error`.'],

@@ -1,4 +1,4 @@
-// Makes public/llms.txt, sitemap.xml, robots.txt and a Markdown copy of each docs page from src/docs/content.ts.
+// Makes public/llms.txt, sitemap.xml, robots.txt, a Markdown copy of each docs page, and the lists in the README and the skill, from src/docs/content.ts.
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
@@ -35,6 +35,18 @@ for (const page of pages) {
 const group = (name: Page['group']) => [`## ${name}`, pages.filter((p) => p.group === name).map((p) => `- [${p.title}](${SITE}${file(p)}): ${p.summary}`).join('\n')]
 writeFileSync('public/llms.txt', ['# Neoteric UI', `> Glass surfaces for React that bend a backdrop they are given. ${RELEASED ? `Source: ${REPO}` : 'In development, not released yet.'}`, ...GROUPS.flatMap(group)].join('\n\n') + '\n')
 writeFileSync('public/llms-full.txt', pages.map(markdown).join('\n---\n\n'))
+
+/** The lists of components in files that people write otherwise. */
+function list(path: string, table: (name: Page['group'], all: Page[]) => string) {
+  const [from, to] = ['<!-- components: written by pnpm build -->', '<!-- /components -->']
+  const text = readFileSync(path, 'utf8')
+  if (!text.includes(from) || !text.includes(to)) throw new Error(`${path} has lost the place for its list of components`)
+  const tables = GROUPS.map((name) => [name, pages.filter((p) => p.group === name && p.item)] as const).filter(([, all]) => all.length)
+  writeFileSync(path, text.slice(0, text.indexOf(from) + from.length) + '\n' + tables.map(([name, all]) => table(name, all)).join('\n\n') + '\n' + text.slice(text.indexOf(to)))
+}
+const rows = (all: Page[], first: (page: Page) => string) => all.map((p) => `| ${first(p)} | ${cell(p.summary)} |`).join('\n')
+list('README.md', (name, all) => `<details>\n<summary><b>${name}</b> (${all.length})</summary>\n\n| Component | What it is |\n|---|---|\n${rows(all, (p) => `[${p.title}](${SITE}${p.path})`)}\n\n</details>`)
+list('skills/neoteric-ui/SKILL.md', (name, all) => `**${name}**\n\n| Item | What it is |\n|---|---|\n${rows(all, (p) => `\`${p.item}\``)}`)
 
 /** The day its files last changed, from git. Nothing is better than a wrong date, so without git there is none. */
 function changed(...files: string[]) {

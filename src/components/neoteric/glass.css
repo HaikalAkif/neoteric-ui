@@ -1193,7 +1193,7 @@
 .glass-crumbs {
   display: inline-block;
   max-width: 100%;
-  padding: 0 8px;
+  padding: 4px;
 }
 .glass-crumbs ol {
   display: flex;
@@ -1207,14 +1207,41 @@
 .glass-crumbs li {
   display: flex;
   flex: none;
+  align-items: center;
+}
+.glass-crumbs li + li::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 5px 0 1px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
+  opacity: 0.6;
+}
+.glass-crumbs li[data-new] {
+  animation: glass-crumb-in 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes glass-crumb-in {
+  from {
+    opacity: 0;
+    translate: -14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-crumbs li[data-new] {
+    animation: none;
+  }
 }
 .glass-crumbs :is(a, button, span) {
   display: flex;
   align-items: center;
+  gap: 7px;
   height: 44px;
-  padding: 0 8px;
+  padding: 0 10px;
   border: 0;
-  border-radius: calc(8px * var(--glass-corners, 1));
+  border-radius: calc(12px * var(--glass-corners, 1));
   background: none;
   color: inherit;
   font: inherit;
@@ -1227,10 +1254,6 @@
 }
 .glass-crumbs :is(a, button) {
   cursor: pointer;
-}
-.glass-crumbs :is(a, button):hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .glass-crumbs :is(a, button):focus-visible {
   outline: 2px solid var(--glass-ink);

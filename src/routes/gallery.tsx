@@ -18,7 +18,7 @@ import { GroupIcon } from '../site/nav'
 import { crumbs, seo } from '../site/seo'
 import { READ_THEME, useTheme } from '../site/theme'
 
-const BackdropsForAll = lazy(() => import('../site/demo-bar').then((all) => ({ default: all.BackdropsForAll })))
+const LiveWall = lazy(() => import('../site/live-wall'))
 
 const shown = pages.filter((page) => page.demo)
 /** In place of a component whose file does not arrive, so that the others still show. */
@@ -238,17 +238,19 @@ function Gallery() {
       </div>
       <main ref={wall} id="wall" tabIndex={-1}>
         <header className="wall-head">
-          <div>
-            <h1>Gallery</h1>
-            <p>All {shown.length} components, live. Press, drag and type in them, then open one to see its code.</p>
-          </div>
-          <div className="wall-backdrops-room">
-            <ClientOnly>
-              <Suspense>
-                <BackdropsForAll value={backdrop} onChange={(name) => sweep(theme, () => setBackdrop(name))} />
-              </Suspense>
-            </ClientOnly>
-          </div>
+          <h1>Gallery</h1>
+          <p>Real components over one landscape. Press, drag and type in them.</p>
+        </header>
+        <div className="live">
+          <ClientOnly>
+            <Suspense>
+              <LiveWall backdrop={backdrop} onBackdrop={(name) => sweep(theme, () => setBackdrop(name))} />
+            </Suspense>
+          </ClientOnly>
+        </div>
+        <header className="wall-head" id="all">
+          <h2>All {shown.length}</h2>
+          <p>Find one, copy its install, or open it to see its code.</p>
         </header>
         <div className="wall-bar">
           <form role="search" onSubmit={(e) => e.preventDefault()}>

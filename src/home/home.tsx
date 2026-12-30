@@ -9,6 +9,7 @@ import { GlassStage } from '../components/neoteric/glass-stage'
 import { GlassSwitch } from '../components/neoteric/glass-switch'
 import { GlassWindow } from '../components/neoteric/glass-window'
 import { RELEASED, REPO } from '../docs/content'
+import { Name } from '../site/brand'
 import './home.css'
 import { Room } from './room'
 import { isDay, nameOf } from './silk'
@@ -170,7 +171,9 @@ export default function Home() {
           Neoteric<span className="unseen"> UI: liquid glass components for React</span>
         </h1>
         <GlassPane {...glass} radius={20} className="about" present={!searching} data-away={searching ? '' : undefined}>
-          <strong>Neoteric UI</strong>
+          <strong role="img" aria-label="Neoteric UI">
+            <Name />
+          </strong>
           <a href="/docs">Get started</a>
           <p>
             Glass components for React. <a href="/showcase">Showcase</a>

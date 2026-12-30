@@ -17,6 +17,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 
 ## Which one
 
+<!-- components: written by pnpm build -->
 **Surfaces**
 
 | Item | What it is |
@@ -32,7 +33,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | `glass-expand` | A card that grows into a window of its own, and goes back to its place. |
 | `glass-stack` | Cards in a pile that opens into a list, and closes again. |
 | `glass-swipe` | A row to pull aside for what can be done with it. Pull it all the way, and the outermost action runs. |
-| `glass-split` | Two panes that share their room, with a handle to move the border. |
+| `glass-split` | Two panes that share their room. The border between them can be dragged and flicked, and gives way at its limits. |
 
 **Navigation**
 
@@ -48,7 +49,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | `glass-user-menu` | Who is signed in, and what they can do. |
 | `glass-command` | A command palette. Type to find an action, Enter to run it. |
 | `glass-search` | A round button that opens into a search field, and closes when it is left empty. |
-| `glass-breadcrumbs` | The way back up from a page. |
+| `glass-breadcrumbs` | The way back up from a page. A lens follows the pointer, and a long way folds in the middle. |
 | `glass-pagination` | Pages of a long list. The lens glides to the open one. |
 | `glass-bloom` | One round button whose actions bud off around it. Press and choose, or hold, slide to one and let go. |
 | `glass-steps` | Where someone is on the way through a few steps. The line fills, and the lens rests on the open one. |
@@ -146,6 +147,7 @@ Glass components for React that bend a backdrop with WebGL2. They are installed 
 | `glass-tilt` | A card that leans towards the pointer while colours run over its foil, and turns over. |
 | `glass-ticket` | A ticket whose stub tears off along its holes, one after the other. Let go too early, and it settles back. |
 | `glass-coverflow` | Pictures standing one behind the other. Throw them along, and the one in front turns to you and says its name. |
+<!-- /components -->
 
 ## Rules
 

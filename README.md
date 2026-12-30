@@ -7,7 +7,7 @@
 [![React 19](https://img.shields.io/badge/react-19-14586a)](https://react.dev)
 [![100 components](https://img.shields.io/badge/components-100-b5402c)](https://neoteric-ui.haikalakif.com/gallery)
 
-[![The gallery: a lens glides over a dock, the theme changes from dark to light, and a card grows into its page](.github/pictures/tour.webp)](https://neoteric-ui.haikalakif.com/gallery)
+[![The gallery: glass components drift over one landscape, which changes from dunes to silk and from dark to light](.github/pictures/tour.webp)](https://neoteric-ui.haikalakif.com/gallery)
 
 **[Website](https://neoteric-ui.haikalakif.com)** · **[Gallery](https://neoteric-ui.haikalakif.com/gallery)** · **[Showcase](https://neoteric-ui.haikalakif.com/showcase)** · **[Get started](https://neoteric-ui.haikalakif.com/docs)** · **[Lab](https://neoteric-ui.haikalakif.com/lab)** · **[Changelog](https://neoteric-ui.haikalakif.com/changelog)**
 
@@ -68,10 +68,13 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 
 ## The components
 
-100 of them, all live in the [gallery](https://neoteric-ui.haikalakif.com/gallery), and all at work in one website in the [showcase](https://neoteric-ui.haikalakif.com/showcase).
+All live in the [gallery](https://neoteric-ui.haikalakif.com/gallery), and all at work in one website: the [showcase](https://neoteric-ui.haikalakif.com/showcase), a museum with 26 real paintings, tickets and a staff desk.
 
+[![The showcase: a painting fills the page, with a header, a tape of hours and buttons of glass over it](.github/pictures/showcase.webp)](https://neoteric-ui.haikalakif.com/showcase)
+
+<!-- components: written by pnpm build -->
 <details>
-<summary><b>Surfaces</b> (10)</summary>
+<summary><b>Surfaces</b> (12)</summary>
 
 | Component | What it is |
 |---|---|
@@ -91,7 +94,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 </details>
 
 <details>
-<summary><b>Navigation</b> (9)</summary>
+<summary><b>Navigation</b> (14)</summary>
 
 | Component | What it is |
 |---|---|
@@ -105,7 +108,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass User Menu](https://neoteric-ui.haikalakif.com/docs/glass-user-menu) | Who is signed in, and what they can do. |
 | [Glass Command](https://neoteric-ui.haikalakif.com/docs/glass-command) | A command palette. Type to find an action, Enter to run it. |
 | [Glass Search](https://neoteric-ui.haikalakif.com/docs/glass-search) | A round button that opens into a search field, and closes when it is left empty. |
-| [Glass Breadcrumbs](https://neoteric-ui.haikalakif.com/docs/glass-breadcrumbs) | The way back up from a page. |
+| [Glass Breadcrumbs](https://neoteric-ui.haikalakif.com/docs/glass-breadcrumbs) | The way back up from a page. A lens follows the pointer, and a long way folds in the middle. |
 | [Glass Pagination](https://neoteric-ui.haikalakif.com/docs/glass-pagination) | Pages of a long list. The lens glides to the open one. |
 | [Glass Bloom](https://neoteric-ui.haikalakif.com/docs/glass-bloom) | One round button whose actions bud off around it. Press and choose, or hold, slide to one and let go. |
 | [Glass Steps](https://neoteric-ui.haikalakif.com/docs/glass-steps) | Where someone is on the way through a few steps. The line fills, and the lens rests on the open one. |
@@ -113,7 +116,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 </details>
 
 <details>
-<summary><b>Forms</b> (27)</summary>
+<summary><b>Forms</b> (37)</summary>
 
 | Component | What it is |
 |---|---|
@@ -128,7 +131,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Textarea](https://neoteric-ui.haikalakif.com/docs/glass-textarea) | Several lines of text. It grows with what is written. |
 | [Glass Money](https://neoteric-ui.haikalakif.com/docs/glass-money) | An amount of money. It is grouped while it is typed, and the cursor stays where it was. |
 | [Glass Password](https://neoteric-ui.haikalakif.com/docs/glass-password) | A password that can be looked at, with its rules ticked off while it is typed. |
-| [Glass Code](https://neoteric-ui.haikalakif.com/docs/glass-code) | A code from a message, one character to a cell. The lens is the cursor. |
+| [Glass Code](https://neoteric-ui.haikalakif.com/docs/glass-code) | A code from a message, one sign to a cell. The lens is the cursor. |
 | [Glass Tags](https://neoteric-ui.haikalakif.com/docs/glass-tags) | Words to add one by one. Enter or a comma adds one, and Backspace takes the last away. |
 | [Glass Select](https://neoteric-ui.haikalakif.com/docs/glass-select) | One choice from a list. The lens marks the option that Enter would take. |
 | [Glass Picks](https://neoteric-ui.haikalakif.com/docs/glass-picks) | Several choices from a list. It stays open while they are ticked, and the field says what was taken. |
@@ -158,7 +161,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 </details>
 
 <details>
-<summary><b>Data</b> (11)</summary>
+<summary><b>Data</b> (16)</summary>
 
 | Component | What it is |
 |---|---|
@@ -182,7 +185,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 </details>
 
 <details>
-<summary><b>Feedback</b> (5)</summary>
+<summary><b>Feedback</b> (8)</summary>
 
 | Component | What it is |
 |---|---|
@@ -198,7 +201,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 </details>
 
 <details>
-<summary><b>Showpieces</b> (10)</summary>
+<summary><b>Showpieces</b> (13)</summary>
 
 | Component | What it is |
 |---|---|
@@ -217,6 +220,7 @@ A web page cannot read the pixels behind an element, so the glass bends the back
 | [Glass Coverflow](https://neoteric-ui.haikalakif.com/docs/glass-coverflow) | Pictures standing one behind the other. Throw them along, and the one in front turns to you and says its name. |
 
 </details>
+<!-- /components -->
 
 ## AI assistants
 

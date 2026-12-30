@@ -76,9 +76,10 @@ body:has(.home, .home-words) {
   opacity: 0;
 }
 .home .about strong {
-  font-size: 17px;
-  font-weight: 700;
-  white-space: nowrap;
+  display: flex;
+}
+.home .about .name {
+  height: 17px;
 }
 .home .about p {
   margin: 0;

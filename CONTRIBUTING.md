@@ -33,7 +33,7 @@ pnpm dev
 2. Write an example in `src/docs/demos/glass-thing.tsx`.
 3. Add a page in `src/docs/content.ts`, a name in `src/docs/known.ts`, and a line in the changelog.
 4. Add it to `registry.json`, with every file and component that it imports.
-5. Add it to the lists in `README.md` and `skills/neoteric-ui/SKILL.md`.
+5. Run `pnpm build`. It writes the lists in `README.md` and in the skill, and you commit what it changes.
 
 A component should:
 

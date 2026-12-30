@@ -124,6 +124,66 @@ test('the gallery finds, jumps to a kind and opens a page', async ({ page }) => 
   expect(await page.evaluate(() => scrollY)).toBe(0)
 })
 
+test('“Explore” opens with a pointer, a finger and the keyboard', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/docs/glass-dock')
+    await expect(page.locator('.demo iframe')).toBeVisible()
+    const button = page.getByRole('banner').getByRole('button', { name: 'Explore' })
+    const links = page.locator('#explore a')
+    await expect(links.first()).toBeHidden()
+
+    await button.focus()
+    await page.keyboard.press('Enter')
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    for (const name of ['Gallery', 'Showcase', 'Lab']) await expect(links.filter({ hasText: name })).toBeInViewport({ ratio: 1 })
+    await links.first().focus()
+    await page.keyboard.press('Escape')
+    await expect(links.first()).toBeHidden()
+    await expect(button).toBeFocused()
+
+    // A mouse opens it on the way to the press, which must not close it again.
+    await button.hover()
+    await expect(links.first()).toBeVisible()
+    await button.click()
+    await expect(links.first()).toBeVisible()
+    await links.first().click()
+    await expect(page).toHaveURL(/\/gallery$/)
+    await page.mouse.move(5, 700)
+    await expect(links.first()).toBeHidden()
+  }
+})
+
+test('the breadcrumbs of a page lead to its kind in the gallery', async ({ page }) => {
+  await page.goto('/docs/glass-dock')
+  const crumbs = page.getByRole('navigation', { name: 'Breadcrumbs' })
+  await expect(crumbs.locator('[aria-current=page]')).toHaveText('Glass Dock')
+  await expect(crumbs.getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs')
+  await crumbs.getByRole('link', { name: 'Navigation' }).click()
+  await expect(page).toHaveURL(/\/gallery#/)
+  await expect(page.getByRole('heading', { name: 'Navigation' })).toBeInViewport({ timeout: 15_000 })
+})
+
+test('the wall of the gallery drifts, works and leads to the docs', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/gallery')
+  await expect(page.locator('.live-piece[data-piece=controls] .glass-pane').first()).toBeVisible()
+  const at = () => page.locator('.live-band').evaluateAll((all) => all.map((e) => e.scrollLeft))
+  const was = await at()
+  await page.evaluate(() => scrollTo({ top: 300, behavior: 'instant' }))
+  await expect.poll(async () => (await at())[0] - was[0]).toBeGreaterThan(50)
+  await expect.poll(async () => was[1] - (await at())[1]).toBeGreaterThan(50)
+
+  const wifi = page.locator('[data-piece=controls]').getByRole('switch').first()
+  const on = await wifi.getAttribute('aria-checked')
+  await wifi.click()
+  await expect(wifi).not.toHaveAttribute('aria-checked', on!)
+  await page.locator('[data-piece=controls] .live-name').click()
+  await expect(page).toHaveURL(/\/docs\/glass-controls$/)
+  await expect(page.locator('.demo iframe')).toBeVisible()
+  await shows(page, 'glass-controls')
+})
+
 test('the groups of the sidebar open and close', async ({ page }) => {
   await page.goto('/docs/glass-dock')
   const group = page.locator('aside .group', { hasText: 'Feedback' })
@@ -182,7 +242,7 @@ for (const theme of ['light', 'dark'] as const)
       await page.waitForLoadState('load')
       await expect(page.locator(path === '/gallery' ? '.wall-backdrops' : '.demo-foot .backdrops')).toBeVisible()
       // The live components have checks of their own.
-      const { violations } = await new AxeBuilder({ page }).exclude('.card-stage').exclude('.demo-stage').exclude('.own').analyze()
+      const { violations } = await new AxeBuilder({ page }).exclude('.card-stage').exclude('.live-part').exclude('.demo-stage').exclude('.own').analyze()
       expect(violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([])
     }
   })
@@ -203,7 +263,12 @@ for (const width of [320, 375, 768, 1440])
     for (const path of ['/', '/docs/glass-dock', '/docs/glass-table', '/changelog', '/gallery', '/lab']) {
       await page.goto(path)
       // A page that is left while its last parts arrive reports them as errors.
-      for (const part of path === '/' || path === '/lab' ? ['.glass-pane'] : path === '/gallery' ? ['.wall-backdrops', '.card .glass-pane'] : ['.thread', '.own .glass-pane']) await page.locator(part).first().waitFor({ state: 'attached' })
+      for (const part of path === '/' || path === '/lab' ? ['.glass-pane'] : path === '/gallery' ? ['.wall-backdrops', '.live-part .glass-pane'] : ['.thread', '.own .glass-pane']) await page.locator(part).first().waitFor({ state: 'attached' })
+      if (path === '/gallery') {
+        // The cards start when they come near.
+        await page.locator('.card').first().scrollIntoViewIfNeeded()
+        await page.locator('.card .glass-pane').first().waitFor({ state: 'attached' })
+      }
       if (path === '/docs/glass-dock') {
         await page.getByRole('button', { name: 'Tune the glass' }).click()
         await expect(page.locator('.demo-knobs')).toBeVisible()
