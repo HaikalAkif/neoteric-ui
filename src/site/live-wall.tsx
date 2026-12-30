@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { lazy, Suspense, useEffect, useRef, type CSSProperties, type MouseEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
@@ -35,6 +35,9 @@ const BANDS: [number, string[]][][] = [
     [380, ['usage', 'rating']],
   ],
 ]
+/** The stack that stands in the middle of each band at first. */
+const MIDDLE = [2, 5]
+const MOST = Math.max(...BANDS.flatMap((stacks, i) => stacks.map((_, at) => Math.abs(at - MIDDLE[i]))))
 const Lost = () => null
 const parts = Object.fromEntries(BANDS.flat().flatMap(([, names]) => names.map((name) => [name, lazy(() => demos[`glass-${name}`]().catch(() => ({ default: Lost })))])))
 const titleOf = (name: string) => pages.find((page) => page.demo === `glass-${name}`)!.title
@@ -69,6 +72,13 @@ function Piece({ name }: { name: string }) {
 export default function LiveWall({ backdrop, onBackdrop }: { backdrop: Backdrop | 'mix'; onBackdrop: (name: Backdrop | 'mix') => void }) {
   const theme = useTheme()
   const room = useRef<HTMLDivElement>(null)
+  // All of them at once would hold up the page. They start from the middle outwards, with a pause in which the page can answer.
+  const [reach, setReach] = useState(0)
+  useEffect(() => {
+    if (reach >= MOST) return
+    const next = setTimeout(() => setReach(reach + 1), 120)
+    return () => clearTimeout(next)
+  }, [reach])
   useEffect(() => {
     const bands = [...room.current!.querySelectorAll<HTMLElement>('.live-band')].map((el, i) => ({ el, way: i % 2 ? -1 : 1, at: 0, set: 0 }))
     const put = (band: (typeof bands)[number], at: number) => {
@@ -79,7 +89,7 @@ export default function LiveWall({ backdrop, onBackdrop }: { backdrop: Backdrop 
     }
     // One whole stack stands in the middle, and both ends go on past the screen.
     for (const band of bands) {
-      const one = band.el.children[band.way > 0 ? 2 : 5] as HTMLElement
+      const one = band.el.children[MIDDLE[bands.indexOf(band)]] as HTMLElement
       put(band, one.offsetLeft + one.offsetWidth / 2 - band.el.clientWidth / 2)
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -108,11 +118,9 @@ export default function LiveWall({ backdrop, onBackdrop }: { backdrop: Backdrop 
       <div ref={room} className="live-bands">
         {BANDS.map((stacks, i) => (
           <div key={i} className="live-band">
-            {stacks.map(([width, names]) => (
+            {stacks.map(([width, names], at) => (
               <div key={names[0]} className="live-stack" style={{ '--w': `${width}px` } as CSSProperties}>
-                {names.map((name) => (
-                  <Piece key={name} name={name} />
-                ))}
+                {Math.abs(at - MIDDLE[i]) <= reach && names.map((name) => <Piece key={name} name={name} />)}
               </div>
             ))}
           </div>

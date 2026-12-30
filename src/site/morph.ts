@@ -17,13 +17,15 @@ export function morph(from: Element | null | undefined, go: () => Promise<unknow
   const card = from as HTMLElement
   card.style.viewTransitionName = 'part'
   root.dataset.morph = ''
-  document
-    .startViewTransition(async () => {
-      await go()
-      card.style.viewTransitionName = ''
-    })
-    .finished.finally(() => {
-      card.style.viewTransitionName = ''
-      delete root.dataset.morph
-    })
+  const move = document.startViewTransition(async () => {
+    await go()
+    card.style.viewTransitionName = ''
+  })
+  const done = () => {
+    card.style.viewTransitionName = ''
+    delete root.dataset.morph
+  }
+  // When the page takes too long, the browser gives up the movement. The page still comes.
+  move.ready.catch(() => {})
+  move.finished.then(done, done)
 }

@@ -372,6 +372,9 @@ body:has(.site) {
   }
   .explore-room li a > svg {
     grid-row: span 2;
+    /* Safari gives it the whole width otherwise. */
+    width: 44px;
+    height: 44px;
     padding: 10px;
     border-radius: 12px;
     background: var(--sheet);
@@ -396,6 +399,8 @@ body:has(.site) {
   .crumbs li {
     display: flex;
     align-items: center;
+    min-height: 32px;
+    margin: 0 !important;
   }
   .crumbs li + li::before {
     content: '';
