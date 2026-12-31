@@ -218,6 +218,7 @@ export const pages: Page[] = [
               ['onStage', '(stage: Stage) => void', 'Called when the stage is ready. Return a function to clean up.'],
             ],
           },
+          'Without WebGL2 a stage paints nothing, so give it a CSS `background` as well.',
           'Panes on a stage must not overlap: the text of the lower one would show through. In a scene they may.',
           ...(RELEASED ? [`For a larger one, see the [silk of the landing page](${REPO}/blob/main/src/home/silk.ts).`] : []),
         ],

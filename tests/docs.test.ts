@@ -14,12 +14,29 @@ for (const path of START)
     for (const stage of await page.locator('.show-stage').all()) {
       await stage.scrollIntoViewIfNeeded()
       await expect(stage.locator('.glass-pane')).toBeVisible()
-      await expect(stage.locator('canvas').first()).toBeVisible()
+      // Some browsers have no WebGL2, such as Firefox on GitHub's machines. A stage then needs a background of its own.
+      const backdrop = async () => (await stage.locator('.glass-scene-canvas').count()) > 0 || (await stage.locator('.glass-scene').evaluate((e) => getComputedStyle(e).backgroundImage)) !== 'none'
+      await expect.poll(backdrop).toBe(true)
     }
     const { violations } = await new AxeBuilder({ page }).include('main').exclude('.show-stage').analyze()
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 160)).join(' | ')}`)).toEqual([])
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   })
+
+test('without WebGL2 the examples still have a backdrop and glass', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+      return kind === 'webgl2' ? null : (real as (...all: unknown[]) => unknown).call(this, kind, ...rest)
+    } as typeof real
+  })
+  await page.goto('/docs/scenes')
+  const [picture, stage] = [page.locator('.show-stage').nth(0), page.locator('.show-stage').nth(1)]
+  await expect(picture.locator('.glass-scene-canvas')).toBeVisible()
+  await expect(stage.locator('.glass-pane')).toBeVisible()
+  await expect(stage.locator('.glass-scene-canvas')).toHaveCount(0)
+  await expect(stage.locator('.glass-scene')).toHaveCSS('background-image', /linear-gradient/)
+})
 
 test('the knobs change the glass that they are on', async ({ page }) => {
   await page.goto('/docs/material')

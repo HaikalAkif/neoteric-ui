@@ -30,7 +30,13 @@ export default function Page() {
       backdrop={tide}
       // Holds still for people who asked for less motion.
       onStage={(stage) => void (stage.playing = !stage.reduced)}
-      style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}
+      style={{
+        minHeight: '100vh',
+        display: 'grid',
+        placeItems: 'center',
+        // Seen only where there is no WebGL2.
+        background: 'linear-gradient(120deg, #0a3345, #db6b40)',
+      }}
     >
       <GlassPane style={{ padding: '32px 40px' }}>High tide</GlassPane>
     </GlassStage>
