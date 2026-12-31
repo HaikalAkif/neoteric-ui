@@ -255,15 +255,15 @@ test('the theme reaches the preview', async ({ page }) => {
   await expect.poll(theme).not.toBe(was)
 })
 
-test('the drop of the theme switch leaves nothing behind, also when it is pressed again too soon', async ({ page }) => {
+test('the theme switch leaves nothing behind, also when it is pressed again too soon', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/docs')
   const root = page.locator('html')
   const button = page.getByRole('button', { name: 'Switch between light and dark' })
   const over = async (theme: string) => {
     await expect(root).toHaveAttribute('data-theme', theme)
-    await expect(root).not.toHaveAttribute('data-drop')
-    await expect(page.locator('.theme-drop')).toHaveCount(0)
+    await expect(root).not.toHaveAttribute('data-light')
+    await expect(page.locator('.low-sun')).toHaveCount(0)
   }
   await button.click()
   await over('light')
@@ -281,7 +281,23 @@ test('the drop of the theme switch leaves nothing behind, also when it is presse
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await button.click()
   await expect(root).toHaveAttribute('data-theme', 'light')
-  await expect(root).not.toHaveAttribute('data-drop')
+  await expect(root).not.toHaveAttribute('data-light')
+})
+
+test('the theme switch never uncovers an empty page', async ({ page }) => {
+  await page.goto('/docs')
+  // Firefox draws the page empty behind the pictures of a transition, so something solid has to lie between them.
+  const seen = await page.getByRole('button', { name: 'Switch between light and dark' }).evaluate(async (button: HTMLElement) => {
+    const root = document.documentElement
+    const backgrounds = new Set<string>()
+    button.click()
+    while (root.dataset.light) {
+      backgrounds.add(getComputedStyle(root, '::view-transition').backgroundColor)
+      await new Promise(requestAnimationFrame)
+    }
+    return [...backgrounds]
+  })
+  expect(seen).toContainEqual(expect.stringMatching(/^rgb\(/))
 })
 
 for (const width of [320, 375, 768, 1440])

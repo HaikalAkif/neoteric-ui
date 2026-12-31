@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-import { throughGlass } from './drop'
+import { throughLight } from './light'
 
 /** Runs before the first paint, so that a chosen theme never flashes. Without a choice the system decides. */
 export const READ_THEME = `try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}`
@@ -20,10 +20,10 @@ function set(theme: string) {
   }
 }
 
-/** Light opens from the button in a drop of glass, and closes into it again. */
+/** Day breaks, or night falls. */
 export function switchTheme() {
   const theme = now() === 'dark' ? 'light' : 'dark'
-  throughGlass(theme === 'light', document.querySelector('button.theme'), () => set(theme))
+  throughLight(theme === 'light' ? 'day' : 'night', () => set(theme))
 }
 
 function listen(changed: () => void) {

@@ -58,56 +58,90 @@ html[data-sweep]::view-transition-new(root) {
     clip-path: polygon(-60% 0, 130% 0, 100% 100%, -90% 100%);
   }
 }
-/* The theme switch: a drop of light glass, moved by drop.ts. The light page is in it and the dark one around it. */
-@property --drop {
-  syntax: '<length>';
+/* The theme switch, see light.ts. The old page stays below, whole, and the new one comes over it in the same place. */
+@property --light {
+  syntax: '<number>';
   inherits: true;
-  initial-value: 0px;
+  initial-value: 0;
 }
-.theme-drop {
+.low-sun {
   position: fixed;
   inset: 0;
-  overflow: clip;
   pointer-events: none;
   visibility: hidden;
-  view-transition-name: theme-drop;
+  view-transition-name: low-sun;
 }
-html[data-drop]::view-transition-old(root),
-html[data-drop]::view-transition-new(root) {
+/*
+ * Firefox goes on drawing the page itself below the two pictures of it, and shows it empty in between while anything on it
+ * moves, such as the icon of the button. A ground that covers it and no movements on it keep that from being seen.
+ */
+html[data-light]::view-transition {
+  background: #0a1116;
+}
+html[data-light='night']::view-transition {
+  background: #f1f6f7;
+}
+html[data-light] :is(*, ::before, ::after) {
+  transition: none !important;
+}
+html[data-light]::view-transition-old(root),
+html[data-light]::view-transition-new(root) {
   mix-blend-mode: normal;
   animation: none;
 }
-html[data-drop='closes']::view-transition-old(root) {
-  z-index: 1;
-}
-html[data-drop]::view-transition-old(theme-drop),
-html[data-drop]::view-transition-new(theme-drop) {
+html[data-light]::view-transition-image-pair(low-sun) {
   display: none;
 }
-/* Only the rim is drawn, with a line of light on its edge. */
-html[data-drop]::view-transition-group(theme-drop) {
-  z-index: 2;
+html[data-light]::view-transition-group(low-sun) {
   inset: 0;
   width: auto;
   height: auto;
   transform: none;
-  animation: none;
-  background: radial-gradient(circle at var(--drop-at, 0 0), transparent calc(var(--drop) - 3px), rgb(255 255 255 / 0.85) calc(var(--drop) - 1.5px), transparent var(--drop));
-  mask: radial-gradient(circle at var(--drop-at, 0 0), transparent calc(var(--drop) * 0.76), #000 calc(var(--drop) * 0.78), #000 calc(var(--drop) - 1px), transparent var(--drop));
-  -webkit-backdrop-filter: blur(14px) saturate(1.5);
-  backdrop-filter: blur(14px) saturate(1.5);
 }
-/* The colours of the silk, stronger towards the edge. */
-html[data-drop]::view-transition-image-pair(theme-drop) {
-  inset: 0;
-  animation: none;
-  background:
-    radial-gradient(circle at var(--drop-at, 0 0), transparent calc(var(--drop) * 0.86), rgb(255 255 255 / 0.22) var(--drop)),
-    conic-gradient(from 200deg at var(--drop-at, 0 0), rgb(224 122 69 / 0.4), rgb(240 184 138 / 0.12) 12%, rgb(31 127 149 / 0.4) 25%, rgb(255 255 255 / 0.05) 40%, rgb(224 122 69 / 0.4) 55%, rgb(31 127 149 / 0.36) 80%, rgb(224 122 69 / 0.4));
-  mask: radial-gradient(circle at var(--drop-at, 0 0), transparent calc(var(--drop) * 0.78), #000 var(--drop));
+html[data-light]::view-transition-new(root),
+html[data-light]::view-transition-group(low-sun) {
+  animation: light-moves 1.25s cubic-bezier(0.4, 0, 0.5, 1) both;
 }
-html[data-drop][data-bends]::view-transition-group(theme-drop) {
-  backdrop-filter: url(#theme-drop);
+@keyframes light-moves {
+  from {
+    --light: 0;
+  }
+  to {
+    --light: 1;
+  }
+}
+/* `--edge` is the middle of the change: from just off one end of the page to just off the other. */
+html[data-light]::view-transition-new(root) {
+  --edge: calc(var(--light) * 190% - 45%);
+  mask-image: linear-gradient(to top, #000 calc(var(--edge) - 20%), transparent calc(var(--edge) + 20%));
+}
+html[data-light='night']::view-transition-new(root) {
+  mask-image: linear-gradient(to bottom, #000 calc(var(--edge) - 20%), transparent calc(var(--edge) + 20%));
+}
+html[data-light]::view-transition-group(low-sun) {
+  --edge: calc(var(--light) * 190% - 45%);
+  background: linear-gradient(
+    to top,
+    transparent calc(var(--edge) - 45%),
+    rgb(255 228 190 / 0.35) calc(var(--edge) - 24%),
+    rgb(244 160 112 / 0.62) calc(var(--edge) - 6%),
+    rgb(224 112 62 / 0.55) calc(var(--edge) + 6%),
+    rgb(160 62 60 / 0.3) calc(var(--edge) + 20%),
+    rgb(31 127 149 / 0.24) calc(var(--edge) + 32%),
+    transparent calc(var(--edge) + 45%)
+  );
+}
+html[data-light='night']::view-transition-group(low-sun) {
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--edge) - 45%),
+    rgb(31 127 149 / 0.24) calc(var(--edge) - 30%),
+    rgb(160 62 60 / 0.36) calc(var(--edge) - 14%),
+    rgb(224 112 62 / 0.55) var(--edge),
+    rgb(244 160 112 / 0.5) calc(var(--edge) + 14%),
+    rgb(255 228 190 / 0.35) calc(var(--edge) + 28%),
+    transparent calc(var(--edge) + 45%)
+  );
 }
 /* From a card of the gallery to its page: the card grows into the preview. */
 html[data-morph]::view-transition-group(part) {

@@ -3430,7 +3430,7 @@ return (
             changes: [
               ['New', 'An [MCP server](/docs/mcp) at `neoteric-ui.haikalakif.com/mcp`. Claude Code, Codex, Cursor and VS Code can look up components, props and examples by themselves.'],
               ['New', '[Glass Slider](/docs/glass-slider) has `marks`: dots and values under the line, for sliders with a few steps.'],
-              ['New', 'Changing between light and dark opens a drop of glass from the button. The light page is inside it, and its rim bends the page around it. In browsers that cannot bend a page, the rim is only tinted.'],
+              ['New', 'Changing from dark to light is a sunrise: daylight climbs the page with the colours of a low sun. Changing back, night comes down.'],
               ['Improved', 'From now on, names and props only change with a new major version.'],
               ['Improved', 'The glass of Neoteric UI is called [HyperGlass](/docs/material), everywhere on this site.'],
               ['Improved', 'The docs for coding assistants are now [For Clankers](/docs/ai).'],
