@@ -1,0 +1,52 @@
+import AxeBuilder from '@axe-core/playwright'
+
+import { expect, test } from './test'
+
+// The first pages of the docs. The pages of the components are in components.test.ts and site.test.ts.
+
+const START = ['/docs', '/docs/scenes', '/docs/material', '/docs/ai', '/docs/mcp']
+
+for (const path of START)
+  test(`${path} can be used by everyone and fits a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 343, height: 700 })
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    for (const stage of await page.locator('.show-stage').all()) {
+      await stage.scrollIntoViewIfNeeded()
+      await expect(stage.locator('.glass-pane')).toBeVisible()
+      await expect(stage.locator('canvas').first()).toBeVisible()
+    }
+    const { violations } = await new AxeBuilder({ page }).include('main').exclude('.show-stage').analyze()
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html.slice(0, 160)).join(' | ')}`)).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  })
+
+test('the knobs change the glass that they are on', async ({ page }) => {
+  await page.goto('/docs/material')
+  const stage = page.locator('.show-stage')
+  const frost = stage.getByRole('slider', { name: 'Frost' })
+  await frost.focus()
+  await page.keyboard.press('Home')
+  await expect(frost).toHaveValue('0')
+  const look = () => stage.screenshot({ animations: 'disabled' })
+  await page.waitForTimeout(400)
+  const clear = await look()
+  await page.keyboard.press('End')
+  await expect(frost).toHaveValue('100')
+  await expect.poll(async () => (await look()).equals(clear)).toBe(false)
+})
+
+test('the MCP page shows one assistant at a time and copies its text', async ({ page, browserName }) => {
+  await page.goto('/docs/mcp')
+  const choice = page.getByRole('group', { name: 'Assistant' })
+  await expect(page.locator('main pre:visible')).toHaveCount(1)
+  await expect(page.locator('main pre:visible')).toContainText('claude mcp add --transport http neoteric-ui https://neoteric-ui.haikalakif.com/mcp')
+  await choice.getByRole('button', { name: 'VS Code' }).click()
+  await expect(choice.getByRole('button', { name: 'VS Code' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('main pre:visible')).toHaveCount(1)
+  expect(JSON.parse(await page.locator('main pre:visible').innerText()).mcpServers['neoteric-ui']).toEqual({ type: 'http', url: 'https://neoteric-ui.haikalakif.com/mcp' })
+  if (browserName !== 'chromium') return
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await choice.getByRole('button', { name: 'Copy the code' }).click()
+  expect(JSON.parse(await page.evaluate(() => navigator.clipboard.readText()))).toHaveProperty('mcpServers')
+})

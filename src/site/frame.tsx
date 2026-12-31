@@ -22,16 +22,17 @@ export const Foot = () => (
   <footer className="site-foot">
     <div>
       <Brand />
-      <p>Glass for React that bends what is behind it.</p>
+      <p>HyperGlass for React that bends what is behind it.</p>
     </div>
     <nav aria-label="Footer">
       <div>
         <h2>Docs</h2>
         <ul>
           <li><Link to="/docs">Get started</Link></li>
-          <li><Link to="/docs/$slug" params={{ slug: 'material' }}>Material</Link></li>
           <li><Link to="/docs/$slug" params={{ slug: 'scenes' }}>Scenes and stages</Link></li>
+          <li><Link to="/docs/$slug" params={{ slug: 'material' }}>Material</Link></li>
           <li><Link to="/docs/$slug" params={{ slug: 'ai' }}>For Clankers</Link></li>
+          <li><Link to="/docs/$slug" params={{ slug: 'mcp' }}>MCP server</Link></li>
         </ul>
       </div>
       <div>

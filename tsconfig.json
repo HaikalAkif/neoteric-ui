@@ -8,6 +8,7 @@
     "types": ["vite/client", "node"],
     "allowImportingTsExtensions": true,
     "jsx": "react-jsx",
+    "resolveJsonModule": true,
     "paths": { "@/*": ["./src/*"] },
     "noEmit": true,
     "skipLibCheck": true,

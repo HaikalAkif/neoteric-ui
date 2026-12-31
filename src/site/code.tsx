@@ -41,6 +41,9 @@ function Copy({ text }: { text: string }) {
   )
 }
 
+/** Commands and plain text have no lines of their own to keep, so they may wrap. */
+const isPlain = (file: string) => /\.txt$|^Terminal$/.test(file)
+
 export function Code({ children, file = 'example.tsx' }: { children: string; file?: string }) {
   const code = children.trim()
   return (
@@ -49,8 +52,8 @@ export function Code({ children, file = 'example.tsx' }: { children: string; fil
         <span className="code-file">{file}</span>
         <Copy text={code} />
       </div>
-      <pre tabIndex={0}>
-        <code>{file.endsWith('.txt') ? code : paint(code)}</code>
+      <pre tabIndex={0} data-wrap={isPlain(file) || undefined}>
+        <code>{isPlain(file) ? code : paint(code)}</code>
       </pre>
     </div>
   )
@@ -95,11 +98,44 @@ export function Run({ children }: { children: string }) {
         ))}
         <Copy text={`${RUNNERS[runner]} ${children}`} />
       </div>
-      <pre tabIndex={0}>
+      <pre tabIndex={0} data-wrap>
         <code>
           <span data-token="word">{RUNNERS[runner]}</span> {children}
         </code>
       </pre>
     </div>
+  )
+}
+
+/** The same thing for several tools. All of them are in the page, so that search engines and the browser's own search know them. */
+export function Tabs({ label, tabs }: { label: string; tabs: { name: string; file: string; code: string; note: ReactNode }[] }) {
+  const [chosen, setChosen] = useState(tabs[0].name)
+  const now = tabs.find((tab) => tab.name === chosen) ?? tabs[0]
+  return (
+    <>
+      <div className="code">
+        <div className="code-top" role="group" aria-label={label}>
+          <span className="runners">
+            {tabs.map(({ name }) => (
+              <button key={name} type="button" className="runner" aria-pressed={name === now.name} onClick={() => setChosen(name)}>
+                {name}
+              </button>
+            ))}
+          </span>
+          <Copy key={now.name} text={now.code} />
+        </div>
+        {tabs.map(({ name, file, code }) => (
+          <div key={name} hidden={name !== now.name}>
+            {file !== 'Terminal' && file !== 'address.txt' && <p className="code-where">{file}</p>}
+            <pre tabIndex={0} data-wrap>
+              <code>{isPlain(file) ? code : paint(code)}</code>
+            </pre>
+          </div>
+        ))}
+      </div>
+      {tabs.map(({ name, note }) => (
+        <p key={name} hidden={name !== now.name}>{note}</p>
+      ))}
+    </>
   )
 }

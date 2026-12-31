@@ -5,6 +5,10 @@ export type Block =
   | string
   | { list: string[] }
   | { code: string; file?: string }
+  /** A page from shows/ that runs, above its own code. */
+  | { show: string; file: string }
+  /** The same thing for several tools, of which one is shown at a time. */
+  | { tabs: { name: string; file: string; code: string; note: string }[]; label: string }
   /** A command that downloads a tool and runs it, shown for each package manager. */
   | { run: string }
   | { changes: [kind: 'New' | 'Improved' | 'Fixed', text: string][] }
@@ -51,11 +55,12 @@ export const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g
 export const addCommand = (item: string) => `shadcn@latest add HaikalAkif/neoteric-ui/${item}`
 export const RUNNERS = { npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bunx --bun' }
 
-const SCENE = `'use client'
+/** The scene that an example of the docs is shown in, for assistants. The example is called `Example` in it. */
+export const SCENE_AROUND = `'use client'
 
-import { GlassPane } from '@/components/neoteric/glass-pane'
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
+// Draws the backdrop that the glass bends. Keep it outside the component.
 const paint = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
   const sky = ctx.createLinearGradient(0, 0, width, height)
   sky.addColorStop(0, '#0b1d2a')
@@ -66,14 +71,26 @@ const paint = (ctx: CanvasRenderingContext2D, width: number, height: number) => 
 
 export default function Page() {
   return (
-    <GlassScene paint={paint} style={{ minHeight: '100vh', padding: 48 }}>
-      <GlassPane style={{ padding: 24 }}>Hello from behind the glass</GlassPane>
+    <GlassScene paint={paint} style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
+      <Example />
     </GlassScene>
   )
 }`
 
+/** What an assistant has to know. The docs, the skill and the MCP server all take it from here. */
+export const RULES = [
+  'Install the files. Never write them again from memory, and do not edit `components/neoteric/engine`: the look depends on exact numbers in it.',
+  'Put every component inside one `GlassScene` for the whole page. Without a scene it falls back to CSS glass.',
+  'Glass bends only the backdrop of its scene, not other page content. Do not place it over scrolling text.',
+  'Keep `paint` outside the component or in `useCallback`, so the backdrop is not painted again on every render.',
+  'Set the glass once for the whole app, on the scene: `look={{ frost, tint, refraction, saturation }}` from 0 to 100, `appearance`, and `corners` (0 is square, 1 as designed, 2 twice as round).',
+  'Style through props, `className` and `style`. Take text colours from `var(--glass-ink)` and `var(--glass-ink-soft)`.',
+  'In Next.js, the file with the scene needs `\'use client\'`.',
+  'The text and data in the examples are samples. Write the user’s own.',
+]
+export const MCP = `${SITE}/mcp`
+
 const PANE_PROPS = 'It also takes the props of [Glass Pane](/docs/glass-pane), such as `look`, `appearance` and `radius`.'
-const FALLBACK = 'Without WebGL2 the pane is drawn with CSS: blur, tint and a line of light, and no bending. Nothing else changes.'
 
 const INSTALL: Page['sections'] = [
   {
@@ -106,27 +123,29 @@ export const pages: Page[] = [
     path: '/docs',
     title: 'Get started',
     heading: 'Get started with Neoteric UI',
-    summary: 'HyperGlass components for React that bend what is behind them. One command adds the first one to your project.',
+    summary: 'HyperGlass components for React. Add one, put it in a scene, and it bends what is behind it.',
     about: 'Get started with Neoteric UI: add HyperGlass components to a React project with one command, with or without shadcn, and put your first pane on a page.',
     group: 'Start',
     sections: [
-      {
-        title: 'What it is',
-        body: [
-          'Neoteric UI is a set of glass surfaces for React: panes, docks, windows, dialogs and the controls that go on them. They are clear in the middle and bend the backdrop at the rim, and a lens inside them glides to what is selected.',
-          'You copy the source into your project and own it. The components need React 19 and nothing else. See all of them, live, in the [gallery](/gallery).',
-        ],
-      },
       ...INSTALL,
       {
         title: 'First pane',
-        body: ['Glass needs a scene around it. The scene paints the backdrop, and every pane inside bends it.', { code: SCENE, file: 'page.tsx' }],
+        body: [
+          'Glass needs a scene around it. The scene paints the backdrop, and every pane inside bends it.',
+          { show: 'first-pane', file: 'page.tsx' },
+          'One scene is enough for a whole page. Next, give it [your own picture](/docs/scenes#a-picture), change [the glass](/docs/material), or pick a component from the [gallery](/gallery).',
+        ],
       },
       {
         title: 'The one rule',
         body: [
-          'A web page cannot read the pixels behind an element. So glass here bends a backdrop that you give it, in a [scene or a stage](/docs/scenes). It does not bend other page content, such as text that scrolls below it.',
-          'It suits full-screen apps, dashboards, launchers and landing pages with a picture behind them. For a pane over a long article, plain CSS blur is the better tool.',
+          'Glass bends only the backdrop of its scene. A web page cannot read the pixels behind an element, so text or pictures that scroll below a pane are not bent.',
+          {
+            list: [
+              'Good for full-screen apps, dashboards, launchers and landing pages with a picture behind them.',
+              'Not for a pane over a long article. Plain CSS blur is the better tool there.',
+            ],
+          },
         ],
       },
       {
@@ -134,60 +153,24 @@ export const pages: Page[] = [
         body: [
           {
             list: [
+              'The source is copied into your project, and it is yours. It needs React 19 and nothing else.',
               'Text stays readable: each pane measures the colours behind it and adds just enough dark or light. It aims above 4.5:1.',
-              'Nothing is drawn while nothing moves.',
               'Every component works from the keyboard and respects the reduced motion setting.',
-              'Without WebGL2 you get plain CSS glass.',
+              'Nothing is drawn while nothing moves.',
+              'Without WebGL2, the glass is drawn with CSS: blur, tint and a line of light, but no bending. Everything else works the same.',
+              'Names and props only change with a new major version, and the [changelog](/changelog) says so when they do.',
             ],
           },
-          'It is in development. Names and props can still change, and the [changelog](/changelog) says so when they do.',
         ],
       },
       LICENCE,
-      { title: 'Next', body: ['Change the glass with its [four knobs](/docs/material), or try your own picture in the [glass lab](/lab).'] },
-    ],
-  },
-  {
-    path: '/docs/material',
-    title: 'Material',
-    summary: 'HyperGlass has four knobs, a dark and a light side, and text you can read.',
-    about: 'The four knobs of HyperGlass: frost, tint, refraction and saturation. Plus dark and light glass, and how text on it is kept readable.',
-    group: 'Start',
-    sections: [
-      {
-        title: 'The four knobs',
-        body: [
-          'All of Neoteric UI is made of HyperGlass: clear in the middle, bent at the rim, and drawn in WebGL2 instead of blurred with CSS.',
-          'Every component takes a `look`, and a `GlassScene` can give one to all of them. Each value runs from 0 to 100. Try them in the [glass lab](/lab), which can copy the settings for you.',
-          {
-            props: [
-              ['frost', '52', 'Blur of the backdrop. 0 is clear.'],
-              ['tint', '50', 'How much of the theme’s tone lies over the backdrop.'],
-              ['refraction', '67', 'Thickness of the rim. 0 bends nothing.'],
-              ['saturation', '62', '0 keeps the backdrop’s own colours, 100 makes them three times as strong.'],
-            ],
-          },
-          { code: `<GlassDock look={{ frost: 30, tint: 50, refraction: 80, saturation: 62 }} label="Places" items={items} />` },
-        ],
-      },
-      {
-        title: 'Dark and light',
-        body: ['Set `appearance` to `dark` or `light`, on one component or on the whole `GlassScene`. Dark glass has white text and light glass has black text.', 'Inside a pane, use `var(--glass-ink)` for text, `var(--glass-ink-soft)` for quieter text and `var(--glass-line)` for lines, so they follow the appearance.'],
-      },
-      {
-        title: 'Readable text',
-        body: [
-          'A pane reads the colours behind it and adds the least dark or light that its text needs. A dark pane over a bright picture will look darker than the same pane at night.',
-          'Set `readable={false}` only for panes without text. Use `onReading` to see the contrast that was reached.',
-        ],
-      },
     ],
   },
   {
     path: '/docs/scenes',
     title: 'Scenes and stages',
     summary: 'The backdrop that the glass bends: a still one, or a living one.',
-    about: 'Give the glass something to bend: a still backdrop painted on a 2D canvas, or a moving one painted by a WebGL2 shader.',
+    about: 'Give the glass something to bend: a still backdrop painted on a 2D canvas, a picture, or a moving one painted by a WebGL2 shader.',
     group: 'Start',
     sections: [
       {
@@ -202,16 +185,72 @@ export const pages: Page[] = [
         ],
       },
       {
-        title: 'Your own glass',
+        title: 'Scene',
         body: [
-          'A scene decides what all the glass inside it is like. Press Tune the glass under any preview, such as that of [Glass Dock](/docs/glass-dock), move the sliders, and copy the scene that comes out.',
           {
             props: [
-              ['look', 'Look', 'The [four knobs](/docs/material): frost, tint, refraction and saturation, each from 0 to 100.'],
+              ['paint', '(ctx, width, height) => void', 'Draws the backdrop on a 2D canvas. The size is in CSS pixels. Required.'],
+              ['look', 'Look', 'The [glass](/docs/material) of everything inside.'],
               ['appearance', `'dark' | 'light'`, 'Dark by default.'],
               ['corners', 'number', 'How round everything is: 0 is square, 1 is as designed, 2 is twice as round.'],
+              ['detail', 'number', 'Paints the backdrop this many times finer, for glass that magnifies it, such as a [loupe](/docs/glass-loupe).'],
             ],
           },
+          '`paint` runs again when the size changes or when you pass a new function. Keep it outside the component or in `useCallback`, or it runs on every render. [Get started](/docs#first-pane) has a whole page with a painted scene.',
+        ],
+      },
+      {
+        title: 'A picture',
+        body: [
+          'Load the picture first, then draw it so that it covers the scene.',
+          { show: 'picture', file: 'page.tsx' },
+          'A picture from another site needs that site to allow it (CORS). To try your own, drop it into the [glass lab](/lab).',
+        ],
+      },
+      {
+        title: 'Stage',
+        body: [
+          'A stage draws a moving backdrop and all its glass in one canvas.',
+          { show: 'stage', file: 'page.tsx' },
+          {
+            props: [
+              ['backdrop', 'LiveBackdrop', 'The fragment shader, and a function that sets its values for each frame. Keep it the same object. Required.'],
+              ['onStage', '(stage: Stage) => void', 'Called when the stage is ready. Return a function to clean up.'],
+            ],
+          },
+          'Panes on a stage must not overlap: the text of the lower one would show through. In a scene they may.',
+          ...(RELEASED ? [`For a larger one, see the [silk of the landing page](${REPO}/blob/main/src/home/silk.ts).`] : []),
+        ],
+      },
+    ],
+  },
+  {
+    path: '/docs/material',
+    title: 'Material',
+    summary: 'HyperGlass has four knobs, a dark and a light side, and text you can read.',
+    about: 'The four knobs of HyperGlass: frost, tint, refraction and saturation. Plus dark and light glass, and how text on it is kept readable.',
+    group: 'Start',
+    sections: [
+      {
+        title: 'The four knobs',
+        body: [
+          'HyperGlass is clear in the middle and bent at the rim. This pane sets its own glass, so move the sliders:',
+          { show: 'knobs', file: 'page.tsx' },
+          {
+            props: [
+              ['frost', '52', 'Blur of the backdrop. 0 is clear.'],
+              ['tint', '50', 'How much of the theme’s tone lies over the backdrop.'],
+              ['refraction', '67', 'Thickness of the rim. 0 bends nothing.'],
+              ['saturation', '62', '0 keeps the backdrop’s own colours, 100 makes them three times as strong.'],
+            ],
+          },
+          'Each runs from 0 to 100, and the numbers above are the standard glass.',
+        ],
+      },
+      {
+        title: 'Your own glass',
+        body: [
+          'Set it once, on the scene. A component with a `look` or an `appearance` of its own keeps it.',
           {
             code: `<GlassScene
   paint={paint}
@@ -222,34 +261,28 @@ export const pages: Page[] = [
 </GlassScene>`,
             file: 'page.tsx',
           },
-          'A pane or a component that has a `look` or an `appearance` of its own keeps it.',
-        ],
-      },
-      { title: 'Scene', body: ['`paint` draws the backdrop. It gets a 2D context and the size in CSS pixels, and runs again when the size changes or when you pass a new function. Keep the function outside the component, or in `useCallback`.', { code: SCENE, file: 'page.tsx' }] },
-      {
-        title: 'A picture',
-        body: [
-          'Load the image first, then draw it so that it covers the scene.',
-          {
-            code: `const photo = (image: ImageBitmap) => (ctx: CanvasRenderingContext2D, w: number, h: number) => {
-  const scale = Math.max(w / image.width, h / image.height)
-  ctx.drawImage(image, (w - image.width * scale) / 2, (h - image.height * scale) / 2, image.width * scale, image.height * scale)
-}`,
-          },
+          'To find the numbers, press Tune the glass under any preview, such as that of [Glass Dock](/docs/glass-dock), and copy the scene that comes out. The [glass lab](/lab) does the same over your own picture.',
         ],
       },
       {
-        title: 'Stage',
+        title: 'Dark and light',
         body: [
-          'A stage draws the backdrop and all its glass in one canvas, so nothing is copied between canvases.',
+          'Set `appearance` to `dark` or `light`, on one component or on the whole scene. Dark glass has white text and light glass has black text.',
+          'Inside a pane, use these colours, so that yours follow it:',
           {
             props: [
-              ['backdrop', 'LiveBackdrop', 'The fragment shader and a function that sets its values for each frame. Keep it the same object.'],
-              ['onStage', '(stage: Stage) => void', 'Called when the stage is ready. Return a function to clean up.'],
+              ['--glass-ink', 'colour', 'Text.'],
+              ['--glass-ink-soft', 'colour', 'Quieter text.'],
+              ['--glass-line', 'colour', 'Lines.'],
             ],
           },
-          'Panes on a stage must not overlap: the text of the lower one would show through. In a scene they may.',
-          ...(RELEASED ? [`There is no short example yet. The [silk on the landing page](${REPO}/blob/main/src/home/silk.ts) is a complete one.`] : []),
+        ],
+      },
+      {
+        title: 'Readable text',
+        body: [
+          'A pane reads the colours behind it and adds the least dark or light that its text needs. A dark pane over a bright picture will look darker than the same pane at night.',
+          'Set `readable={false}` only for panes without text. Use `onReading` to see the contrast that was reached.',
         ],
       },
     ],
@@ -257,14 +290,20 @@ export const pages: Page[] = [
   {
     path: '/docs/ai',
     title: 'For Clankers',
-    summary: 'Plain text docs, a skill and a prompt, so that your clanker uses the real components.',
-    about: 'Give your clanker, the coding agent you use, the Neoteric UI docs as plain text: llms.txt, a Markdown copy of every page, an installable skill and a ready prompt.',
+    summary: 'An MCP server, a skill, a prompt and plain text docs, so that your clanker uses the real components.',
+    about: 'Give your clanker, the coding agent you use, the real Neoteric UI docs: an MCP server, an installable skill, a ready prompt and llms.txt.',
     group: 'Start',
     sections: [
       {
-        title: 'Plain text docs',
+        title: 'Which one',
         body: [
-          { list: ['[llms.txt](/llms.txt) lists every page with one line about it.', '[llms-full.txt](/llms-full.txt) holds all the docs in one file.', 'Every docs page has a Markdown copy: add `.md` to its address, as in [/docs/glass-dock.md](/docs/glass-dock.md).'] },
+          {
+            list: [
+              '[MCP server](/docs/mcp): the best choice when your clanker supports it. It looks up what it needs while it works.',
+              'Skill: files in your project. It works without a connection to a server.',
+              'Prompt: for a chat window, with nothing to set up.',
+            ],
+          },
         ],
       },
       { title: 'Skill', body: ['The skill tells a clanker which component fits, how to install it, and the rules below. This adds it to the coding agents you use:', { run: 'skills add HaikalAkif/neoteric-ui' }] },
@@ -282,19 +321,78 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       {
-        title: 'Rules for clankers',
+        title: 'Plain text docs',
         body: [
+          { list: ['[llms.txt](/llms.txt) lists every page with one line about it.', '[llms-full.txt](/llms-full.txt) holds all the docs in one file.', 'Every docs page has a Markdown copy: add `.md` to its address, as in [/docs/glass-dock.md](/docs/glass-dock.md).'] },
+        ],
+      },
+      {
+        title: 'Rules for clankers',
+        body: ['The skill and the [MCP server](/docs/mcp) tell your clanker the same.', { list: RULES }],
+      },
+    ],
+  },
+  {
+    path: '/docs/mcp',
+    title: 'MCP server',
+    heading: 'MCP server for Neoteric UI',
+    summary: 'Your clanker looks up components, props and examples by itself, instead of guessing them.',
+    about: 'Connect Claude Code, Codex, Cursor or VS Code to the Neoteric UI MCP server. It finds HyperGlass components for React and reads their props and examples.',
+    group: 'Start',
+    badge: 'New',
+    sections: [
+      {
+        title: 'Connect it',
+        body: [
+          'It is free and needs no account and no key. Choose what you work with:',
           {
-            list: [
-              'Install the files. Never write them again from memory: the look depends on exact numbers in the engine.',
-              'Put every pane inside one `GlassScene`. Without a scene it falls back to CSS glass.',
-              'Glass bends only the scene’s backdrop. Do not place it over scrolling page text.',
-              'Keep `paint` outside the component or in `useCallback`, so the backdrop is not painted again on every render.',
-              'Style through props, `className` and `style`. Take text colours from `var(--glass-ink)` and `var(--glass-ink-soft)`.',
-              'The text and data in the examples are samples. Write the user’s own.',
+            label: 'Assistant',
+            tabs: [
+              { name: 'Claude Code', file: 'Terminal', code: `claude mcp add --transport http neoteric-ui ${MCP}`, note: 'Run it in your project. Type `/mcp` in Claude Code to see that it is connected.' },
+              { name: 'Codex', file: 'Terminal', code: `codex mcp add neoteric-ui --url ${MCP}`, note: 'It then works in all your projects.' },
+              { name: 'Cursor', file: '.cursor/mcp.json', code: `{
+  "mcpServers": {
+    "neoteric-ui": {
+      "url": "${MCP}"
+    }
+  }
+}`, note: 'A file in your project. If you have it already, add the server to it.' },
+              { name: 'VS Code', file: '.mcp.json', code: `{
+  "mcpServers": {
+    "neoteric-ui": {
+      "type": "http",
+      "url": "${MCP}"
+    }
+  }
+}`, note: 'A file in the root of your project. Claude Code reads it as well, so one file can serve a whole team.' },
+              { name: 'Other', file: 'address.txt', code: MCP, note: 'Any assistant that speaks MCP over HTTP can use the address. The older transport with a separate event stream (HTTP+SSE) is not supported.' },
             ],
           },
         ],
+      },
+      {
+        title: 'Ask for something',
+        body: [
+          'Then ask as you would ask a person:',
+          { list: ['“Add a glass dock with Files, Photos and Music.”', '“Make a settings page in glass: a few switches and a volume slider.”', '“Why is my glass flat and grey?”'] },
+        ],
+      },
+      {
+        title: 'What it can do',
+        body: [
+          {
+            props: [
+              ['neoteric_search_components', 'query, kind, limit', 'Finds components by what they do, such as “date picker”, or lists all of them.'],
+              ['neoteric_get_component', 'name', 'Everything about one: how to install it, a working example, its scene, props and keys.'],
+              ['neoteric_get_guide', 'topic', 'What holds for all of them: `setup`, `scenes`, `material` or `rules`.'],
+            ],
+          },
+          'It answers from these docs, so both always say the same.',
+        ],
+      },
+      {
+        title: 'What it cannot do',
+        body: ['It only reads. It does not see your files, and it changes nothing: your assistant installs the components itself, with the command it is given. What it is asked is not kept, as the [privacy policy](/privacy) says.'],
       },
     ],
   },
@@ -332,7 +430,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
           'All other props go to the element.',
         ],
       },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -361,7 +458,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Place it', body: ['`className` goes to the outer element, which is the one that moves. Use it to set where the window starts, for example with `position: absolute`. `style` goes to the pane.'] },
       { title: 'Keyboard', body: ['On the move button:', { keys: [['Arrow keys', 'Move the window by 12 pixels.'], ['Shift + arrow keys', 'Move it by 48 pixels.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -391,7 +487,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves between the answers.'], ['Escape', 'Closes the dialog.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -420,7 +515,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through what it holds.'], ['Escape', 'Closes it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -449,7 +543,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens the pane and goes to its first control.'], ['Tab', 'Moves through it. Leaving it closes it.'], ['Escape', 'Closes it and goes back to the button.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -477,7 +570,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Shows it when the focus arrives, and hides it when the focus leaves.'], ['Escape', 'Hides it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -508,7 +600,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Opens it at once when the focus comes to the element, and goes on into it.'], ['Escape', 'Closes it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -536,7 +627,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the questions.'], ['Enter or Space', 'Opens or closes one.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -564,7 +654,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens it.'], ['Escape', 'Closes it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -594,7 +683,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On the button: opens or closes it.'], ['Tab', 'Goes through the cards when it is open.'], ['Escape', 'Closes it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -621,7 +709,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the actions, and opens the row to show the one with the focus.'], ['Enter or Space', 'Runs it.'], ['Escape', 'Closes the row.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -653,7 +740,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'How it moves', body: ['The border has weight. Let go of it while it moves and it goes on a little. Pulled past `min` or `max` it gives way less and less, the pressed pane bulges, and it springs back. With reduced motion it stops at once.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Move the border, or ↑ ↓ when stacked.'], ['Home, End', 'Go to the smallest or the largest.'], ['Enter', 'Puts it back where it started.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -684,7 +770,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the menus and their links.'], ['Enter or Space', 'Opens a menu, or follows a link.'], ['↓', 'Goes from the bar into the open menu.'], ['Escape', 'Closes the menu, and gives the focus back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -722,7 +807,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves to the next button. The lens follows.'], ['← →', 'Move along the dock and around its end.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Presses it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -749,7 +833,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Enters and leaves the toolbar.'], ['← →', 'Move from one tool to the next, and around.'], ['Home, End', 'Go to the first and the last.'], ['Enter or Space', 'Presses it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -779,7 +862,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the places.'], ['Enter or Space', 'Opens a place.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -807,7 +889,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Open the tab before or after.'], ['Home, End', 'Open the first or last.'], ['Tab', 'Moves on into the page.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -836,7 +917,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter, Space or ↓', 'Opens the menu from its button. ↑ opens it at its last action.'], ['A letter', 'Goes to the next action that starts with it.'], ['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Runs the action.'], ['Escape', 'Closes the menu.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -864,7 +944,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Shift + F10, or the menu key', 'Opens it.'], ['Enter', 'Opens it when the whole thing has the focus, and runs an action.'], ['↑ ↓', 'Move through the actions.'], ['Escape', 'Closes it, and gives the focus back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -894,7 +973,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter, Space or ↓', 'Opens the menu from its button.'], ['↑ ↓', 'Move through the list.'], ['Escape', 'Closes the menu.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -934,7 +1012,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Keyboard', body: [{ keys: [['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Enter', 'Runs the marked command.'], ['Escape', 'Closes the palette.']] }, 'The palette does not add a shortcut to open it. Listen for the one you want and set `open`.'] },
       { title: 'Accessibility', body: ['It is a native modal `dialog` with a combobox and a listbox, so focus stays inside and returns when it closes.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -964,7 +1041,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On the button: opens it.'], ['Enter', 'In the field: runs `onSearch`.'], ['Escape', 'Clears the field, and closes it when it is empty.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -992,7 +1068,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the levels.'], ['Enter', 'Goes to one, or brings out those that are folded.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1020,7 +1095,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the pages.'], ['Enter or Space', 'Opens one.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1049,7 +1123,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens it, and runs an action.'], ['Arrow keys', 'Move from one action to the next.'], ['Escape', 'Closes it, and gives the focus back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1078,7 +1151,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the steps that are done.'], ['Enter or Space', 'Goes back to one.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1126,7 +1198,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Errors from a server', body: ['Give them back from `onSend` by the name of a field, such as `{ email: \'This one is taken\' }`, and they are shown there. If the promise is rejected, the button says that it was not sent, and a press tries again.'] },
       { title: 'Keyboard', body: [{ keys: [['Enter', 'In a line of text: sends the form.'], ['Tab', 'Goes through the fields.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1155,7 +1226,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Presses it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1185,7 +1255,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'What it says', body: ['While it works, it takes no more presses but keeps the focus. After success it goes back by itself. After a failure it stays as it is until it is pressed again. Screen readers hear each change.'] },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Does it, or tries again.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1217,7 +1286,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Without holding', body: ['Screen readers and voice control can press, but not hold. For them the first press asks for a second one, and the second one does it.'] },
       { title: 'Keyboard', body: [{ keys: [['Hold Space or Enter', 'Fills it, and does it at the end.'], ['Escape', 'Takes it back while it is held.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1249,7 +1317,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Asks. The focus goes to the answer that changes nothing.'], ['Tab', 'Goes to the other answer.'], ['Escape', 'Takes the question back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1279,7 +1346,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Without sliding', body: ['A press on the knob asks for a second press, and the second one does it. So it works for people who cannot drag.'] },
       { title: 'Keyboard', body: [{ keys: [['→', 'Pushes the knob on. Five times is the whole way.'], ['Escape', 'Lets it glide back.'], ['Enter or Space', 'Twice does it without sliding.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1309,7 +1375,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the field.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1340,7 +1405,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Starts to change it.'], ['Enter', 'Keeps it.'], ['Escape', 'Leaves it as it was.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1369,7 +1433,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the field, and on from it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1400,7 +1463,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Numbers', 'Fill it in.'], ['Backspace', 'Takes away the digit before the cursor.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1430,7 +1492,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Check it again', body: ['The rules help people while they type. A server must still check every password that it gets.'] },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the field, then to the button that shows it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1463,7 +1524,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Numbers', 'Fill the cells.'], ['Backspace', 'Takes the last one away.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1496,7 +1556,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or a comma', 'Adds the word.'], ['Backspace', 'In an empty field: takes the last one away.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1529,7 +1588,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter, Space, ↑ or ↓', 'Opens the list.'], ['↑ ↓', 'Move through the list.'], ['Home, End', 'Go to the first or last.'], ['Letters', 'Go to the option that starts with them.'], ['Enter, Space or Tab', 'Takes the option.'], ['Escape', 'Closes the list and changes nothing.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1562,7 +1620,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['↓ or Enter', 'Opens the list.'], ['↑ ↓', 'Move through it.'], ['Enter or Space', 'Ticks an option. The list stays open.'], ['A letter', 'Goes to the next option that starts with it.'], ['Escape', 'Closes it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1596,7 +1653,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Letters', 'Filter the list.'], ['↑ ↓', 'Open the list and move through it.'], ['Enter', 'Takes the option.'], ['Escape', 'Closes the list and brings back the chosen one.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1688,7 +1744,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the chosen card.'], ['Arrow keys', 'Choose the next one.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1720,7 +1775,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Choose fewer or more stars.'], ['Tab', 'Enters and leaves it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1749,7 +1803,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the chips.'], ['Enter or Space', 'Turns one on or off.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1777,7 +1830,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the chosen one.'], ['← →', 'Choose the one before or after.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1898,7 +1950,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Arrow keys', 'Move by one line.'], ['Page Up, Page Down', 'Move by one long line.'], ['Home, End', 'Go to the ends.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1930,7 +1981,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes from one end to the other.'], ['← →', 'Move it by a step.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -1962,7 +2012,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'By hand', body: ['Turn it from anywhere on it, or press a place on the ring. The scroll wheel turns it only after it was pressed or reached with Tab.'] },
       { title: 'Keyboard', body: [{ keys: [['↑ → and ↓ ←', 'Turn it by a step.'], ['Page Up, Page Down', 'Turn it by a tenth.'], ['Home, End', 'Go to the ends.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2022,7 +2071,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Adds or takes away one. The focus stays on the plus when the last one is removed.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2053,7 +2101,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Server rendering', body: ['The month, today and the language come from the visitor’s computer. On a page that is made on a server, give it a `value` and a `locale`, or show it only in the browser.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Go to the day before or after.'], ['↑ ↓', 'Go to the week before or after.'], ['Home, End', 'Go to the first or last day of the week.'], ['Page Up, Page Down', 'Go to the month before or after. With Shift, the year.'], ['Enter or Space', 'Chooses the day.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2087,7 +2134,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Arrow keys', 'Move by a day or a week.'], ['Home, End', 'Go to the start and the end of the week.'], ['Page Up, Page Down', 'Go to another month.'], ['Enter or Space', 'Takes the day.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2128,7 +2174,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab, ← →', 'Move between the wheels.'], ['↑ ↓', 'Go to the next option, or to the one before.'], ['Page Up, Page Down', 'Move by five.'], ['Home, End', 'Go to the first or the last.'], ['Letters and numbers', 'Go to the option that starts with them.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2160,7 +2205,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab, ← →', 'Move between the wheels.'], ['↑ ↓', 'Go later or earlier.'], ['Page Up, Page Down', 'Move by five.'], ['Home, End', 'Go to the first or the last.'], ['Letters and numbers', 'Go to the one that starts with them, such as `1` `5` for 15.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2190,7 +2234,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'From the screen', body: ['In browsers with an eyedropper, such as Chrome and Edge, a button takes a colour from anywhere on the screen.'] },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the area, the hues, the code and the swatches.'], ['← →', 'In the area: less or more strength.'], ['↑ ↓', 'In the area: brighter or darker.'], ['Shift + arrow keys', 'Ten times as far.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2223,7 +2266,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Check them again', body: ['What it refuses is for the comfort of people. A server must still check every file that it gets.'] },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens the window to choose files.'], ['Tab', 'Goes on to the files, to remove them.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2251,7 +2293,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to Undo, Clear and Type it.'], ['Enter or Space', 'Presses it. Type it opens a field for the name.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2283,7 +2324,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: ['There is nothing to press.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2329,7 +2369,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the headings and the boxes.'], ['Enter or Space', 'On a heading: puts the rows in order, and turns the order around.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2358,7 +2397,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['↑ ↓', 'Move through what is in sight.'], ['→', 'Opens it, or goes to the first thing inside.'], ['←', 'Closes it, or goes to what holds it.'], ['Home, End', 'Go to the first or the last.'], ['Enter or Space', 'Chooses it.'], ['Letters', 'Go to the next one that starts with them.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2388,7 +2426,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['↑ ↓', 'Move through the rows.'], ['→', 'Opens a row, or goes to the first one in it.'], ['←', 'Closes it, or goes to what holds it.'], ['Home, End', 'Go to the first or the last.'], ['Enter or Space', 'Opens or closes it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2417,7 +2454,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'By hand', body: [{ list: ['A mouse drags a row from anywhere on it.', 'A finger rests on the row for a moment and then drags, so the page still scrolls.', 'Without dragging: press the handle, then the row whose place it takes, and the handle again.'] }] },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On a handle: lifts the row, and drops it.'], ['↑ ↓', 'Move the lifted row.'], ['Home, End', 'Move it to the top or the bottom.'], ['Escape', 'Puts it back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2446,7 +2482,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'By hand', body: [{ list: ['A mouse drags a card from anywhere on it.', 'A finger rests on the card for a moment and then drags, so the page still scrolls.', 'Without dragging: press the handle, then “Here” on another column, and the handle again.'] }] },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the handles of the cards.'], ['Enter or Space', 'Lifts the card, and drops it.'], ['↑ ↓ ← →', 'Move the lifted card.'], ['Home, End', 'Move it to the top or the bottom of the column.'], ['Escape', 'Puts it back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2480,7 +2515,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Without dragging', body: ['Use `onOpen` to open a form with the times. Some people cannot drag, and on a phone they have no arrow keys.'] },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the events by time.'], ['↑ ↓', 'Move it earlier or later.'], ['Page Up, Page Down', 'Move it by an hour.'], ['Shift with those', 'Changes its end only.'], ['Escape', 'While dragging: puts it back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2506,7 +2540,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'States', body: ['`done` is the default. The others are `now`, `ahead` and `failed`. Use `now` for one only, because the lens rests on it.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2538,7 +2571,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['↑ ↓', 'Go by a day.'], ['← →', 'Go by a week.'], ['Home, End', 'Go to the first and the last day.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2569,7 +2601,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Colours', body: ['There are six, for dark and for light glass, and they are used in their order. They were checked for colour-blind eyes. To use your own, set `color`, or the variables `--glass-c1` to `--glass-c6` in your CSS.'] },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the chart, then to the button for the table.'], ['← →', 'Go from place to place.'], ['Home, End', 'Go to the first or the last.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2600,7 +2631,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the bars, and to the button for the table.'], ['← →', 'Go from bar to bar.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2630,7 +2660,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Colours', body: ['There are six, for dark and for light glass, and they are used in their order. They were checked for colour-blind eyes. To use your own, set `color`, or the variables `--glass-c1` to `--glass-c6` in your CSS.'] },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the parts.'], ['Enter or Space', 'Keeps one in the middle, or lets it go.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2659,7 +2688,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
           'It also takes `look`, `appearance` and `plain`. Its glass is quieter than usual, so that colours look the same over any picture.',
         ],
       },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2687,7 +2715,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: ['There is nothing to press. Every value is written beside the rings.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2720,7 +2747,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Colours', body: ['There are six, for dark and for light glass, and they are used in their order. They were checked for colour-blind eyes. To use your own, set `color`, or the variables `--glass-c1` to `--glass-c6` in your CSS.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2750,7 +2776,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: ['There is nothing to press. Screen readers hear every name that is shown, and the status.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2778,7 +2803,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Accessibility', body: ['Toasts are read aloud without moving the focus. The clock stops while the pointer or the focus is on one. Closed by keyboard, it gives the focus back.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2807,7 +2831,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes to the action and the close button.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2864,7 +2887,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the tasks.'], ['Space', 'Ticks one.'], ['Enter or Space', 'On the heading, folds and unfolds it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2894,7 +2916,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: ['There is nothing to press. Screen readers hear that it is loading.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2922,7 +2943,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
           'It also takes `look`, `appearance` and `plain`.',
         ],
       },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2947,7 +2967,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
           'It also takes `look` and `appearance`.',
         ],
       },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -2976,7 +2995,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through them.'], ['Enter or Space', 'Gives one, or takes it back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3008,7 +3026,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Pictures from other sites', body: ['The picture is drawn into a canvas, so one from another site needs that site to allow it (CORS). Without that, only the plain picture is shown.'] },
       { title: 'Keyboard', body: [{ keys: [['Arrow keys', 'Move it by 12 pixels, or by 48 with Shift.'], ['+ and −', 'Show things larger or smaller, from 1.5 to 6 times.']] }, 'By hand: pinch on the picture or on a trackpad, or press it twice.'] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3037,7 +3054,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Pictures from other sites', body: ['The picture is drawn into a canvas, so one from another site needs that site to allow it (CORS). Without that, only the plain picture is shown.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Move the handle.'], ['Home, End', 'Show only one of the two.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3066,7 +3082,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'It does not move by itself', body: ['That is on purpose. Slides that change on their own are hard to read, and harder to press.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'With the slides in focus: go to the one before or after.'], ['Home, End', 'Go to the first or the last.'], ['Tab', 'Goes to the slides, the buttons and the dots.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3095,7 +3110,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Goes through the cards.'], ['Enter or Space', 'Takes one out, or puts it back.'], ['Escape', 'Puts it back.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3127,7 +3141,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
       },
       { title: 'Keep the list', body: ['Give it the same `cards` all the way through. It counts for itself how many are gone, so a card can come back.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Throw the card to that side.'], ['Tab', 'Goes through the buttons.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3160,7 +3173,6 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter', 'Sends the message'], ['Shift Enter', 'Starts a new line']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3226,7 +3238,6 @@ return (
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the line and the buttons.'], ['← →', 'Move the position by a second.'], ['Enter or Space', 'Presses a button.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3253,7 +3264,6 @@ return (
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab', 'Moves through the controls.'], ['Enter or Space', 'Turns a switch on or off.'], ['← →', 'Change a level.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3281,7 +3291,6 @@ return (
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'Opens the pile, or the one in focus.'], ['Tab', 'Moves through them and their dismiss buttons.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3311,7 +3320,6 @@ return (
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Tab or ← →', 'Move the lens.'], ['Home, End', 'Go to the first or last.'], ['Enter or Space', 'Takes the app.'], ['Escape', 'Closes it.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3342,7 +3350,6 @@ return (
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On its button, turns the card over.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3373,7 +3380,6 @@ return (
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['Enter or Space', 'On the button of the stub, tears it off.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3403,7 +3409,6 @@ return (
         ],
       },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Go to the next one.'], ['Home, End', 'Go to the first and the last.'], ['Enter or Space', 'Opens the one in front.']] }] },
-      { title: 'Fallback', body: [FALLBACK] },
     ],
   },
   {
@@ -3415,13 +3420,16 @@ return (
     quiet: true,
     sections: [
       {
-        title: 'Version 0.10.1',
+        title: 'Version 1.0.0',
         body: [
-          '31 December 2026. The glass has a name.',
+          '31 December 2026. 100 components that stay as they are, and a server that tells your clanker about them.',
           {
             changes: [
+              ['New', 'An [MCP server](/docs/mcp) at `neoteric-ui.haikalakif.com/mcp`. Claude Code, Codex, Cursor and VS Code can look up components, props and examples by themselves.'],
+              ['Improved', 'From now on, names and props only change with a new major version.'],
               ['Improved', 'The glass of Neoteric UI is called [HyperGlass](/docs/material), everywhere on this site.'],
               ['Improved', 'The docs for coding assistants are now [For Clankers](/docs/ai).'],
+              ['Improved', 'The first pages of the docs show live glass above its code: [a first pane](/docs#first-pane), [a picture and a moving backdrop](/docs/scenes), and [the four knobs](/docs/material) to try.'],
             ],
           },
         ],
@@ -3669,7 +3677,7 @@ return (
       {
         title: 'In short',
         body: [
-          'Last changed on 29 December 2026.',
+          'Last changed on 31 December 2026.',
           {
             list: [
               'You do not need an account, and we never ask for your name or address.',
@@ -3697,6 +3705,10 @@ return (
           'The site is delivered by [Cloudflare](https://www.cloudflare.com/privacypolicy/). As with every website, your browser has to tell it your IP address, the page you ask for and what kind of browser you use. Cloudflare uses this to deliver the site and to protect it from attacks. For that protection it may set a cookie of its own, and your browser may tell it when a page could not be reached.',
           'We see totals from Cloudflare and from Google Search, such as the number of visits, countries and search words. They do not tell us who you are.',
         ],
+      },
+      {
+        title: 'The MCP server',
+        body: ['When you connect an assistant to the [MCP server](/docs/mcp), it sends us the words it looks for, such as “date picker”, and nothing about your project or about you. They are used for the answer and then gone: we keep no log of them. Cloudflare sees the request, as for any page.'],
       },
       {
         title: 'Other sites',

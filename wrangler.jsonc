@@ -2,12 +2,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "neoteric-ui",
   "compatibility_date": "2026-12-28",
-  // Only files: every page is made at build time.
+  // The pages are files, made at build time. The Worker only answers /mcp.
+  "main": "src/mcp/worker.ts",
   "assets": {
     "directory": "./dist/client",
+    "binding": "ASSETS",
+    // A list, not `true`: every other address, a missing one too, is answered by the files alone.
+    "run_worker_first": ["/mcp", "/mcp/"],
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // What people ask their assistants is not kept. The privacy policy says so.
+  "observability": { "enabled": false },
   "routes": [{ "pattern": "neoteric-ui.haikalakif.com", "custom_domain": true }],
   // One address only, so that search engines see no copies.
   "workers_dev": false,

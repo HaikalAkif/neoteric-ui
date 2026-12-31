@@ -2,9 +2,9 @@ import { ClientOnly, Link } from '@tanstack/react-router'
 import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 
 import { addCommand, pages, RELEASED, slug, type Block } from '../docs/content'
-import { sources } from '../docs/demos'
+import { shows, showSources, sources } from '../docs/demos'
 import { backdropOf, type Backdrop } from './backdrops'
-import { Code, Run } from './code'
+import { Code, Run, Tabs } from './code'
 import type { Size, View } from './demo-bar'
 import { tellGlass, useGlass } from './glass'
 import { Rail } from './rail'
@@ -27,10 +27,31 @@ function Text({ children }: { children: string }) {
   })
 }
 
+const parts = Object.fromEntries(Object.entries(shows).map(([name, load]) => [name, lazy(load)]))
+
+/** A page of the docs' own that runs, above its code. */
+function Show({ name, file }: { name: string; file: string }) {
+  const Page = parts[name]
+  return (
+    <div className="show">
+      <div className="show-stage" data-show={name}>
+        <ClientOnly>
+          <Suspense>
+            <Page />
+          </Suspense>
+        </ClientOnly>
+      </div>
+      <Code file={file}>{showSources[name]}</Code>
+    </div>
+  )
+}
+
 function Part({ block }: { block: Block }) {
   if (typeof block === 'string') return <p><Text>{block}</Text></p>
   if ('list' in block) return <ul>{block.list.map((line) => <li key={line}><Text>{line}</Text></li>)}</ul>
   if ('code' in block) return <Code file={block.file}>{block.code}</Code>
+  if ('show' in block) return <Show name={block.show} file={block.file} />
+  if ('tabs' in block) return <Tabs label={block.label} tabs={block.tabs.map((tab) => ({ ...tab, note: <Text>{tab.note}</Text> }))} />
   if ('run' in block) return <Run>{block.run}</Run>
   if ('changes' in block) return (
     <ul className="changes">

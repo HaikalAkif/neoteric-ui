@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, normalize } from 'node:path'
 
-import { pages } from '../src/docs/content'
+import { pages, slug } from '../src/docs/content'
 import { expect, test } from './test'
 
 // What the shadcn CLI installs has to be complete, or a component does not even compile in someone's project.
@@ -44,4 +44,15 @@ test('every component is in the registry, the docs and the demos', () => {
   const documented = new Set(pages.map((p) => p.item))
   expect(items.map((i) => i.name).filter((name) => !documented.has(name))).toEqual([])
   expect(pages.filter((p) => p.item && !existsSync(`src/docs/demos/${p.demo}.tsx`)).map((p) => p.path)).toEqual([])
+})
+
+test('every link in the docs leads to a page and a heading that are there', () => {
+  const places = new Set(['/', '/gallery', '/showcase', '/lab', '/llms.txt', '/llms-full.txt'])
+  for (const { path, item, demo, sections } of pages) {
+    places.add(path).add(`${path}.md`)
+    for (const title of [...(demo ? ['Preview'] : []), ...(item ? ['Install'] : []), ...sections.map((s) => s.title)]) places.add(`${path}#${slug(title)}`)
+  }
+  const links = pages.flatMap((page) => [...JSON.stringify(page.sections).matchAll(/\]\((\/[^)]*)\)/g)].map((m) => [page.path, m[1]]))
+  expect(links.length).toBeGreaterThan(100)
+  expect(links.filter(([, to]) => !places.has(to))).toEqual([])
 })

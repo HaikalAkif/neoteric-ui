@@ -9,7 +9,7 @@ HyperGlass components for React that bend a backdrop with WebGL2. They are insta
 
 ## Steps
 
-1. Read https://neoteric-ui.haikalakif.com/llms.txt and open the page of each component you need. Those pages hold the current props and an example.
+1. If the tools of the `neoteric-ui` MCP server are there, use them: `neoteric_search_components`, then `neoteric_get_component`. Otherwise read https://neoteric-ui.haikalakif.com/llms.txt and open the page of each component you need. Those pages hold the current props and an example.
 2. Install each one with shadcn: `npx shadcn@latest add HaikalAkif/neoteric-ui/<item>`.
    Without shadcn, copy them all: `npx degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric`.
 3. Wrap the area in one `GlassScene` and give it a `paint` function that draws the backdrop.
@@ -151,10 +151,13 @@ HyperGlass components for React that bend a backdrop with WebGL2. They are insta
 
 ## Rules
 
-- Install the files. Never write them again from memory, and do not edit `components/neoteric/engine`.
+<!-- rules: written by pnpm build -->
+- Install the files. Never write them again from memory, and do not edit `components/neoteric/engine`: the look depends on exact numbers in it.
+- Put every component inside one `GlassScene` for the whole page. Without a scene it falls back to CSS glass.
 - Glass bends only the backdrop of its scene, not other page content. Do not place it over scrolling text.
 - Keep `paint` outside the component or in `useCallback`, so the backdrop is not painted again on every render.
 - Set the glass once for the whole app, on the scene: `look={{ frost, tint, refraction, saturation }}` from 0 to 100, `appearance`, and `corners` (0 is square, 1 as designed, 2 twice as round).
 - Style through props, `className` and `style`. Take text colours from `var(--glass-ink)` and `var(--glass-ink-soft)`.
 - In Next.js, the file with the scene needs `'use client'`.
-- The text in the examples is sample text. Write the user's own.
+- The text and data in the examples are samples. Write the user’s own.
+<!-- /rules -->

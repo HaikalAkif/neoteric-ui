@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { REPO, SITE } from '../src/docs/content.ts'
+import { MCP, REPO, SITE } from '../src/docs/content.ts'
 
 const BUILT = 'dist/client'
 /** The last releases as they were published, one folder each. Not in git. */
@@ -85,4 +85,18 @@ for (const old of kept.slice(0, Math.max(0, kept.length + 1 - KEEP))) rmSync(old
 
 const pages = [...readFileSync(`${BUILT}/sitemap.xml`, 'utf8').matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]).pathname)
 if (!(await settled([...pages, ...assetsIn(BUILT)], 'Pages and files'))) throw new Error('Published, but some addresses do not answer.')
+// The MCP server goes out with the pages, and has to be the new one too.
+const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }
+const until = Date.now() + 3 * 60_000
+const said = () =>
+  fetch(MCP, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'release', version } } }),
+    signal: AbortSignal.timeout(15_000),
+  }).then((r) => r.text(), String)
+while (!(await said()).includes(`"version":"${version}"`)) {
+  if (Date.now() > until) throw new Error(`Published, but ${MCP} does not answer as version ${version}.`)
+  await wait(10)
+}
 console.log('Released.')

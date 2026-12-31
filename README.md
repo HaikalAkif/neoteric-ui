@@ -19,7 +19,7 @@
 - **For everyone.** Every component works from the keyboard and respects the reduced motion setting. Without WebGL2 it falls back to CSS glass.
 - **Quiet.** Nothing is drawn while nothing moves.
 
-> Version 0.10. The components work and are tested in Chromium, Firefox and WebKit, but names and props can still change.
+> Version 1.0. Tested in Chromium, Firefox and WebKit. Names and props only change with a new major version.
 
 ## Start in two minutes
 
@@ -39,30 +39,41 @@ npx degit HaikalAkif/neoteric-ui/src/components/neoteric src/components/neoteric
 
 **2. Put it in a scene.** A scene paints the backdrop, and every pane inside bends it:
 
+<!-- scene: written by pnpm build -->
 ```tsx
 'use client'
 
 import { GlassPane } from '@/components/neoteric/glass-pane'
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
+// Draws the backdrop: an evening sky with a low sun.
 const paint = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
   const sky = ctx.createLinearGradient(0, 0, width, height)
   sky.addColorStop(0, '#0b1d2a')
   sky.addColorStop(1, '#d8643a')
   ctx.fillStyle = sky
   ctx.fillRect(0, 0, width, height)
+  ctx.fillStyle = '#f3b27a'
+  ctx.arc(width / 2, height * 0.74, 110, 0, Math.PI * 2)
+  ctx.fill()
 }
 
 export default function Page() {
   return (
-    <GlassScene paint={paint} style={{ minHeight: '100vh', padding: 48 }}>
-      <GlassPane style={{ padding: 24 }}>Hello from behind the glass</GlassPane>
+    <GlassScene
+      paint={paint}
+      style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}
+    >
+      <GlassPane style={{ padding: '32px 40px' }}>
+        Hello from behind the glass
+      </GlassPane>
     </GlassScene>
   )
 }
 ```
+<!-- /scene -->
 
-A web page cannot read the pixels behind an element, so the glass bends the backdrop that its scene owns, not other page content. [Scenes and stages](https://neoteric-ui.haikalakif.com/docs/scenes) shows pictures, video and moving backdrops.
+A web page cannot read the pixels behind an element, so the glass bends the backdrop that its scene owns, not other page content. [Scenes and stages](https://neoteric-ui.haikalakif.com/docs/scenes) shows how to use a picture or a moving backdrop.
 
 **3. Make the glass your own.** Every preview in the [docs](https://neoteric-ui.haikalakif.com/docs/glass-dock) has a *Tune the glass* button: frost, tint, bend, colour and corners, with the code to copy.
 
@@ -224,13 +235,13 @@ All live in the [gallery](https://neoteric-ui.haikalakif.com/gallery), and all a
 
 ## For Clankers
 
-Add the skill to the coding agents you use:
+Connect the [MCP server](https://neoteric-ui.haikalakif.com/docs/mcp), and your clanker looks up components, props and examples by itself. In Claude Code:
 
 ```sh
-npx skills add HaikalAkif/neoteric-ui
+claude mcp add --transport http neoteric-ui https://neoteric-ui.haikalakif.com/mcp
 ```
 
-Or point your clanker at [llms.txt](https://neoteric-ui.haikalakif.com/llms.txt).
+Codex, Cursor and VS Code work too. Or add the skill, which needs no server: `npx skills add HaikalAkif/neoteric-ui`.
 
 ## Fork it and change it
 
@@ -252,6 +263,7 @@ You need Node 24 or newer and [pnpm](https://pnpm.io).
 | [src/components/neoteric/engine](src/components/neoteric/engine) | What draws the glass: shaders, springs and contrast |
 | [src/docs](src/docs) | Everything the docs say, and the demos they show |
 | [src/site](src/site), [src/home](src/home), [src/lab](src/lab) | The website |
+| [src/mcp](src/mcp) | The MCP server |
 | [tests](tests) | The tests |
 | [skills](skills) | The skill for clankers |
 

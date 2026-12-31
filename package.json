@@ -1,7 +1,7 @@
 {
   "name": "neoteric-ui",
   "description": "HyperGlass components for React, free and open source",
-  "version": "0.10.1",
+  "version": "1.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -26,6 +26,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -34,6 +36,7 @@
     "oxlint": "^1.100.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
-    "wrangler": "^4.177.0"
+    "wrangler": "^4.177.0",
+    "zod": "^4"
   }
 }

@@ -801,6 +801,53 @@ body:has(.site) {
     line-height: 1.7;
     tab-size: 2;
   }
+  .code pre[data-wrap] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .runners {
+    display: flex;
+    height: 100%;
+    margin-left: -12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .runners .runner {
+    flex: none;
+    margin: 0;
+  }
+  p.code-where {
+    margin: 0;
+    padding: 14px 16px 0;
+    color: var(--soft);
+    font: 14px var(--mono);
+  }
+  .show {
+    margin: 0 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  /* The examples are whole pages. Here they get a part of one. */
+  .show-stage {
+    height: 320px;
+    background: var(--sheet);
+  }
+  .show-stage[data-show='knobs'] {
+    height: 380px;
+  }
+  .show-stage > .glass-scene {
+    height: 100%;
+    min-height: 0 !important;
+  }
+  .show > .code {
+    margin: 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .show pre {
+    max-height: 380px;
+  }
   .code pre:focus-visible {
     outline-offset: -2px;
   }
