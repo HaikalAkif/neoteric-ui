@@ -42,7 +42,7 @@ export function coverAll(gl: WebGL2RenderingContext) {
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
 }
 
-/** Fills the smaller levels of the bound texture, each from the one above it, the only one it may read meanwhile. Leaves the framebuffer bound. */
+/** Fills the smaller levels of the bound texture, each from the one above it, the only one it may read meanwhile. What is drawn next goes to the canvas again. */
 export function pyramid(gl: WebGL2RenderingContext, down: Program, framebuffer: WebGLFramebuffer, texture: WebGLTexture, w: number, h: number, levels: number) {
   const sizeAt = (level: number) => [Math.max(1, w >> level), Math.max(1, h >> level)] as const
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
@@ -61,7 +61,7 @@ export function pyramid(gl: WebGL2RenderingContext, down: Program, framebuffer: 
   }
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_BASE_LEVEL, 0)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAX_LEVEL, levels - 1)
-  return sizeAt
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null)
 }
 
 export type Backdrop = { width: number; height: number; scale: number; maxLod: number }

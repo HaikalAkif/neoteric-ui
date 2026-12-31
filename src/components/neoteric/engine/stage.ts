@@ -275,7 +275,6 @@ export class Stage {
     gl.bindTexture(gl.TEXTURE_2D, texture!)
     pyramid(gl, down, framebuffer, texture!, w, h, LEVELS)
 
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.viewport(0, 0, w, h)
     gl.useProgram(show.program)
     gl.uniform1f(show.at('uHeight'), h)

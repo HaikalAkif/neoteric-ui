@@ -23,6 +23,8 @@ html:has(.gallery) {
   > main {
     max-width: 1440px;
     margin: 0 auto;
+    /* The room of every card is kept, so nothing has to be made up for. Safari would go astray when a card wakes up. */
+    overflow-anchor: none;
     padding: 0 max(var(--page), env(safe-area-inset-right)) 32px max(var(--page), env(safe-area-inset-left));
     outline: 0;
   }

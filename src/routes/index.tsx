@@ -1,7 +1,7 @@
 import { ClientOnly, createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense } from 'react'
 
-import { ABOUT, pages, RELEASED, REPO, SITE } from '../docs/content'
+import { ABOUT, pages, RELEASED, REPO, SITE } from '../docs/pages'
 import '../home/home.css'
 import { seo } from '../site/seo'
 

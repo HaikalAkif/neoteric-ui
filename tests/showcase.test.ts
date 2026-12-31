@@ -40,6 +40,17 @@ for (const theme of ['light', 'dark'] as const)
       }
     })
 
+test('the first page of the showcase scrolls through without an error', async ({ page }) => {
+  await open(page, 'today')
+  const end = await page.evaluate(() => document.documentElement.scrollHeight)
+  // Whatever goes wrong while the glass is drawn ends up in the list of errors that every test looks at.
+  for (let y = 0; y < end; y += 300) {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y)
+    await page.waitForTimeout(60)
+  }
+  await expect(page.locator('.glass-header')).toBeVisible()
+})
+
 for (const width of [320, 375, 768, 1440])
   test(`nothing sticks out of the showcase at ${width}`, async ({ page }) => {
     test.slow()

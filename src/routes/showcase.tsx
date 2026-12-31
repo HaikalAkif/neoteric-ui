@@ -1,8 +1,10 @@
+import font from '@fontsource-variable/geologica/files/geologica-latin-full-normal.woff2?url'
 import { ClientOnly, createFileRoute } from '@tanstack/react-router'
 import { lazy, Suspense } from 'react'
 
 import '../site/site.css'
 import '../site/words.css'
+import { FIRST, TALL } from '../showcase/first'
 import { crumbs, seo } from '../site/seo'
 import { READ_THEME } from '../site/theme'
 
@@ -24,7 +26,10 @@ const Words = () => (
 export const Route = createFileRoute('/showcase')({
   head: () => {
     const page = seo({ path: '/showcase', title: 'Showcase: a full website made with Neoteric UI', description: DESCRIPTION, data: [crumbs(['Neoteric UI', '/'], ['Showcase', '/showcase'])] })
-    return { ...page, meta: [...page.meta, { name: 'color-scheme', content: 'light dark' }], scripts: [...page.scripts, { children: READ_THEME }] }
+    const painting = { rel: 'preload', as: 'image', type: 'image/webp', fetchPriority: 'high' } as const
+    const letters = { rel: 'preload', as: 'font', type: 'font/woff2', href: font, crossOrigin: 'anonymous' } as const
+    const links = [...page.links, letters, { ...painting, href: FIRST.tall, media: TALL }, { ...painting, href: FIRST.whole, media: `not all and ${TALL}` }]
+    return { ...page, links, meta: [...page.meta, { name: 'color-scheme', content: 'light dark' }], scripts: [...page.scripts, { children: READ_THEME }] }
   },
   component: () => (
     <ClientOnly fallback={<Words />}>

@@ -4,7 +4,7 @@ import { ClientOnly, createFileRoute, Outlet, useLocation, useNavigate } from '@
 import Lenis from 'lenis'
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, type MouseEvent } from 'react'
 
-import { pages, RELEASED } from '../../docs/content'
+import { pages, RELEASED } from '../../docs/pages'
 import { Foot, Top } from '../../site/frame'
 import { Nav } from '../../site/nav'
 import '../../site/site.css'

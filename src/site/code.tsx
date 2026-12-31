@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 
-import { RUNNERS } from '../docs/content'
+import { RUNNERS } from '../docs/pages'
 
 const KINDS = ['note', 'text', 'word', 'tag', 'attribute', 'number']
 const TOKENS =

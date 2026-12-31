@@ -1,8 +1,10 @@
 /* The words of a page that needs a browser, until it is ready. */
 .showcase-words {
-  max-width: 60ch;
-  margin: 12vh auto;
-  padding: 0 24px;
+  box-sizing: border-box;
+  max-width: calc(60ch + 48px);
+  margin: 0 auto;
+  /* A margin would push the body down, and the page would jump when the words go. */
+  padding: 12vh 24px;
   color: light-dark(#121417, #f1f3f4);
   font: 500 17px/1.6 'Geologica Variable', sans-serif;
 }

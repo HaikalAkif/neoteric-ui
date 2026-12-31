@@ -1,8 +1,10 @@
 import { ClientOnly, Link } from '@tanstack/react-router'
 import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 
-import { addCommand, pages, RELEASED, slug, type Block } from '../docs/content'
-import { shows, showSources, sources } from '../docs/demos'
+import type { Body } from '../docs/body'
+import { shows } from '../docs/demos'
+import { addCommand, pages, RELEASED, slug } from '../docs/pages'
+import type { Block } from '../docs/site'
 import { backdropOf, type Backdrop } from './backdrops'
 import { Code, Run, Tabs } from './code'
 import type { Size, View } from './demo-bar'
@@ -30,7 +32,7 @@ function Text({ children }: { children: string }) {
 const parts = Object.fromEntries(Object.entries(shows).map(([name, load]) => [name, lazy(load)]))
 
 /** A page of the docs' own that runs, above its code. */
-function Show({ name, file }: { name: string; file: string }) {
+function Show({ name, file, source }: { name: string; file: string; source: string }) {
   const Page = parts[name]
   return (
     <div className="show">
@@ -41,16 +43,16 @@ function Show({ name, file }: { name: string; file: string }) {
           </Suspense>
         </ClientOnly>
       </div>
-      <Code file={file}>{showSources[name]}</Code>
+      <Code file={file}>{source}</Code>
     </div>
   )
 }
 
-function Part({ block }: { block: Block }) {
+function Part({ block, sources }: { block: Block; sources: Record<string, string> }) {
   if (typeof block === 'string') return <p><Text>{block}</Text></p>
   if ('list' in block) return <ul>{block.list.map((line) => <li key={line}><Text>{line}</Text></li>)}</ul>
   if ('code' in block) return <Code file={block.file}>{block.code}</Code>
-  if ('show' in block) return <Show name={block.show} file={block.file} />
+  if ('show' in block) return <Show name={block.show} file={block.file} source={sources[block.show]} />
   if ('tabs' in block) return <Tabs label={block.label} tabs={block.tabs.map((tab) => ({ ...tab, note: <Text>{tab.note}</Text> }))} />
   if ('run' in block) return <Run>{block.run}</Run>
   if ('changes' in block) return (
@@ -89,7 +91,7 @@ const DemoBar = lazy(() => import('./demo-bar').then((all) => ({ default: all.De
 const Tune = lazy(() => import('./demo-bar').then((all) => ({ default: all.Tune })))
 const BackdropBar = lazy(() => import('./demo-bar').then((all) => ({ default: all.BackdropBar })))
 
-function Demo({ name, title }: { name: string; title: string }) {
+function Demo({ name, title, source }: { name: string; title: string; source: string }) {
   const [view, setView] = useState<View>('preview')
   const [size, setSize] = useState<Size>('desktop')
   const [backdrop, setBackdrop] = useState<Backdrop>(() => backdropOf(name))
@@ -142,7 +144,7 @@ function Demo({ name, title }: { name: string; title: string }) {
       <div className="demo-stage" hidden={view === 'code'}>
         <iframe ref={frame} src={`/preview/${first}`} onLoad={onLoad} title={`${title}, live`} loading="lazy" data-size={size} />
       </div>
-      {view === 'code' && <Code file="app.tsx">{sources[name]}</Code>}
+      {view === 'code' && <Code file="app.tsx">{source}</Code>}
       {view === 'preview' && (
         <div className="demo-bar demo-foot">
           <ClientOnly>
@@ -154,16 +156,16 @@ function Demo({ name, title }: { name: string; title: string }) {
       )}
       {view === 'preview' && tuning && (
         <Suspense>
-          <Tune part={/export default function (\w+)/.exec(sources[name])?.[1] ?? 'App'} />
+          <Tune part={/export default function (\w+)/.exec(source)?.[1] ?? 'App'} />
         </Suspense>
       )}
     </section>
   )
 }
 
-export function DocsPage({ path }: { path: string }) {
+export function DocsPage({ path, body }: { path: string; body: Body }) {
   const page = pages.find((p) => p.path === path)
-  const titles = useMemo(() => [...(page?.demo ? ['Preview'] : []), ...(page?.item && RELEASED ? ['Install'] : []), ...(page?.sections.map((s) => s.title) ?? [])], [page])
+  const titles = useMemo(() => [...(page?.demo ? ['Preview'] : []), ...(page?.item && RELEASED ? ['Install'] : []), ...body.sections.map((s) => s.title)], [page, body])
   if (!page) return null
   const order = pages.filter((p) => p.group !== 'More')
   const at = order.indexOf(page)
@@ -188,7 +190,7 @@ export function DocsPage({ path }: { path: string }) {
           </h1>
           <p className="summary">{page.summary}</p>
         </Fragment>
-        {page.demo && <Demo key="demo" name={page.demo} title={page.title} />}
+        {page.demo && <Demo key="demo" name={page.demo} title={page.title} source={body.source} />}
         <Fragment key={`rest ${path}`}>
           {page.item && RELEASED && (
             <section>
@@ -199,10 +201,10 @@ export function DocsPage({ path }: { path: string }) {
               </p>
             </section>
           )}
-          {page.sections.map(({ title, body }) => (
+          {body.sections.map(({ title, body: blocks }) => (
             <section key={title}>
               <h2 id={slug(title)}>{title}</h2>
-              {body.map((block, i) => <Part key={i} block={block} />)}
+              {blocks.map((block, i) => <Part key={i} block={block} sources={body.shows} />)}
             </section>
           ))}
           <p className="as-text">

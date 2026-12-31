@@ -1,7 +1,7 @@
 import { ClientOnly } from '@tanstack/react-router'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 
-import { slug } from '../docs/content'
+import { slug } from '../docs/pages'
 import type { Place } from './thread'
 
 const Thread = lazy(() => import('./thread'))

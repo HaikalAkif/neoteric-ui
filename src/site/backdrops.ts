@@ -1,7 +1,7 @@
 // What the previews stand on. Each is drawn in code, by day and by night, and shows another side of the glass:
 // fine lines show how it bends, soft lights how it blurs, and strong shapes what it does to colour.
 import type { Paint } from '../components/neoteric/engine/renderer'
-import { KINDS, pages, type Kind } from '../docs/content'
+import { KINDS, pages, type Kind } from '../docs/pages'
 import { dawn, dusk } from '../lab/wallpapers'
 
 /** The same number from 0 to 1 for the same place, so that a backdrop does not change as the page grows. */

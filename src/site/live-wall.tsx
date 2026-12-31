@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type M
 
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
-import { pages } from '../docs/content'
+import { pages } from '../docs/pages'
 import { demos } from '../docs/demos'
 import { BACKDROPS, type Backdrop } from './backdrops'
 import { BackdropChoice } from './demo-bar'

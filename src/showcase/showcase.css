@@ -218,7 +218,8 @@ body:has(.md) {
     position: relative;
   }
 }
-.md-hour > img {
+.md-hour > img,
+.md-hour > picture > img {
   position: absolute;
   inset: 0;
   width: 100%;

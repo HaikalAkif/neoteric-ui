@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 
-import { RELEASED, REPO } from '../docs/content'
+import { RELEASED, REPO } from '../docs/pages'
 import { Brand } from './brand'
 import { Explore } from './explore'
 import { switchTheme } from './theme'

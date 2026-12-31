@@ -6,7 +6,7 @@ import { flushSync } from 'react-dom'
 import { GlassBadge } from '@/components/neoteric/glass-badge'
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
-import { addCommand, KINDS, pages, RELEASED, type Kind, type Page } from '../docs/content'
+import { addCommand, KINDS, pages, RELEASED, type Kind, type Page } from '../docs/pages'
 import { demos } from '../docs/demos'
 import { BACKDROPS, backdropOf, type Backdrop } from '../site/backdrops'
 import { find } from '../site/find'

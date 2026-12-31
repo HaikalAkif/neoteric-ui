@@ -166,6 +166,10 @@ export class Scene {
   private cells: Cells = { width: 0, height: 0, data: new Uint8Array() }
   /** The cells on their way from the GPU. */
   private packed?: { sync: WebGLSync; buffer: WebGLBuffer; width: number; height: number }
+  /** The backdrop has changed since they were asked for. */
+  private outdated = false
+  /** The first colours of a new backdrop are not here yet. */
+  private waiting = false
   version = 0
   private readonly canvas: HTMLCanvasElement
   private paint: Paint
@@ -199,13 +203,14 @@ export class Scene {
 
   /** Whether the colours known are those of the backdrop as it is now. */
   get known() {
-    return !this.packed && this.cells.width > 0
+    return !this.waiting && this.cells.width > 0
   }
 
   /** The context came back empty. */
   reset() {
     this.texture = null
     this.packed = undefined
+    this.outdated = false
     this.repaint()
   }
 
@@ -282,12 +287,25 @@ export class Scene {
     gl.bindTexture(gl.TEXTURE_2D, this.texture)
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, this.canvas)
 
-    const sizeAt = pyramid(gl, down, framebuffer, this.texture, w, h, this.levels)
-    // One small level is read back, once per backdrop. It arrives some frames later: waiting for it would stop the page until the GPU is done.
+    pyramid(gl, down, framebuffer, this.texture, w, h, this.levels)
+    // While the last colours are on their way they are not asked for again: a backdrop that changes in every frame would never get any.
+    if (this.packed) this.outdated = true
+    else {
+      this.waiting = true
+      this.ask()
+    }
+  }
+
+  /** Has one small level read back. It arrives some frames later: waiting for it would stop the page until the GPU is done. */
+  private ask() {
+    if (!gpu || !this.texture) return
+    const { gl, framebuffer } = gpu
+    this.outdated = false
     const level = Math.min(this.levels - 1, Math.max(0, Math.round(Math.log2(CELL * this.scale))))
+    const cw = Math.max(1, this.canvas.width >> level)
+    const ch = Math.max(1, this.canvas.height >> level)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.texture, level)
-    const [cw, ch] = sizeAt(level)
-    this.drop()
     const buffer = gl.createBuffer()
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER, buffer)
     gl.bufferData(gl.PIXEL_PACK_BUFFER, cw * ch * 4, gl.STREAM_READ)
@@ -313,9 +331,11 @@ export class Scene {
       gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null)
       this.cells = { width: packed.width, height: packed.height, data }
       this.version++
+      this.waiting = false
     }
     this.drop()
-    return false
+    if (this.outdated) this.ask()
+    return !!this.packed
   }
 
   private drop() {

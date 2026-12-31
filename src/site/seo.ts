@@ -1,4 +1,4 @@
-import { SITE } from '../docs/content'
+import { SITE } from '../docs/pages'
 
 const NAME = 'Neoteric UI'
 

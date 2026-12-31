@@ -1,4 +1,4 @@
-import { GROUPS, pages, type Group, type Page } from '../docs/content'
+import { GROUPS, pages, type Group, type Page } from '../docs/pages'
 import { ALSO } from '../docs/known'
 
 /** Pages by group that have every word of `query` in their title, kind, summary or other names. Those with it in the title come first. */

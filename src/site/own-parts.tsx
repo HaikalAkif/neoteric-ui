@@ -4,7 +4,7 @@ import { GlassAction } from '@/components/neoteric/glass-action'
 import { GlassPane } from '@/components/neoteric/glass-pane'
 import { GlassScene } from '@/components/neoteric/glass-scene'
 
-import { addCommand } from '../docs/content'
+import { addCommand } from '../docs/pages'
 import { BACKDROPS } from './backdrops'
 import { useTheme } from './theme'
 

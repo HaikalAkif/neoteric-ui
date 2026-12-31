@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 
-import { pages, type Group } from '../docs/content'
+import { pages, type Group } from '../docs/pages'
 import { find } from './find'
 
 /** One small drawing for each group. */

@@ -5,6 +5,7 @@ import type { Paint } from '@/components/neoteric/engine/renderer'
 import { GlassDefaults, GlassScene, useScene } from '@/components/neoteric/glass-scene'
 
 import { pictureOf, type Work } from './art'
+import { TALL } from './first'
 
 /** The whole picture where the glass is painted, cut as `object-fit: cover` cuts it on the page. */
 function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, box: DOMRect) {
@@ -86,9 +87,16 @@ function Follow({ root }: { root: { current: HTMLDivElement | null } }) {
 }
 
 /** A painting that the glass can bend. */
-export const Painting = ({ work, small, alt, ...rest }: { work: Work; small?: boolean; 'data-dim'?: string } & ComponentProps<'img'>) => (
-  <img data-live="" src={pictureOf(work.id, small)} alt={alt ?? `${work.title}, by ${work.artist}`} draggable={false} {...rest} />
-)
+export const Painting = ({ work, small, tall, alt, ...rest }: { work: Work; small?: boolean; /** Its middle alone, for a screen that shows no more. */ tall?: string; 'data-dim'?: string } & ComponentProps<'img'>) => {
+  const img = <img data-live="" src={pictureOf(work.id, small)} alt={alt ?? `${work.title}, by ${work.artist}`} draggable={false} {...rest} />
+  if (!tall) return img
+  return (
+    <picture>
+      <source media={TALL} srcSet={tall} />
+      {img}
+    </picture>
+  )
+}
 
 /** Whether words and glass are for a dark or a light place. */
 const ToneContext = createContext<Appearance>('light')
@@ -109,8 +117,8 @@ export function useToneAt(y: number, otherwise: Appearance) {
     const read = () => {
       frame = 0
       const at = y < 0 ? innerHeight + y : y
-      // Later ones lie over earlier ones.
-      const under = [...document.querySelectorAll<HTMLElement>('.md [data-tone]')].filter((el) => {
+      // Later ones lie over earlier ones. A button has a tone too, but a different kind.
+      const under = [...document.querySelectorAll<HTMLElement>('.md :is([data-tone=light], [data-tone=dark])')].filter((el) => {
         const box = el.getBoundingClientRect()
         return box.top <= at && box.bottom > at
       })

@@ -19,6 +19,7 @@ import { toast } from '@/components/neoteric/glass-toast'
 import { useWidth } from '@/components/neoteric/use-chart'
 
 import { clock, pictureOf, workOf } from './art'
+import { FIRST } from './first'
 import lamplight from './art/twilight-lamp.webp'
 import { Painting, Tone, useToneAt } from './light'
 import { closes, inDays, Part, useSite } from './site'
@@ -45,7 +46,7 @@ const MENU: [string, string, number][] = [
 /** One screen of the day. The next one slides over it. */
 const Hour = ({ at, name, tone, work, className = '', children }: { at: number; name: string; tone: 'light' | 'dark'; work?: string; className?: string; children: ReactNode }) => (
   <section className={`md-hour ${className}`} data-live="" data-tone={tone} data-hour={at} aria-label={`${clock(at)}, ${name}`}>
-    {work && <Painting work={workOf(work)} loading={at < 6 ? undefined : 'lazy'} fetchPriority={at < 6 ? 'high' : undefined} />}
+    {work && <Painting work={workOf(work)} {...(at < 6 ? { tall: FIRST.tall, fetchPriority: 'high' } : { loading: 'lazy' })} />}
     <div className="md-hour-in">
       <Tone is={tone}>{children}</Tone>
     </div>

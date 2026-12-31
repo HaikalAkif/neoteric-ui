@@ -1,59 +1,10 @@
 // Everything the docs say. The pages, their Markdown copies and llms.txt are all made from this file.
 // Text may use `code` and [links](/docs).
+// The site itself imports ./pages and ./body instead, so that a page loads its own words and not those of all the others.
 
-export type Block =
-  | string
-  | { list: string[] }
-  | { code: string; file?: string }
-  /** A page from shows/ that runs, above its own code. */
-  | { show: string; file: string }
-  /** The same thing for several tools, of which one is shown at a time. */
-  | { tabs: { name: string; file: string; code: string; note: string }[]; label: string }
-  /** A command that downloads a tool and runs it, shown for each package manager. */
-  | { run: string }
-  | { changes: [kind: 'New' | 'Improved' | 'Fixed', text: string][] }
-  | { props: [name: string, type: string, what: string][] }
-  | { keys: [keys: string, does: string][] }
+import { addCommand, RELEASED, REPO, SITE, type Page } from './site.ts'
 
-/** The order of the lists in the docs. The five in the middle hold the components. */
-export const KINDS = {
-  Surfaces: 'What everything else sits on, or opens in.',
-  Navigation: 'Getting from one place to another.',
-  Forms: 'What people press, type and choose.',
-  Data: 'What there is, to look through and put in order.',
-  Feedback: 'What the app says back.',
-  Showpieces: 'Whole pieces of a desktop, ready to use.',
-}
-export type Kind = keyof typeof KINDS
-export type Group = 'Start' | Kind | 'More'
-export const GROUPS = ['Start', ...Object.keys(KINDS), 'More'] as Group[]
-
-export type Page = {
-  path: string
-  title: string
-  summary: string
-  /** The description in search results: up to about 155 characters. */
-  about: string
-  group: Group
-  badge?: 'New' | 'Updated'
-  /** A file in demos/ to show at the top. */
-  demo?: string
-  /** What the shadcn CLI installs. */
-  item?: string
-  /** The large title, when it says more than the name in the lists. */
-  heading?: string
-  /** Kept out of search engines, so that it does not stand in for the pages people look for. */
-  quiet?: true
-  sections: { title: string; body: Block[] }[]
-}
-
-export const SITE = 'https://neoteric-ui.haikalakif.com'
-/** Off hides the install commands and the links to the repository, for when it is private. */
-export const RELEASED: boolean = true
-export const REPO = 'https://github.com/HaikalAkif/neoteric-ui'
-export const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-export const addCommand = (item: string) => `shadcn@latest add HaikalAkif/neoteric-ui/${item}`
-export const RUNNERS = { npm: 'npx', pnpm: 'pnpm dlx', yarn: 'yarn dlx', bun: 'bunx --bun' }
+export * from './site.ts'
 
 /** The scene that an example of the docs is shown in, for assistants. The example is called `Example` in it. */
 export const SCENE_AROUND = `'use client'
@@ -3433,9 +3384,11 @@ return (
               ['New', 'Changing from dark to light is a sunrise: daylight climbs the page with the colours of a low sun. Changing back, night comes down.'],
               ['Improved', 'From now on, names and props only change with a new major version.'],
               ['Improved', 'Pages with a lot of glass scroll far more smoothly: scenes away from the screen rest, and all the glass of a frame is drawn in one go.'],
+              ['Improved', 'Pages load faster: each page of the docs brings only its own text and examples.'],
               ['Improved', 'The glass of Neoteric UI is called [HyperGlass](/docs/material), everywhere on this site.'],
               ['Improved', 'The docs for coding assistants are now [For Clankers](/docs/ai).'],
               ['Improved', 'The first pages of the docs show live glass above its code: [a first pane](/docs#first-pane), [a picture and a moving backdrop](/docs/scenes), and [the four knobs](/docs/material) to try.'],
+              ['Fixed', 'The [showcase](/showcase) could stop with an error while scrolling.'],
             ],
           },
         ],
@@ -3772,6 +3725,3 @@ return (
     ],
   },
 ]
-
-/** What it all is, in two sentences: for the landing page and for search engines. */
-export const ABOUT = `${pages.filter((page) => page.item).length} HyperGlass components for React, free and open source. Real refraction in WebGL2, text that stays readable, and full keyboard support.`

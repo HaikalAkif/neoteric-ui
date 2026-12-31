@@ -17,6 +17,8 @@ const shows = async (page: Page, name: string) => {
 const pick = async (page: Page, name: string) => {
   const group = page.locator('aside .group', { has: page.locator(`a[href="/docs/${name}"]`) })
   if ((await group.getAttribute('data-open')) === null) await group.getByRole('button').click()
+  // While a group unfolds, its links are on the move.
+  await expect.poll(() => page.locator('aside').evaluate((e) => e.getAnimations({ subtree: true }).filter((a) => (a as CSSTransition).transitionProperty === 'grid-template-rows').length)).toBe(0)
   await group.locator(`a[href="/docs/${name}"]`).click()
 }
 
@@ -162,6 +164,9 @@ test('the breadcrumbs of a page lead to its kind in the gallery', async ({ page 
   await crumbs.getByRole('link', { name: 'Navigation' }).click()
   await expect(page).toHaveURL(/\/gallery#/)
   await expect(page.getByRole('heading', { name: 'Navigation' })).toBeInViewport({ timeout: 15_000 })
+  // It stays there while the cards around it start.
+  await page.waitForTimeout(1500)
+  expect(Math.abs(await page.locator('#navigation').evaluate((e) => e.getBoundingClientRect().top - 26))).toBeLessThan(20)
 })
 
 test('the wall of the gallery drifts, works and leads to the docs', async ({ page }) => {
@@ -415,4 +420,39 @@ test('the mark under the pointer appears where the pointer is', async ({ page })
   await expect.poll(() => page.evaluate(() => (window as unknown as { seen: number[] }).seen.length)).toBeGreaterThan(5)
   const seen = await page.evaluate(() => (window as unknown as { seen: number[] }).seen)
   for (const y of seen) expect(Math.abs(y - box.y)).toBeLessThan(6)
+})
+
+test('glass over a backdrop that changes in every frame is drawn on the screen', async ({ page }) => {
+  await page.addInitScript(() => {
+    const seen = { glass: 0, lost: 0 }
+    Object.assign(window, { seen })
+    const { drawArrays, clientWaitSync, TIMEOUT_EXPIRED } = WebGL2RenderingContext.prototype
+    // A busy graphics card: what is asked for comes some frames later.
+    let asked = 0
+    WebGL2RenderingContext.prototype.clientWaitSync = function (...what) {
+      return ++asked % 4 ? TIMEOUT_EXPIRED : clientWaitSync.apply(this, what)
+    }
+    WebGL2RenderingContext.prototype.drawArrays = function (...what) {
+      // Only the program of the glass has a gleam. The others may draw into a texture.
+      if (this.getUniformLocation(this.getParameter(this.CURRENT_PROGRAM), 'uGleam')) {
+        seen.glass++
+        if (this.getParameter(this.FRAMEBUFFER_BINDING)) seen.lost++
+      }
+      return drawArrays.apply(this, what)
+    }
+  })
+  await page.goto('/preview/glass-dock')
+  const seen = () => page.evaluate(() => (window as unknown as { seen: { glass: number; lost: number } }).seen)
+  await expect.poll(async () => (await seen()).glass).toBeGreaterThan(0)
+  const before = (await seen()).glass
+  // Another size in each frame paints the backdrop anew, before its last colours have been read.
+  await page.evaluate(async () => {
+    const scene = document.querySelector<HTMLElement>('.glass-scene-canvas')!.parentElement!
+    for (let i = 0; i < 30; i++) {
+      scene.style.width = `${600 + i * 4}px`
+      await new Promise(requestAnimationFrame)
+    }
+  })
+  expect((await seen()).glass - before).toBeGreaterThan(20)
+  expect((await seen()).lost).toBe(0)
 })
