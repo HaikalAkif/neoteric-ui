@@ -86,6 +86,24 @@ test('slider has a name, and moves by key and by pointer', async ({ page }) => {
   await expect.poll(async () => Number(await volume.inputValue())).toBeGreaterThan(70)
 })
 
+test('slider marks show the steps, and a press on one goes there', async ({ page }) => {
+  await open(page, 'slider')
+  const charge = page.getByRole('slider', { name: 'Charge limit' })
+  const marks = page.locator('.glass-range-marks')
+  await expect(marks.locator('> span')).toHaveText(['80%', '85%', '90%', '95%', '100%'])
+  await expect(marks.locator('[data-on]')).toHaveText('90%')
+  await charge.press('ArrowRight')
+  await expect(marks.locator('[data-on]')).toHaveText('95%')
+  await marks.getByText('80%').click()
+  await expect(charge).toHaveValue('80')
+  // The words at the ends stay between the ends of the line, and none touches the next.
+  const line = (await charge.boundingBox())!
+  const boxes = await marks.locator('> span').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))
+  expect(boxes[0].left).toBeGreaterThanOrEqual(line.x - 0.5)
+  expect(boxes[4].right).toBeLessThanOrEqual(line.x + line.width + 0.5)
+  for (let i = 1; i < 5; i++) expect(boxes[i].left).toBeGreaterThan(boxes[i - 1].right)
+})
+
 test('segmented: the lens goes to the choice', async ({ page }) => {
   await open(page, 'segmented')
   await page.getByText('Month').click()

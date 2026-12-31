@@ -255,6 +255,35 @@ test('the theme reaches the preview', async ({ page }) => {
   await expect.poll(theme).not.toBe(was)
 })
 
+test('the drop of the theme switch leaves nothing behind, also when it is pressed again too soon', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/docs')
+  const root = page.locator('html')
+  const button = page.getByRole('button', { name: 'Switch between light and dark' })
+  const over = async (theme: string) => {
+    await expect(root).toHaveAttribute('data-theme', theme)
+    await expect(root).not.toHaveAttribute('data-drop')
+    await expect(page.locator('.theme-drop')).toHaveCount(0)
+  }
+  await button.click()
+  await over('light')
+  await button.click()
+  await over('dark')
+  // From the page itself: the pointer cannot press what a transition covers.
+  await button.evaluate((e: HTMLElement) => {
+    e.click()
+    setTimeout(() => e.click(), 250)
+  })
+  await page.waitForTimeout(400)
+  await over('dark')
+
+  // Without a movement for people who ask for less.
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await button.click()
+  await expect(root).toHaveAttribute('data-theme', 'light')
+  await expect(root).not.toHaveAttribute('data-drop')
+})
+
 for (const width of [320, 375, 768, 1440])
   test(`nothing sticks out at ${width}`, async ({ page }) => {
     // Six pages, one after the other.

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-import { sweep } from './morph'
+import { throughGlass } from './drop'
 
 /** Runs before the first paint, so that a chosen theme never flashes. Without a choice the system decides. */
 export const READ_THEME = `try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}`
@@ -20,10 +20,10 @@ function set(theme: string) {
   }
 }
 
-/** A band of silk crosses the page: the old theme ahead of it, the new one behind. */
+/** Light opens from the button in a drop of glass, and closes into it again. */
 export function switchTheme() {
   const theme = now() === 'dark' ? 'light' : 'dark'
-  sweep(theme, () => set(theme))
+  throughGlass(theme === 'light', document.querySelector('button.theme'), () => set(theme))
 }
 
 function listen(changed: () => void) {

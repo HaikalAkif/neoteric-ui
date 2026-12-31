@@ -1870,7 +1870,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
     demo: 'glass-slider',
     item: 'glass-slider',
     sections: [
-      { title: 'Use it for', body: [{ list: ['Values where the feel matters more than the number, such as volume.'] }, 'Not for exact numbers. Use a number field.'] },
+      { title: 'Use it for', body: [{ list: ['Values where the feel matters more than the number, such as volume.', 'A few set steps, such as a charge limit of 80, 85 or 90%, with `marks`.'] }, 'Not for exact numbers. Use a number field.'] },
       {
         title: 'Props',
         body: [
@@ -1881,10 +1881,12 @@ Do not write your own glass shader, and do not edit the files in components/neot
               ['onChange', '(value: number) => void', 'Required.'],
               ['min, max, step', 'number', '0, 100 and 1 by default.'],
               ['format', '(value: number) => string', 'How the value is shown and read aloud.'],
+              ['marks', 'boolean | number[]', 'Dots and values under the line. `true` puts one at every step, and a list only at its values.'],
             ],
           },
         ],
       },
+      { title: 'Marks', body: ['With `step` the knob stops only at the steps, and `marks` shows them. Press a mark to go there. Up to about six fit on a phone. For more, give a list, such as `marks={[0, 50, 100]}`.'] },
       { title: 'By hand', body: ['Pull past an end, and the line stretches after your hand and springs back when you let go. The value stays at its end. It keeps still for people who ask for less motion.'] },
       { title: 'Keyboard', body: [{ keys: [['← →', 'Change the value by one step.'], ['Home, End', 'Go to the lowest or highest.']] }] },
     ],
@@ -3427,6 +3429,8 @@ return (
           {
             changes: [
               ['New', 'An [MCP server](/docs/mcp) at `neoteric-ui.haikalakif.com/mcp`. Claude Code, Codex, Cursor and VS Code can look up components, props and examples by themselves.'],
+              ['New', '[Glass Slider](/docs/glass-slider) has `marks`: dots and values under the line, for sliders with a few steps.'],
+              ['New', 'Changing between light and dark opens a drop of glass from the button. The light page is inside it, and its rim bends the page around it. In browsers that cannot bend a page, the rim is only tinted.'],
               ['Improved', 'From now on, names and props only change with a new major version.'],
               ['Improved', 'The glass of Neoteric UI is called [HyperGlass](/docs/material), everywhere on this site.'],
               ['Improved', 'The docs for coding assistants are now [For Clankers](/docs/ai).'],

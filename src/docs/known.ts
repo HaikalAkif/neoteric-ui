@@ -139,7 +139,7 @@ export const ALSO: Record<string, string> = {
   chips: 'chip group filter toggle tags pills',
   segmented: 'button group toggle group switcher',
   switch: 'toggle on off',
-  slider: 'range volume elastic',
+  slider: 'range volume elastic steps marks ticks stops labels discrete',
   range: 'range slider two thumbs min max price filter',
   dial: 'knob rotary volume thermostat temperature',
   stepper: 'number counter quantity spinner',

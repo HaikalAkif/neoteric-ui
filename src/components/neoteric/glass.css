@@ -367,6 +367,46 @@
   border-radius: 50%;
   background: var(--glass-ink);
 }
+/* Each mark stands under the middle of the knob. Its words stay between the ends of the line. */
+.glass-range-marks {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 32px;
+  margin-top: -6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.glass-range-marks > span {
+  position: absolute;
+  left: calc(10px + (100% - 20px) * var(--at));
+  padding-top: 10px;
+  line-height: 22px;
+  white-space: nowrap;
+  color: var(--glass-ink-soft);
+  --under: 50%;
+  translate: calc(-1 * var(--under));
+  transition: color 0.2s;
+}
+.glass-range-marks > [data-end='start'] {
+  --under: min(50%, 10px);
+}
+.glass-range-marks > [data-end='end'] {
+  --under: max(50%, 100% - 10px);
+}
+.glass-range-marks > span::before {
+  position: absolute;
+  top: 2px;
+  left: calc(var(--under) - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+.glass-range-marks > [data-on] {
+  color: var(--glass-ink);
+  font-weight: 700;
+}
 
 .glass-switch {
   display: flex;
