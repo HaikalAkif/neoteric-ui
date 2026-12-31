@@ -80,13 +80,13 @@ export default function LiveWall({ backdrop, onBackdrop }: { backdrop: Backdrop 
     return () => clearTimeout(next)
   }, [reach])
   useEffect(() => {
-    const bands = [...room.current!.querySelectorAll<HTMLElement>('.live-band')].map((el, i) => ({ el, way: i % 2 ? -1 : 1, at: 0, set: 0 }))
+    const bands = [...room.current!.querySelectorAll<HTMLElement>('.live-band')].map((el, i) => ({ el, way: i % 2 ? -1 : 1, at: 0, set: 0, most: 0 }))
     const put = (band: (typeof bands)[number], at: number) => {
-      const most = band.el.scrollWidth - band.el.clientWidth
-      band.at = Math.min(most, Math.max(0, at))
-      band.el.scrollLeft = band.at
-      band.set = band.el.scrollLeft
+      band.at = Math.min(band.most, Math.max(0, at))
+      band.el.scrollLeft = band.set = band.at
     }
+    const measure = () => bands.forEach((band) => (band.most = band.el.scrollWidth - band.el.clientWidth))
+    measure()
     // One whole stack stands in the middle, and both ends go on past the screen.
     for (const band of bands) {
       const one = band.el.children[MIDDLE[bands.indexOf(band)]] as HTMLElement
@@ -94,23 +94,37 @@ export default function LiveWall({ backdrop, onBackdrop }: { backdrop: Backdrop 
     }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let [last, frame] = [scrollY, 0]
-    const drift = () => {
+    // To drift is to bend all the glass anew in every frame. Where that comes late, the bands stand still and the page scrolls smoothly.
+    const pace = { at: 0, late: 0 }
+    const late = (now: number) => {
+      const gap = now - pace.at
+      pace.at = now
+      // A single late frame is nothing. It counts when most of them are.
+      if (gap < 400) pace.late = Math.max(0, pace.late + (gap > 36 ? 1 : -1))
+      return pace.late > 7
+    }
+    const drift = (now: number) => {
       frame = 0
       const by = scrollY - last
       last = scrollY
       const box = room.current!.getBoundingClientRect()
-      if (box.bottom < 0 || box.top > innerHeight) return
-      for (const band of bands) {
+      if (box.bottom < 0 || box.top > innerHeight) return void (pace.at = 0)
+      if (late(now)) return removeEventListener('scroll', later)
+      // All is read before anything moves, so that the page is laid out once.
+      const lefts = bands.map((band) => band.el.scrollLeft)
+      bands.forEach((band, i) => {
         // Whoever has pulled it along goes on from there.
-        if (Math.abs(band.el.scrollLeft - band.set) > 2) band.at = band.el.scrollLeft
+        if (Math.abs(lefts[i] - band.set) > 2) band.at = lefts[i]
         put(band, band.at + by * 0.55 * band.way)
-      }
+      })
     }
     const later = () => void (frame ||= requestAnimationFrame(drift))
     addEventListener('scroll', later, { passive: true })
+    addEventListener('resize', measure)
     return () => {
       cancelAnimationFrame(frame)
       removeEventListener('scroll', later)
+      removeEventListener('resize', measure)
     }
   }, [])
   return (

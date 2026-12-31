@@ -3432,6 +3432,7 @@ return (
               ['New', '[Glass Slider](/docs/glass-slider) has `marks`: dots and values under the line, for sliders with a few steps.'],
               ['New', 'Changing from dark to light is a sunrise: daylight climbs the page with the colours of a low sun. Changing back, night comes down.'],
               ['Improved', 'From now on, names and props only change with a new major version.'],
+              ['Improved', 'Pages with a lot of glass scroll far more smoothly: scenes away from the screen rest, and all the glass of a frame is drawn in one go.'],
               ['Improved', 'The glass of Neoteric UI is called [HyperGlass](/docs/material), everywhere on this site.'],
               ['Improved', 'The docs for coding assistants are now [For Clankers](/docs/ai).'],
               ['Improved', 'The first pages of the docs show live glass above its code: [a first pane](/docs#first-pane), [a picture and a moving backdrop](/docs/scenes), and [the four knobs](/docs/material) to try.'],

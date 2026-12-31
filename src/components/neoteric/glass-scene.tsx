@@ -38,9 +38,13 @@ export function GlassScene({ paint, look: ownLook, appearance: ownAppearance, co
     setScene(made)
     const size = new ResizeObserver(() => made.repaint())
     size.observe(canvas.current!)
+    // A page with many scenes pays only for those near the screen.
+    const near = new IntersectionObserver((seen) => made.setAway(!seen.at(-1)!.isIntersecting), { rootMargin: '400px' })
+    near.observe(canvas.current!)
     addEventListener('scroll', schedule, { capture: true, passive: true })
     return () => {
       size.disconnect()
+      near.disconnect()
       removeEventListener('scroll', schedule, { capture: true })
       made.destroy()
     }

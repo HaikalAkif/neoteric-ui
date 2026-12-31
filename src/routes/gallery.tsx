@@ -1,6 +1,6 @@
 import '@fontsource-variable/jetbrains-mono'
 import { ClientOnly, createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { lazy, startTransition, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 
 import { GlassBadge } from '@/components/neoteric/glass-badge'
@@ -67,12 +67,19 @@ function Card({ page, backdrop }: { page: Page; backdrop: Backdrop | 'mix' }) {
   const theme = useTheme()
   const go = useNavigate()
   const stage = useRef<HTMLDivElement>(null)
-  // A hundred live components at once are a lot: each starts shortly before it comes into view.
+  // A hundred live components at once are a lot: each starts shortly before it comes into view, and rests when it is gone.
   const [near, setNear] = useState(false)
   useEffect(() => {
-    const seen = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '700px 0px' })
-    seen.observe(stage.current!)
-    return () => seen.disconnect()
+    const el = stage.current!
+    const start = new IntersectionObserver((seen) => seen.at(-1)!.isIntersecting && startTransition(() => setNear(true)), { rootMargin: '700px 0px' })
+    // What rests cannot hold the focus.
+    const rest = new IntersectionObserver((seen) => el.toggleAttribute('data-away', !seen.at(-1)!.isIntersecting && !el.contains(document.activeElement)), { rootMargin: '300px 0px' })
+    start.observe(el)
+    rest.observe(el)
+    return () => {
+      start.disconnect()
+      rest.disconnect()
+    }
   }, [])
   const open = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
@@ -204,25 +211,38 @@ function Gallery() {
     if (!matchMedia('(hover: hover)').matches) return
     let frame = 0
     let at: { x: number; y: number } | undefined
+    const lit = new Set<HTMLElement>()
     const light = () => {
       frame = 0
       if (!at) return
+      const { x, y } = at
       const cards = [...wall.current!.querySelectorAll<HTMLElement>('.card')].map((card) => [card, card.getBoundingClientRect()] as const)
       for (const [card, box] of cards) {
-        if (box.bottom < -300 || box.top > innerHeight + 300) continue
-        card.style.setProperty('--x', `${at.x - box.x}px`)
-        card.style.setProperty('--y', `${at.y - box.y}px`)
+        // As far as the light reaches.
+        const near = x > box.left - 260 && x < box.right + 260 && y > box.top - 260 && y < box.bottom + 260
+        if (!near && !lit.delete(card)) continue
+        if (near) lit.add(card)
+        card.toggleAttribute('data-lit', near)
+        if (!near) continue
+        card.style.setProperty('--x', `${x - box.x}px`)
+        card.style.setProperty('--y', `${y - box.y}px`)
       }
     }
     const onMove = (e: PointerEvent) => {
       at = { x: e.clientX, y: e.clientY }
       frame ||= requestAnimationFrame(light)
     }
-    const onScroll = () => void (at && (frame ||= requestAnimationFrame(light)))
+    // While the page scrolls the light stays on its card: to follow would draw the edges anew in every frame.
+    let rest = 0
+    const onScroll = () => {
+      clearTimeout(rest)
+      rest = window.setTimeout(light, 100)
+    }
     addEventListener('pointermove', onMove, { passive: true })
     addEventListener('scroll', onScroll, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
+      clearTimeout(rest)
       removeEventListener('pointermove', onMove)
       removeEventListener('scroll', onScroll)
     }

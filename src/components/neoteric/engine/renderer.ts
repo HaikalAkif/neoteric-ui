@@ -6,7 +6,7 @@
 // same as in its last picture is not drawn again.
 
 import { compile, coverAll, drawGlass, FROM_TOP_LEFT, pyramid, type Backdrop, type Program } from './gl'
-import type { Rgb } from './look'
+import type { Optics, Rgb } from './look'
 import { colorsUnder, PaneModel, type Cells, type PaneOptions } from './pane'
 import { DOWNSAMPLE, GLASS } from './shaders'
 import type { Box } from './spring'
@@ -32,6 +32,8 @@ const pixelRatio = () => Math.min(window.devicePixelRatio || 1, 2)
 let gpu: Gpu | null | undefined
 let frame = 0
 let last = 0
+/** Whether this frame has painted a backdrop that is not on the screen yet. One is enough for a frame. */
+let painted = false
 const scenes = new Set<Scene>()
 const listeners = new Set<() => void>()
 
@@ -124,7 +126,10 @@ export function schedule() {
     keepPace(now)
     const before = stats.draws
     let moving = false
-    for (const scene of scenes) moving = scene.render(dt) || moving
+    painted = false
+    const drawings: Drawing[] = []
+    for (const scene of scenes) moving = scene.render(dt, drawings) || moving
+    drawAll(drawings)
     pace.drew = stats.draws > before
     if (pace.coarse && pace.drew && !pace.full) {
       clearTimeout(pace.settle)
@@ -155,8 +160,12 @@ export class Scene {
   private height = 0
   private scale = 1
   private stale = true
+  /** Far from the screen: nothing of it is measured or drawn until it is back. */
+  private away = false
   /** The backdrop in cells of about CELL px, for contrast. */
   private cells: Cells = { width: 0, height: 0, data: new Uint8Array() }
+  /** The cells on their way from the GPU. */
+  private packed?: { sync: WebGLSync; buffer: WebGLBuffer; width: number; height: number }
   version = 0
   private readonly canvas: HTMLCanvasElement
   private paint: Paint
@@ -182,29 +191,51 @@ export class Scene {
     schedule()
   }
 
+  setAway(away: boolean) {
+    if (away === this.away) return
+    this.away = away
+    if (!away) schedule()
+  }
+
+  /** Whether the colours known are those of the backdrop as it is now. */
+  get known() {
+    return !this.packed && this.cells.width > 0
+  }
+
   /** The context came back empty. */
   reset() {
     this.texture = null
+    this.packed = undefined
     this.repaint()
   }
 
   destroy() {
     scenes.delete(this)
     if (this.texture) gpu?.gl.deleteTexture(this.texture)
+    this.drop()
   }
 
-  render(dt: number) {
+  render(dt: number, drawings: Drawing[]) {
+    if (this.away) return false
     const sceneBox = this.canvas.getBoundingClientRect()
     if (!sceneBox.width || !sceneBox.height) return false
-    if (this.stale) this.update(sceneBox.width, sceneBox.height)
+    if (this.stale) {
+      const hidden = sceneBox.bottom < 0 || sceneBox.right < 0 || sceneBox.top > innerHeight || sceneBox.left > innerWidth
+      if (hidden && painted) return true
+      painted ||= hidden
+      this.update(sceneBox.width, sceneBox.height)
+    }
 
-    let moving = false
+    let moving = this.collect()
     const views: [Pane, DOMRect][] = []
     for (const pane of this.panes) {
       moving = pane.advance(dt) || moving
       views.push([pane, placeOf(pane.element)])
     }
-    for (const [pane, box] of views) pane.draw(this, sceneBox, box)
+    for (const [pane, box] of views) {
+      const drawing = pane.prepare(this, sceneBox, box)
+      if (drawing) drawings.push(drawing)
+    }
     return moving
   }
 
@@ -252,14 +283,46 @@ export class Scene {
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, this.canvas)
 
     const sizeAt = pyramid(gl, down, framebuffer, this.texture, w, h, this.levels)
-    // One small level is read back, once per backdrop and never while things move.
+    // One small level is read back, once per backdrop. It arrives some frames later: waiting for it would stop the page until the GPU is done.
     const level = Math.min(this.levels - 1, Math.max(0, Math.round(Math.log2(CELL * this.scale))))
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.texture, level)
     const [cw, ch] = sizeAt(level)
-    const data = new Uint8Array(cw * ch * 4)
-    gl.readPixels(0, 0, cw, ch, gl.RGBA, gl.UNSIGNED_BYTE, data)
-    this.cells = { width: cw, height: ch, data }
+    this.drop()
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, buffer)
+    gl.bufferData(gl.PIXEL_PACK_BUFFER, cw * ch * 4, gl.STREAM_READ)
+    gl.readPixels(0, 0, cw, ch, gl.RGBA, gl.UNSIGNED_BYTE, 0)
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null)
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)
+    if (sync) this.packed = { sync, buffer, width: cw, height: ch }
+    gl.flush()
+  }
+
+  /** Takes the cells once they are there; true while they are on their way. */
+  private collect() {
+    const { packed } = this
+    if (!packed || !gpu) return false
+    const { gl } = gpu
+    const state = gl.clientWaitSync(packed.sync, 0, 0)
+    if (state === gl.TIMEOUT_EXPIRED) return true
+    if (state !== gl.WAIT_FAILED) {
+      const data = new Uint8Array(packed.width * packed.height * 4)
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, packed.buffer)
+      gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, data)
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null)
+      this.cells = { width: packed.width, height: packed.height, data }
+      this.version++
+    }
+    this.drop()
+    return false
+  }
+
+  private drop() {
+    if (!this.packed) return
+    gpu?.gl.deleteSync(this.packed.sync)
+    gpu?.gl.deleteBuffer(this.packed.buffer)
+    this.packed = undefined
   }
 
   colorsUnder(b: Box): Rgb[] {
@@ -276,7 +339,9 @@ export class Scene {
 /** A pane with a canvas of its own. */
 export class Pane extends PaneModel {
   private drawn = ''
+  private drawnRatio = 0
   private bytes?: ImageData
+  private scrims = { pane: 0, lens: 0 }
   private readonly canvas: HTMLCanvasElement
 
   constructor(element: HTMLElement, canvas: HTMLCanvasElement, options: PaneOptions) {
@@ -284,48 +349,53 @@ export class Pane extends PaneModel {
     this.canvas = canvas
   }
 
-  draw(scene: Scene, sceneBox: DOMRect, box: DOMRect) {
-    const gpu = getGpu()
-    if (!gpu || !box.width || !box.height) return
+  /** Whether it looks different from its last picture; if so it is on the next sheet. */
+  prepare(scene: Scene, sceneBox: DOMRect, box: DOMRect): Drawing | undefined {
+    if (!box.width || !box.height) return
     if (box.right < 0 || box.bottom < 0 || box.left > innerWidth || box.top > innerHeight) return
 
-    const x = box.left - sceneBox.left
-    const y = box.top - sceneBox.top
+    // Rounded, so that a page on the move does not draw glass that stands still in its scene.
+    const x = Math.round((box.left - sceneBox.left) * 64) / 64
+    const y = Math.round((box.top - sceneBox.top) * 64) / 64
     const ratio = paneRatio()
-    const w = Math.round(box.width * ratio)
-    const h = Math.round(box.height * ratio)
     const { lens } = this
-    const key = JSON.stringify([scene.version, x, y, w, h, this.options, lens, this.day])
-    if (key === this.drawn) return
+    const key = JSON.stringify([scene.version, x, y, Math.round(box.width * 64), Math.round(box.height * 64), this.options, lens, this.day])
+    // A picture that is finer than wanted will do.
+    if (key === this.drawn && ratio <= this.drawnRatio) return
     this.drawn = key
+    this.drawnRatio = ratio
     stats.draws++
 
     const place = { x, y, w: box.width, h: box.height }
     const optics = this.opticsFor(place)
-    const readings = this.read((b) => scene.colorsUnder(b), place, optics)
-    this.onReading?.(readings.lowest)
-
-    const { gl, glass, canvas } = gpu
-    if (canvas.width < w || canvas.height < h) {
-      canvas.width = Math.max(canvas.width, w)
-      canvas.height = Math.max(canvas.height, h)
+    // Until the colours of a new backdrop are known, the text stays as protected as it was.
+    if (scene.known) {
+      const readings = this.read((b) => scene.colorsUnder(b), place, optics)
+      this.scrims = { pane: readings.pane.scrim, lens: readings.lens?.scrim ?? 0 }
+      this.onReading?.(readings.lowest)
     }
-    gl.useProgram(glass.program)
-    gl.disable(gl.BLEND)
-    gl.viewport(0, 0, w, h)
+    return { pane: this, scene, place, optics, w: Math.max(1, Math.round(box.width * ratio)), h: Math.max(1, Math.round(box.height * ratio)), left: 0, low: 0 }
+  }
+
+  /** Draws it on its place of the sheet. */
+  paint({ gl, glass }: Gpu, { scene, place, optics, w, h, left, low }: Drawing) {
+    gl.viewport(left, low, w, h)
     const { radius, lensRadius, appearance } = this.options
     drawGlass(gl, glass, scene.bind(gl), {
-      place, optics, radius, lensRadius, lens, appearance,
+      place, optics, radius, lensRadius, lens: this.lens, appearance,
       size: [w, h],
-      origin: [0, 0],
-      scrim: readings.pane.scrim,
-      lensScrim: readings.lens?.scrim ?? 0,
+      origin: [left, low],
+      scrim: this.scrims.pane,
+      lensScrim: this.scrims.lens,
       light: FROM_TOP_LEFT,
       gleam: 1,
       opacity: 1,
       asBytes: copying.asBytes,
     })
+  }
 
+  /** Takes its picture off the sheet. */
+  take({ gl, canvas }: Gpu, { w, h, left, low }: Drawing) {
     if (this.canvas.width !== w || this.canvas.height !== h) {
       this.canvas.width = w
       this.canvas.height = h
@@ -333,13 +403,69 @@ export class Pane extends PaneModel {
     const ctx = this.canvas.getContext('2d')!
     if (copying.asBytes) {
       if (this.bytes?.width !== w || this.bytes.height !== h) this.bytes = new ImageData(w, h)
-      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(this.bytes.data.buffer))
+      gl.readPixels(left, low, w, h, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(this.bytes.data.buffer))
       ctx.putImageData(this.bytes, 0, 0)
       return
     }
-    const started = performance.now()
     ctx.globalCompositeOperation = 'copy'
-    ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h)
-    timeCopy(performance.now() - started)
+    ctx.drawImage(canvas, left, canvas.height - low - h, w, h, 0, 0, w, h)
+  }
+}
+
+type Drawing = { pane: Pane; scene: Scene; place: Box; optics: Optics; w: number; h: number; left: number; low: number }
+
+/** How wide a sheet is, unless one picture is wider, and how high it may be. */
+const ROW = 2048
+const SHEET = 4096
+/** Kept between the pictures on a sheet. */
+const GAP = 2
+
+/** How many sheets in a row were far too big. */
+let loose = 0
+
+/** The browser copies the whole sheet, however little is on it. So it grows at once, and shrinks when it stays too big. */
+function fit(canvas: HTMLCanvasElement, w: number, h: number) {
+  const step = (v: number) => Math.ceil(v / 256) * 256
+  const small = canvas.width < w || canvas.height < h
+  loose = !small && canvas.width * canvas.height > 2 * step(w) * step(h) ? loose + 1 : 0
+  if (!small && loose < 8) return
+  canvas.width = small ? Math.max(canvas.width, step(w)) : step(w)
+  canvas.height = small ? Math.max(canvas.height, step(h)) : step(h)
+  loose = 0
+}
+
+/** Draws all the glass of a frame on one sheet and only then copies it out: going back and forth for each pane is what costs time. */
+function drawAll(all: Drawing[]) {
+  const gpu = getGpu()
+  if (!gpu) return
+  const { gl, canvas, glass } = gpu
+  all.sort((a, b) => b.h - a.h)
+  while (all.length) {
+    // In rows, the highest first. What finds no room comes on the next sheet.
+    const sheet: Drawing[] = []
+    const rest: Drawing[] = []
+    let [x, y, row, wide] = [0, 0, 0, 0]
+    const most = Math.max(ROW, ...all.map((one) => one.w))
+    for (const one of all) {
+      if (x && x + one.w > most) [x, y, row] = [0, y + row + GAP, 0]
+      if (sheet.length && y + one.h > SHEET) {
+        rest.push(one)
+        continue
+      }
+      ;[one.left, one.low] = [x, y]
+      x += one.w + GAP
+      row = Math.max(row, one.h)
+      wide = Math.max(wide, x)
+      sheet.push(one)
+    }
+    fit(canvas, wide, y + row)
+    gl.useProgram(glass.program)
+    gl.disable(gl.BLEND)
+    for (const one of sheet) one.pane.paint(gpu, one)
+    const started = performance.now()
+    const { asBytes } = copying
+    for (const one of sheet) one.pane.take(gpu, one)
+    if (!asBytes) timeCopy((performance.now() - started) / sheet.length)
+    all = rest
   }
 }

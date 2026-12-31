@@ -184,6 +184,27 @@ test('the wall of the gallery drifts, works and leads to the docs', async ({ pag
   await shows(page, 'glass-controls')
 })
 
+test('a card of the gallery rests far from the screen and comes back as it was', async ({ page }) => {
+  await page.goto('/gallery')
+  const card = page.locator('.card[data-demo=glass-switch]')
+  const stage = card.locator('.card-stage')
+  await card.scrollIntoViewIfNeeded()
+  const wifi = card.getByRole('switch').first()
+  const was = await wifi.isChecked()
+  await wifi.click()
+  await expect(wifi).toBeChecked({ checked: !was })
+  await wifi.blur()
+  const { height } = (await stage.boundingBox())!
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(stage).toHaveAttribute('data-away')
+  // Nothing below it may move.
+  expect((await stage.boundingBox())!.height).toBeCloseTo(height, 0)
+  await card.scrollIntoViewIfNeeded()
+  await expect(stage).not.toHaveAttribute('data-away')
+  await expect(wifi).toBeInViewport()
+  await expect(wifi).toBeChecked({ checked: !was })
+})
+
 test('the groups of the sidebar open and close', async ({ page }) => {
   await page.goto('/docs/glass-dock')
   const group = page.locator('aside .group', { hasText: 'Feedback' })
