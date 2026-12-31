@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.HaikalAkif/neoteric-ui",
+  "title": "Neoteric UI",
+  "description": "Find and install HyperGlass components for React: props, examples and guides for 100 components.",
+  "version": "1.0.0",
+  "websiteUrl": "https://neoteric-ui.haikalakif.com/docs/mcp",
+  "repository": {
+    "url": "https://github.com/HaikalAkif/neoteric-ui",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://neoteric-ui.haikalakif.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://neoteric-ui.haikalakif.com/mcp"
+    }
+  ]
+}
