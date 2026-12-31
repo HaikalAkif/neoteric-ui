@@ -423,6 +423,7 @@ test('the mark under the pointer appears where the pointer is', async ({ page })
 })
 
 test('glass over a backdrop that changes in every frame is drawn on the screen', async ({ page }) => {
+  test.skip(!(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))), 'This browser cannot draw glass, such as Firefox on the machines of GitHub.')
   await page.addInitScript(() => {
     const seen = { glass: 0, lost: 0 }
     Object.assign(window, { seen })
