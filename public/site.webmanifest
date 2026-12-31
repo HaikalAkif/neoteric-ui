@@ -1,7 +1,7 @@
 {
   "name": "Neoteric UI",
   "short_name": "Neoteric",
-  "description": "Glass components for React",
+  "description": "HyperGlass components for React",
   "start_url": "/",
   "display": "browser",
   "background_color": "#081015",

@@ -106,8 +106,8 @@ export const pages: Page[] = [
     path: '/docs',
     title: 'Get started',
     heading: 'Get started with Neoteric UI',
-    summary: 'Liquid glass components for React that bend what is behind them. One command adds the first one to your project.',
-    about: 'Get started with Neoteric UI: add liquid glass components to a React project with one command, with or without shadcn, and put your first pane on a page.',
+    summary: 'HyperGlass components for React that bend what is behind them. One command adds the first one to your project.',
+    about: 'Get started with Neoteric UI: add HyperGlass components to a React project with one command, with or without shadcn, and put your first pane on a page.',
     group: 'Start',
     sections: [
       {
@@ -150,13 +150,14 @@ export const pages: Page[] = [
   {
     path: '/docs/material',
     title: 'Material',
-    summary: 'Four knobs, a dark and a light glass, and text you can read.',
-    about: 'The four knobs of the glass: frost, tint, refraction and saturation. Plus dark and light glass, and how text on it is kept readable.',
+    summary: 'HyperGlass has four knobs, a dark and a light side, and text you can read.',
+    about: 'The four knobs of HyperGlass: frost, tint, refraction and saturation. Plus dark and light glass, and how text on it is kept readable.',
     group: 'Start',
     sections: [
       {
         title: 'The four knobs',
         body: [
+          'All of Neoteric UI is made of HyperGlass: clear in the middle, bent at the rim, and drawn in WebGL2 instead of blurred with CSS.',
           'Every component takes a `look`, and a `GlassScene` can give one to all of them. Each value runs from 0 to 100. Try them in the [glass lab](/lab), which can copy the settings for you.',
           {
             props: [
@@ -255,9 +256,9 @@ export const pages: Page[] = [
   },
   {
     path: '/docs/ai',
-    title: 'For AI agents',
-    summary: 'Plain text docs, a skill and a prompt, so that an assistant uses the real components.',
-    about: 'Give a coding agent the Neoteric UI docs as plain text: llms.txt, a Markdown copy of every page, an installable skill and a ready prompt.',
+    title: 'For Clankers',
+    summary: 'Plain text docs, a skill and a prompt, so that your clanker uses the real components.',
+    about: 'Give your clanker, the coding agent you use, the Neoteric UI docs as plain text: llms.txt, a Markdown copy of every page, an installable skill and a ready prompt.',
     group: 'Start',
     sections: [
       {
@@ -266,11 +267,11 @@ export const pages: Page[] = [
           { list: ['[llms.txt](/llms.txt) lists every page with one line about it.', '[llms-full.txt](/llms-full.txt) holds all the docs in one file.', 'Every docs page has a Markdown copy: add `.md` to its address, as in [/docs/glass-dock.md](/docs/glass-dock.md).'] },
         ],
       },
-      { title: 'Skill', body: ['The skill tells an agent which component fits, how to install it, and the rules below. This adds it to the agents you use:', { run: 'skills add HaikalAkif/neoteric-ui' }] },
+      { title: 'Skill', body: ['The skill tells a clanker which component fits, how to install it, and the rules below. This adds it to the coding agents you use:', { run: 'skills add HaikalAkif/neoteric-ui' }] },
       {
         title: 'Prompt',
         body: [
-          'Or paste this into any assistant:',
+          'Or paste this into any clanker:',
           {
             file: 'prompt.txt',
             code: `Use Neoteric UI for the glass in this React app.
@@ -281,7 +282,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
         ],
       },
       {
-        title: 'Rules for agents',
+        title: 'Rules for clankers',
         body: [
           {
             list: [
@@ -970,7 +971,7 @@ Do not write your own glass shader, and do not edit the files in components/neot
     path: '/docs/glass-breadcrumbs',
     title: 'Glass Breadcrumbs',
     summary: 'The way back up from a page. A lens follows the pointer, and a long way folds in the middle.',
-    about: 'Glass breadcrumbs for React that fold long paths in the middle, with icons, links or buttons, and the current page marked for screen readers. Live preview, code and props.',
+    about: 'Glass breadcrumbs for React that fold long paths in the middle, with icons, and the current page marked for screen readers. Live preview, code and props.',
     group: 'Navigation',
     badge: 'Updated',
     demo: 'glass-breadcrumbs',
@@ -3414,6 +3415,18 @@ return (
     quiet: true,
     sections: [
       {
+        title: 'Version 0.10.1',
+        body: [
+          '31 December 2026. The glass has a name.',
+          {
+            changes: [
+              ['Improved', 'The glass of Neoteric UI is called [HyperGlass](/docs/material), everywhere on this site.'],
+              ['Improved', 'The docs for coding assistants are now [For Clankers](/docs/ai).'],
+            ],
+          },
+        ],
+      },
+      {
         title: 'Version 0.10.0',
         body: [
           '30 December 2026. 28 new components, which makes 100, and a whole website built with them.',
@@ -3621,7 +3634,7 @@ return (
             changes: [
               ['New', '[Glass Button](/docs/glass-button), [Glass Tabs](/docs/glass-tabs), [Glass Menu](/docs/glass-menu), [Glass Dialog](/docs/glass-dialog), [Glass Toast](/docs/glass-toast), [Glass Slider](/docs/glass-slider) and [Glass Switch](/docs/glass-switch).'],
               ['New', 'A scene can give one `look` and `appearance` to every pane inside it.'],
-              ['New', 'Docs [for AI agents](/docs/ai), with a skill and a prompt.'],
+              ['New', 'Docs [For Clankers](/docs/ai), with a skill and a prompt.'],
               ['Improved', '[Glass Pane](/docs/glass-pane) can be any element, with `as`.'],
               ['Improved', 'What a [Glass Window](/docs/glass-window) holds now lines up with its title.'],
               ['Fixed', 'A pane that changes between dark and light now changes all the way.'],
@@ -3741,3 +3754,6 @@ return (
     ],
   },
 ]
+
+/** What it all is, in two sentences: for the landing page and for search engines. */
+export const ABOUT = `${pages.filter((page) => page.item).length} HyperGlass components for React, free and open source. Real refraction in WebGL2, text that stays readable, and full keyboard support.`

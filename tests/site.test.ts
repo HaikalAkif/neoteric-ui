@@ -297,6 +297,33 @@ test('privacy and terms are linked, and only what should be found is offered to 
   }
 })
 
+test('search engines get a whole title, one name for the glass, and words on the landing page', async ({ page, request }) => {
+  const map = await (await request.get('/sitemap.xml')).text()
+  const paths = [...map.matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]).pathname)
+  const titles = new Set<string>()
+  await Promise.all(
+    [0, 1, 2, 3].map(async (lane) => {
+      for (const path of paths.filter((_, i) => i % 4 === lane)) {
+        const html = await (await request.get(path)).text()
+        const title = html.match(/<title>([^<]*)/)![1].replaceAll('&amp;', '&')
+        const about = html.match(/name="description" content="([^"]*)/)![1].replaceAll('&#x27;', "'")
+        expect(title.length, `${path}: ${title}`).toBeLessThanOrEqual(62)
+        expect(about.length, `${path}: ${about}`).toBeLessThanOrEqual(168)
+        expect(html, path).not.toMatch(/liquid glass|for AI agents/i)
+        titles.add(title)
+      }
+    }),
+  )
+  expect(titles.size).toBe(paths.length)
+
+  // The words that were there before the glass came are still there.
+  await page.goto('/')
+  await expect(page.locator('.home .glass-pane').first()).toBeAttached()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Neoteric UI: HyperGlass components for React')
+  await expect(page.locator('main')).toContainText('components for React, free and open source')
+  for (const path of ['/docs', '/gallery', '/showcase']) await expect(page.locator(`main a[href="${path}"]`)).toBeVisible()
+})
+
 test('the old address of the installation page leads to the new one', async ({ page }) => {
   await page.goto('/docs/installation')
   expect(new URL(page.url()).pathname).toBe('/docs')

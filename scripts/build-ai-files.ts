@@ -33,7 +33,7 @@ for (const page of pages) {
   writeFileSync(`public${file(page)}`, markdown(page))
 }
 const group = (name: Page['group']) => [`## ${name}`, pages.filter((p) => p.group === name).map((p) => `- [${p.title}](${SITE}${file(p)}): ${p.summary}`).join('\n')]
-writeFileSync('public/llms.txt', ['# Neoteric UI', `> Glass surfaces for React that bend a backdrop they are given. ${RELEASED ? `Source: ${REPO}` : 'In development, not released yet.'}`, ...GROUPS.flatMap(group)].join('\n\n') + '\n')
+writeFileSync('public/llms.txt', ['# Neoteric UI', `> HyperGlass components for React: glass surfaces that bend a backdrop they are given. ${RELEASED ? `Source: ${REPO}` : 'In development, not released yet.'}`, ...GROUPS.flatMap(group)].join('\n\n') + '\n')
 writeFileSync('public/llms-full.txt', pages.map(markdown).join('\n---\n\n'))
 
 /** The lists of components in files that people write otherwise. */

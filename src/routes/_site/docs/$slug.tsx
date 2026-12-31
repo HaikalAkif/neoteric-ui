@@ -18,7 +18,10 @@ export const Route = createFileRoute('/_site/docs/$slug')({
   head: ({ params }) => {
     const page = find(params.slug)
     if (!page) return {}
-    const title = page.item ? `${KNOWN[page.item.slice('glass-'.length)]} for React: ${page.title} | Neoteric UI` : `${page.title} | Neoteric UI`
+    const known = page.item && KNOWN[page.item.slice('glass-'.length)]
+    const whole = `${known} for React: ${page.title} | Neoteric UI`
+    // Search results cut off what is longer.
+    const title = !known ? `${page.title} | Neoteric UI` : whole.length > 62 ? `${known}: ${page.title} | Neoteric UI` : whole
     return seo({ path: page.path, title, description: page.about, data: [crumbs(['Neoteric UI', '/'], ['Docs', '/docs'], [page.title, page.path])] })
   },
   component: () => <DocsPage path={`/docs/${Route.useParams().slug}`} />,

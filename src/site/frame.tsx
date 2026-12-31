@@ -31,7 +31,7 @@ export const Foot = () => (
           <li><Link to="/docs">Get started</Link></li>
           <li><Link to="/docs/$slug" params={{ slug: 'material' }}>Material</Link></li>
           <li><Link to="/docs/$slug" params={{ slug: 'scenes' }}>Scenes and stages</Link></li>
-          <li><Link to="/docs/$slug" params={{ slug: 'ai' }}>For AI agents</Link></li>
+          <li><Link to="/docs/$slug" params={{ slug: 'ai' }}>For Clankers</Link></li>
         </ul>
       </div>
       <div>

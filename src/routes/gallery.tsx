@@ -33,7 +33,7 @@ const TALL: Record<string, number> = { accordion: 416, sidebar: 348, form: 576, 
 /** Every component on a card: live above, its name and what it is for below. */
 export const Route = createFileRoute('/gallery')({
   head: () => {
-    const about = seo({ path: '/gallery', title: 'Liquid glass React components, live: Neoteric UI gallery', description: 'Every Neoteric UI component live on one page: docks, windows, dialogs, menus, forms and more, with install commands to copy.', data: [crumbs(['Neoteric UI', '/'], ['Gallery', '/gallery'])] })
+    const about = seo({ path: '/gallery', title: 'HyperGlass React components, live: Neoteric UI gallery', description: 'Every Neoteric UI component live on one page: docks, windows, dialogs, menus, forms and more, with install commands to copy.', data: [crumbs(['Neoteric UI', '/'], ['Gallery', '/gallery'])] })
     return { ...about, meta: [...about.meta, { name: 'color-scheme', content: 'light dark' }], scripts: [...about.scripts, { children: READ_THEME }] }
   },
   component: Gallery,

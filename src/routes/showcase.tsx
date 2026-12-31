@@ -8,7 +8,7 @@ import { READ_THEME } from '../site/theme'
 
 const Showcase = lazy(() => import('../showcase/showcase'))
 
-const DESCRIPTION = 'A whole demo website made with Neoteric UI: a museum with 26 real paintings, a page for each, tickets, a planned visit and a staff desk. It uses all 100 glass components.'
+const DESCRIPTION = 'A whole demo website made with Neoteric UI: a museum with 26 real paintings, a page for each, tickets, a planned visit and a staff desk. Built with 100 components.'
 
 /** For search engines, and until the page is ready, which needs a browser. */
 const Words = () => (

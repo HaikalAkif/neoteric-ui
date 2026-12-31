@@ -84,6 +84,10 @@ body:has(.home, .home-words) {
 .home .about p {
   margin: 0;
 }
+.home .about .to {
+  word-spacing: 6px;
+  white-space: nowrap;
+}
 .home .about p a {
   color: inherit;
   font-weight: 650;

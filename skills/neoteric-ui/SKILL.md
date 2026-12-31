@@ -1,11 +1,11 @@
 ---
 name: neoteric-ui
-description: Add glass surfaces (panes, windows, dialogs, drawers), navigation (docks, sidebars, tabs, menus, command palettes), form controls, toasts, alerts and progress to a React app with Neoteric UI. Use when someone asks for glass, frosted or "liquid glass" components in React, or when a project already has components/neoteric.
+description: Add glass surfaces (panes, windows, dialogs, drawers), navigation (docks, sidebars, tabs, menus, command palettes), form controls, toasts, alerts and progress to a React app with Neoteric UI. Use when someone asks for HyperGlass, glass, frosted or "liquid glass" components in React, or when a project already has components/neoteric.
 ---
 
 # Neoteric UI
 
-Glass components for React that bend a backdrop with WebGL2. They are installed as source files, not as a package.
+HyperGlass components for React that bend a backdrop with WebGL2. They are installed as source files, not as a package.
 
 ## Steps
 

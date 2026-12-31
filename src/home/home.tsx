@@ -8,7 +8,7 @@ import { GlassSlider } from '../components/neoteric/glass-slider'
 import { GlassStage } from '../components/neoteric/glass-stage'
 import { GlassSwitch } from '../components/neoteric/glass-switch'
 import { GlassWindow } from '../components/neoteric/glass-window'
-import { RELEASED, REPO } from '../docs/content'
+import { ABOUT, RELEASED, REPO } from '../docs/content'
 import { Name } from '../site/brand'
 import './home.css'
 import { Room } from './room'
@@ -168,7 +168,7 @@ export default function Home() {
     >
       <main>
         <h1>
-          Neoteric<span className="unseen"> UI: liquid glass components for React</span>
+          Neoteric<span className="unseen"> UI: HyperGlass components for React</span>
         </h1>
         <GlassPane {...glass} radius={20} className="about" present={!searching} data-away={searching ? '' : undefined}>
           <strong role="img" aria-label="Neoteric UI">
@@ -176,8 +176,13 @@ export default function Home() {
           </strong>
           <a href="/docs">Get started</a>
           <p>
-            Glass components for React. <a href="/showcase">Showcase</a>
+            HyperGlass components for React.{' '}
+            <span className="to">
+              <a href="/gallery">Gallery</a> <a href="/showcase">Showcase</a>
+            </span>
           </p>
+          {/* The scene shows what it is about. This says it to those who cannot see it. */}
+          <p className="unseen">{ABOUT}</p>
         </GlassPane>
         <GlassDisc appearance={glass.appearance} />
         <GlassWindow {...glass} title={view === 'light' ? 'Light' : 'Glass'} open={open && !searching} onClose={() => setOpen(false)}>

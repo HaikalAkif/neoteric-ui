@@ -1,6 +1,6 @@
 # Neoteric UI
 
-**Glass components for React that really bend what is behind them.** Drawn in WebGL2, readable on any backdrop, and with no dependencies beyond React.
+**HyperGlass components for React that really bend what is behind them.** Drawn in WebGL2, readable on any backdrop, and with no dependencies beyond React.
 
 [![Tests](https://github.com/HaikalAkif/neoteric-ui/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/HaikalAkif/neoteric-ui/actions/workflows/test.yml)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-14586a)](LICENSE)
@@ -222,7 +222,7 @@ All live in the [gallery](https://neoteric-ui.haikalakif.com/gallery), and all a
 </details>
 <!-- /components -->
 
-## AI assistants
+## For Clankers
 
 Add the skill to the coding agents you use:
 
@@ -230,7 +230,7 @@ Add the skill to the coding agents you use:
 npx skills add HaikalAkif/neoteric-ui
 ```
 
-Or point an assistant at [llms.txt](https://neoteric-ui.haikalakif.com/llms.txt).
+Or point your clanker at [llms.txt](https://neoteric-ui.haikalakif.com/llms.txt).
 
 ## Fork it and change it
 
@@ -253,7 +253,7 @@ You need Node 24 or newer and [pnpm](https://pnpm.io).
 | [src/docs](src/docs) | Everything the docs say, and the demos they show |
 | [src/site](src/site), [src/home](src/home), [src/lab](src/lab) | The website |
 | [tests](tests) | The tests |
-| [skills](skills) | The skill for coding agents |
+| [skills](skills) | The skill for clankers |
 
 Found a bug, or have an idea? [Open an issue](https://github.com/HaikalAkif/neoteric-ui/issues/new/choose).
 
